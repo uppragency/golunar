@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Analiză de design și conversie · whitelilynaturals.ro</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #1d1d1f; font-size: 10.5pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 18mm 18mm 16mm; position: relative; page-break-after: always; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+.foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: #8e8e93; }
+.eyebrow { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: #e8590c; font-weight: 700; }
+h1 { font-size: 30pt; line-height: 1.08; letter-spacing: -.02em; margin: 10mm 0 6mm; font-weight: 700; }
+h2 { font-size: 19pt; line-height: 1.15; letter-spacing: -.015em; margin: 3mm 0 5mm; font-weight: 700; }
+h3 { font-size: 11.5pt; margin: 0 0 2mm; font-weight: 700; }
+p { margin: 0 0 3mm; }
+.muted { color: #6e6e73; }
+.cover { background: #0e0e10; color: #f5f5f7; }
+.cover .muted { color: #a1a1a6; }
+.cover h1 { font-size: 36pt; margin-top: 60mm; }
+.cover .meta { position: absolute; left: 18mm; bottom: 22mm; font-size: 9.5pt; line-height: 1.7; }
+.cover .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e8590c; margin-right: 6px; }
+.grid { display: grid; gap: 7mm; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g-img { grid-template-columns: 62mm 1fr; align-items: start; }
+.shot { width: 100%; border: 1px solid #e5e5ea; border-radius: 3mm; display: block; }
+.cap { font-size: 8pt; color: #8e8e93; margin-top: 1.5mm; }
+.card { border: 1px solid #e5e5ea; border-radius: 3mm; padding: 4.5mm 5mm; }
+.card.soft { background: #f5f5f7; border: 0; }
+ul.f { margin: 0; padding: 0; list-style: none; }
+ul.f li { padding: 2.2mm 0 2.2mm 6mm; border-top: 1px solid #ececf0; position: relative; }
+ul.f li:first-child { border-top: 0; }
+ul.f li::before { content: ""; position: absolute; left: 0; top: 4.2mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #e5484d; }
+ul.ok li::before { background: #30a46c; }
+.fix { margin-top: 4mm; background: #fff4ec; border-radius: 3mm; padding: 4mm 5mm; }
+.fix b { color: #c2410c; }
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+th { text-align: left; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: #8e8e93; font-weight: 700; padding: 0 3mm 2mm 0; border-bottom: 1px solid #d2d2d7; }
+td { padding: 2.6mm 3mm 2.6mm 0; border-bottom: 1px solid #ececf0; vertical-align: top; }
+.pill { display: inline-block; padding: .6mm 2.4mm; border-radius: 10mm; font-size: 7.5pt; font-weight: 700; white-space: nowrap; }
+.crit { background: #ffe5e5; color: #c62828; }
+.imp { background: #fff1e0; color: #b45309; }
+.good { background: #e3f6ec; color: #1f7a4d; }
+.kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 4mm 0 7mm; }
+.kpi div { background: #f5f5f7; border-radius: 3mm; padding: 4mm; }
+.kpi b { display: block; font-size: 17pt; letter-spacing: -.02em; }
+.kpi span { font-size: 8pt; color: #6e6e73; line-height: 1.35; display: block; margin-top: 1mm; }
+.swatch { display: inline-block; width: 4mm; height: 4mm; border-radius: 1mm; vertical-align: -0.6mm; margin-right: 1.5mm; border: 1px solid rgba(0,0,0,.08); }
+.cta { background: #0e0e10; color: #f5f5f7; border-radius: 4mm; padding: 8mm; margin-top: 6mm; }
+.cta .muted { color: #a1a1a6; }
+.cta b.acc { color: #ff8a3d; }
+</style>
+</head>
+<body>
+
+<!-- 1. COPERTA -->
+<section class="page cover">
+  <div class="eyebrow">Analiză de design și conversie</div>
+  <h1>whitelilynaturals.ro</h1>
+  <p class="muted" style="font-size:13pt;max-width:140mm">Ce vede o clientă pe telefon, unde se pierd vânzări și ce aș schimba, în ordinea impactului.</p>
+  <div class="meta">
+    <div><span class="dot"></span>Pregătit pentru Cristina Șerîngă, White Lily Naturals</div>
+    <div class="muted">LUNAR · golunar.ro · 28 noiembrie 2026</div>
+    <div class="muted">Analiză realizată pe iPhone (393 px) și desktop (1440 px), pe pagina principală și pagina de produs.</div>
+  </div>
+</section>
+
+<!-- 2. REZUMAT -->
+<section class="page">
+  <div class="eyebrow">Rezumat</div>
+  <h2>Produse frumoase, prezentate într-o structură care le ascunde.</h2>
+  <p class="muted">Fotografiile, povestea brandului și beneficiile sunt puncte reale de vânzare. Problemele nu țin de produs, ci de ordinea în care apar lucrurile pe ecran și de câteva detalii tehnice ușor de corectat.</p>
+  <div class="kpi">
+    <div><b>4,5</b><span>ecrane de derulat pe telefon până la primul produs cu preț</span></div>
+    <div><b>73%</b><span>din pagină parcursă până la presă și podcast</span></div>
+    <div><b>3,35:1</b><span>contrastul numelor de produs (minim recomandat 4,5:1)</span></div>
+    <div><b>11 / 27</b><span>imagini fără text alternativ pe pagina principală</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Ce funcționează</h3>
+      <ul class="f ok">
+        <li>Fotografii de produs reale, calde, potrivite pentru cadouri.</li>
+        <li>Beneficiu clar: livrare gratuită și cadou peste 200 lei.</li>
+        <li>Poveste autentică: podcast, presă locală, ingrediente Eco-Cert.</li>
+        <li>Bară de „Adăugați în coș” fixă pe pagina de produs.</li>
+        <li>Plăți online, UniCredit și insignele ANPC vizibile în subsol.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ce costă vânzări acum</h3>
+      <ul class="f">
+        <li>Primul ecran nu spune ce vinzi, iar bannerul de cookie-uri acoperă o treime din el.</li>
+        <li>Produsele apar abia după 7 categorii afișate pe toată lățimea.</li>
+        <li>Butoanele de coș se pierd: roz pal pe fundal alb.</li>
+        <li>Dovezile de încredere (presă, podcast) sunt aproape de final.</li>
+        <li>Descrierile din Google au erori de codare și text implicit al platformei.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>LUNAR · Analiză whitelilynaturals.ro</span><span>2</span></div>
+</section>
+
+<!-- 3. PRIMUL ECRAN -->
+<section class="page">
+  <div class="eyebrow">01 · Primul ecran</div>
+  <h2>În 3 secunde, clienta trebuie să știe ce vinzi și pentru cine.</h2>
+  <div class="grid g-img">
+    <div><img class="shot" src="e1.jpg" style="width:52mm"><div class="cap">iPhone, prima vizită</div></div>
+    <div>
+      <ul class="f">
+        <li><b>Mesajul principal este o urare, nu o promisiune.</b> „Făurite cu drag. Bine ai venit…” nu spune că sunt cosmetice naturale, făcute manual, pentru piele sensibilă. Exact asta caută cine vine din Google.</li>
+        <li><b>Bannerul de cookie-uri ocupă aproape o treime din ecran</b> și acoperă singurul beneficiu concret: livrarea gratuită cu cadou.</li>
+        <li><b>Butonul „Exploreaza” nu are direcție</b> (și nici diacritice). În decembrie, cel mai valoros drum este spre seturile cadou.</li>
+        <li><b>Fontul titlului este subțire și cu spațiere largă.</b> Arată elegant pe desktop, dar pe telefon se citește mai greu decât textul de dedesubt.</li>
+      </ul>
+      <div class="fix"><b>Recomandare.</b> Titlu: „Cosmetice naturale handmade pentru piele sensibilă”. Subtitlu: „Livrare gratuită și cadou la comenzi peste 200 lei”. Un singur buton: „Vezi seturile cadou”. Banner de cookie-uri compact, de 2 rânduri, la baza ecranului.</div>
+    </div>
+  </div>
+  <div style="margin-top:6mm"><img class="shot" src="a_desktop.jpg" style="width:82%"><div class="cap">Desktop, 1440 px: meniu cu 8 elemente, dintre care două fără diacritice, iar iconița Facebook stă peste imagine.</div></div>
+  <div class="foot"><span>LUNAR · Analiză whitelilynaturals.ro</span><span>3</span></div>
+</section>
+
+<!-- 4. STRUCTURA -->
+<section class="page">
+  <div class="eyebrow">02 · Structura paginii principale</div>
+  <h2>Drumul până la primul produs este prea lung.</h2>
+  <div class="grid g-img">
+    <div><img src="e2.jpg" style="width:100%;display:block"><div class="cap">Pagina principală pe telefon, la scară</div></div>
+    <div>
+      <ul class="f">
+        <li><b>7 categorii, fiecare pe toată lățimea ecranului.</b> Pe telefon înseamnă aproximativ 4,5 ecrane de derulat înainte de primul preț. Fiecare ecran în plus pierde o parte dintre vizitatoare.</li>
+        <li><b>Categoriile repetă aceeași informație ca meniul.</b> Clienta care vrea o categorie o caută în meniu. Cea care derulează vrea să vadă produse.</li>
+        <li><b>Secțiunea „Produsele Noastre” nu are ordine.</b> Bestsellerurile, seturile cadou și noutățile ar trebui să aibă fiecare locul lor.</li>
+        <li><b>Povestea brandului apare la 73% din pagină</b>, după toate produsele. Puțini ajung până acolo.</li>
+      </ul>
+      <div class="fix"><b>Ordinea recomandată.</b> 1. Primul ecran cu promisiune. 2. Seturi cadou, ca rând orizontal (în sezon). 3. Bestsellere. 4. Categorii într-o grilă 2 × 4, cu imagini mici. 5. Dovezi: presă, podcast, recenzii. 6. Povestea, pe scurt, cu link spre pagina completă.</div>
+    </div>
+  </div>
+  <div class="foot"><span>LUNAR · Analiză whitelilynaturals.ro</span><span>4</span></div>
+</section>
+
+<!-- 5. IDENTITATE VIZUALA -->
+<section class="page">
+  <div class="eyebrow">03 · Identitate vizuală și lizibilitate</div>
+  <h2>Paleta roz e potrivită. Elementele care o rup trebuie aliniate.</h2>
+  <div class="grid g-img">
+    <div><img class="shot" src="a_benefits.jpg"><div class="cap">Beneficiile, pe telefon</div></div>
+    <div>
+      <ul class="f">
+        <li><b>Iconițele beneficiilor sunt albastru intens</b> <span class="swatch" style="background:#2f7cf6"></span>, singura culoare rece de pe site. Atrag privirea de la produse și nu țin de brand.</li>
+        <li><b>Butonul WhatsApp plutește peste conținut</b>, peste text și peste fotografiile produselor. Pe desktop se adaugă și iconița Facebook, lipită de marginea imaginii principale.</li>
+        <li><b>Numele produselor sunt gri deschis</b> <span class="swatch" style="background:#8c8c90"></span>, cu un contrast de 3,35:1 față de alb. Pragul de lizibilitate recomandat (WCAG AA) este 4,5:1.</li>
+        <li><b>Butonul „Adăugați în coș” are fundal roz foarte pal</b> <span class="swatch" style="background:#ffe3e6"></span>, cu un contrast de doar 1,21:1 față de pagină. Practic, nu arată ca un buton.</li>
+        <li><b>Detalii de finisaj:</b> ghilimele diferite de la un produs la altul („Happy Christmas”, " Magic of Christmas"), prețuri lipite („20,00Lei”), un titlu de secțiune în engleză („Our Story”) dublat de cel în română.</li>
+      </ul>
+      <div class="fix"><b>Recomandare.</b> Iconițe în roz-ul brandului. Nume de produs în gri închis (#4B4B4D, deja folosit pentru preț). Buton de coș plin, în roz închis, cu text alb. WhatsApp mai mic, ancorat în colț, fără să acopere text. Format unitar: „20,00 lei”.</div>
+    </div>
+  </div>
+  <div class="foot"><span>LUNAR · Analiză whitelilynaturals.ro</span><span>5</span></div>
+</section>
+
+<!-- 6. CARDURI + PAGINA DE PRODUS -->
+<section class="page">
+  <div class="eyebrow">04 · Produsul: de la card la coș</div>
+  <h2>Pagina de produs explică bine. Nu ajută decizia.</h2>
+  <div class="grid g2">
+    <div><img class="shot" src="e3.jpg"><div class="cap">Cardurile de produs, pe pagina principală</div></div>
+    <div><img class="shot" src="a_pdp.jpg" style="width:72%"><div class="cap">Pagina setului „Christmas Joy”, pe telefon</div></div>
+  </div>
+  <ul class="f" style="margin-top:5mm">
+    <li><b>Butonul de coș este mic, palid și nealiniat</b>, cu mult spațiu gol în jur. Bara fixă de jos ajută, dar este la fel de palidă.</li>
+    <li><b>Lângă preț lipsesc informațiile care închid vânzarea:</b> livrare gratuită peste 200 lei, termenul de livrare, „ambalat cadou”, recenzii.</li>
+    <li><b>Descrierea este foarte bună ca text</b> (ingrediente, beneficii, ritual), dar e lungă și fără structură vizuală. Merită secțiuni care se deschid: „Ce conține”, „Ingrediente”, „Cum se folosește”.</li>
+    <li><b>Nu apar recenzii.</b> La cosmetice pentru piele sensibilă, părerea altor cliente este principalul factor de încredere.</li>
+  </ul>
+  <div class="fix"><b>Recomandare.</b> Buton de coș pe toată lățimea, plin. Sub preț: 3 rânduri scurte (livrare, ambalare, retur). Recenzii cu poze, cerute automat pe email la 10 zile după livrare. Descriere structurată în secțiuni.</div>
+  <div class="foot"><span>LUNAR · Analiză whitelilynaturals.ro</span><span>6</span></div>
+</section>
+
+<!-- 7. INCREDERE + SEO -->
+<section class="page">
+  <div class="eyebrow">05 · Încredere și vizibilitate în Google</div>
+  <h2>Ai dovezi pe care alte branduri nu le au. Sunt ascunse.</h2>
+  <div class="grid g-img">
+    <div><img class="shot" src="a_story.jpg"><div class="cap">Povestea brandului, la 73% din pagină</div></div>
+    <div>
+      <ul class="f">
+        <li><b>Podcastul de pe YouTube și articolul din Observatorul Prahovean</b> sunt dovezi puternice. Acum apar după toate produsele. Le-aș pune într-o bandă discretă, „Ne-ai văzut în”, imediat după beneficii.</li>
+        <li><b>Ingredientele Eco-Cert și fabricația manuală</b> merită iconițe proprii, nu doar un paragraf.</li>
+      </ul>
+      <h3 style="margin-top:5mm">Ce vede Google</h3>
+      <ul class="f">
+        <li>Descrierea paginii principale are caractere codate greșit („rom&amp;acirc;nești”, „bl&amp;acirc;nde”).</li>
+        <li>Categoriile au descrierea implicită a platformei: „…Construit cu Sellavi.”</li>
+        <li>Pagina principală nu are titlu H1, iar pagina principală și categoriile nu au date structurate.</li>
+        <li>Aceeași categorie este disponibilă la două adrese (/deodorant-natural/ și /products/deodorant-natural/).</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:6mm"><img class="shot" src="e0.jpg" style="width:78%"><div class="cap">Simulare reconstruită din codul site-ului. În rezultatele reale, Google poate rescrie descrierile.</div></div>
+  <div class="foot"><span>LUNAR · Analiză whitelilynaturals.ro</span><span>7</span></div>
+</section>
+
+<!-- 8. PLAN -->
+<section class="page">
+  <div class="eyebrow">06 · Plan de acțiune</div>
+  <h2>Ce aș face, în ordinea impactului.</h2>
+  <table>
+    <tr><th style="width:6mm">#</th><th>Acțiune</th><th style="width:24mm">Impact</th><th style="width:22mm">Efort</th></tr>
+    <tr><td>1</td><td><b>Buton de coș vizibil</b> pe carduri și pe pagina de produs: plin, roz închis, text alb.</td><td><span class="pill crit">Mare</span></td><td>Mic</td></tr>
+    <tr><td>2</td><td><b>Primul ecran rescris:</b> promisiune clară, beneficiul de livrare vizibil, buton spre seturile cadou, banner de cookie-uri compact.</td><td><span class="pill crit">Mare</span></td><td>Mic</td></tr>
+    <tr><td>3</td><td><b>Produsele mai sus:</b> seturi cadou și bestsellere imediat după beneficii, categoriile într-o grilă compactă.</td><td><span class="pill crit">Mare</span></td><td>Mediu</td></tr>
+    <tr><td>4</td><td><b>Descrieri corecte în Google</b> pentru pagina principală, categorii și produse, fără erori de codare.</td><td><span class="pill imp">Mediu</span></td><td>Mic</td></tr>
+    <tr><td>5</td><td><b>Bandă de încredere:</b> presă, podcast, Eco-Cert, handmade, imediat după beneficii.</td><td><span class="pill imp">Mediu</span></td><td>Mic</td></tr>
+    <tr><td>6</td><td><b>Recenzii pe produse</b>, cerute automat pe email după livrare.</td><td><span class="pill crit">Mare</span></td><td>Mediu</td></tr>
+    <tr><td>7</td><td><b>Lizibilitate:</b> nume de produs în gri închis, iconițe în paleta brandului, WhatsApp care nu acoperă conținut.</td><td><span class="pill imp">Mediu</span></td><td>Mic</td></tr>
+    <tr><td>8</td><td><b>SEO tehnic:</b> titlu H1, date structurate de produs, texte alternative, o singură adresă per categorie.</td><td><span class="pill imp">Mediu</span></td><td>Mediu</td></tr>
+    <tr><td>9</td><td><b>Finisaj:</b> diacritice în meniu și butoane, format unitar pentru prețuri și ghilimele, titluri doar în română.</td><td><span class="pill good">Mic</span></td><td>Mic</td></tr>
+  </table>
+  <div class="cta">
+    <div class="eyebrow">Pasul următor</div>
+    <p style="font-size:13pt;margin:3mm 0 3mm;font-weight:700">Le poți face singură, pas cu pas. Sau le facem noi.</p>
+    <p class="muted" style="margin:0 0 3mm">La LUNAR construim magazine online pe abonament, fără avans: prima lună <b class="acc">4,99 lei</b>, apoi de la 269 lei pe lună. Mutăm gratuit produsele de pe site-ul actual, configurăm SEO din prima zi, iar după 12 plăți magazinul este al tău.</p>
+    <p style="margin:0">Îți arăt în 15 minute, pe Google Meet, cum ar arăta primul ecran refăcut. Scrie-mi la <b>hello@golunar.ro</b>.</p>
+  </div>
+  <div class="foot"><span>LUNAR · Analiză whitelilynaturals.ro</span><span>8</span></div>
+</section>
+
+</body>
+</html>
