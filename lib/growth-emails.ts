@@ -6,8 +6,8 @@ import { LAUNCH } from "@/lib/discount";
 import { money } from "@/lib/format";
 
 export type GrowthJob = {
-  kind: "recover_1" | "recover_2" | "nurture_1" | "nurture_2" | "nurture_3" | "nurture_4" | "nurture_5";
-  email: string; name?: string | null; plan?: PlanCode | null; cart?: Cart | null; currency?: Currency | null; billing?: string | null;
+  kind: "recover_1" | "recover_2" | "nurture_1" | "nurture_2" | "nurture_3" | "nurture_4" | "nurture_5" | "audit_3" | "audit_4" | "audit_5";
+  email: string; name?: string | null; url?: string | null; failed?: number | null; seo?: number | null; plan?: PlanCode | null; cart?: Cart | null; currency?: Currency | null; billing?: string | null;
 };
 
 const p = (s: string) => `<p style="margin:0 0 14px">${s}</p>`;
@@ -48,6 +48,29 @@ function summary(j: GrowthJob) {
     (j.billing === "annual" ? "" : row("Apoi, lunar", money(net, cur)));
   return { cart, promo, table: `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;font-size:14px;margin:6px 0 18px">${rows}</table>` };
 }
+
+
+const hostOf = (u?: string | null) => { try { return new URL(u || "").hostname.replace(/^www\./, ""); } catch { return "site-ul tău"; } };
+const PORT: [string, string][] = [["AS Dental", "https://asdental.ro"], ["ArtDent Slobozia", "https://www.artdentslobozia.ro"], ["Hasha Tattoo", "https://www.hasha-tattoo.ro"], ["Sports Diplomacy", "https://sportsdiplomacy.ro"]];
+const steps = (items: [string, string][]) =>
+  `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:4px 0 18px">${items
+    .map(([d, t], i) => `<tr><td valign="top" style="padding:10px 12px 10px 0;width:64px"><span style="display:inline-block;padding:4px 10px;border-radius:99px;background:#2A1A12;font-family:'SF Mono',Menlo,monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#FF7A45;white-space:nowrap">${d}</span></td><td style="padding:10px 0;color:#C4C4CA;${i ? "border-top:1px solid #232327;" : ""}">${t}</td></tr>`)
+    .join("")}</table>`;
+const priceBox = () =>
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 18px;border:1px solid #3A2418;border-radius:18px;background:#1A1310"><tr>
+<td style="padding:16px 18px"><p style="margin:0;font-size:12px;color:#8C8C93">Azi plătești</p><p style="margin:4px 0 0;font-size:26px;font-weight:700;color:#F5F5F6">${LAUNCH.ron.toLocaleString("ro-RO")} lei</p></td>
+<td style="padding:16px 18px;border-left:1px solid #3A2418"><p style="margin:0;font-size:12px;color:#8C8C93">Apoi, lunar</p><p style="margin:4px 0 0;font-size:26px;font-weight:700;color:#F5F5F6">${PLANS.essential.ron} lei</p></td>
+<td style="padding:16px 18px;border-left:1px solid #3A2418"><p style="margin:0;font-size:12px;color:#8C8C93">Al tău după</p><p style="margin:4px 0 0;font-size:26px;font-weight:700;color:#3DD68C">12 plăți</p></td>
+</tr><tr><td colspan="3" style="padding:0 18px 14px;font-size:12px;color:#8C8C93">Planul Esențial, TVA inclus. Fără taxă de creare.</td></tr></table>`;
+const compare = () => {
+  const r = (k: string, a: string, b: string, c: string) => `<tr><td style="padding:9px 8px 9px 0;border-top:1px solid #232327;color:#8C8C93;font-size:13px">${k}</td><td style="padding:9px 8px;border-top:1px solid #232327;color:#C4C4CA;font-size:13px">${a}</td><td style="padding:9px 8px;border-top:1px solid #232327;color:#C4C4CA;font-size:13px">${b}</td><td style="padding:9px 0 9px 8px;border-top:1px solid #232327;color:#F5F5F6;font-size:13px;font-weight:600">${c}</td></tr>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 18px;table-layout:fixed"><tr><td></td><td style="padding:0 8px 8px;font-family:'SF Mono',Menlo,monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#5E5E65">Agenție</td><td style="padding:0 8px 8px;font-family:'SF Mono',Menlo,monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#5E5E65">Freelancer</td><td style="padding:0 0 8px 8px;font-family:'SF Mono',Menlo,monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#FF7A45">LUNAR</td></tr>
+${r("La început", "Avans mare, de obicei mii de lei", "Avans, variabil", `${LAUNCH.ron.toLocaleString("ro-RO")} lei`)}
+${r("Termen", "Săptămâni sau luni", "Depinde de disponibilitate", "10 zile lucrătoare, garantat")}
+${r("După lansare", "Modificări plătite separat", "Uneori nu mai răspunde", "Îmbunătățiri lunare incluse")}
+${r("Hosting și securitate", "De obicei separat", "Separat", "Incluse și monitorizate")}
+${r("Proprietate", "La plata integrală", "La plata integrală", "După 12 plăți")}</table>`;
+};
 
 /** Emailurile de recuperare și secvența de nurturing (5 emailuri în 14 zile). */
 export function renderGrowth(j: GrowthJob, unsubPage: string): { subject: string; html: string } {
@@ -149,6 +172,59 @@ export function renderGrowth(j: GrowthJob, unsubPage: string): { subject: string
           cta: "Vezi oferta de migrare", ctaUrl: `${SITE_URL}/migrare-website?${utm("nurture_4")}`, foot,
         }),
       };
+    case "audit_3": {
+      const host = hostOf(j.url);
+      const n = j.failed ?? 0;
+      return {
+        subject: `Ce am face concret pentru ${host}`,
+        html: layout({
+          preheader: `Toate problemele din analiză, rezolvate într-un site nou, în 10 zile lucrătoare.`,
+          eyebrow: "Audit · partea 3", title: "De la analiză la site-ul nou.", titleDim: host,
+          body: p(`${hi(j.name)} sper că analiza ți-a fost utilă. ${n ? `Am găsit ${n} ${n === 1 ? "problemă tehnică" : "probleme tehnice"}, plus` : "Am găsit"} lucruri de design și structură care țin clienții departe de comandă.`) +
+            p("Le poți repara pe rând. Sau putem face noi un site nou, cu toate rezolvate de la început:") +
+            steps([
+              ["Ziua 1", "Comanzi și completezi brief-ul de 5 minute. Pornim de la analiza pe care o ai deja."],
+              ["Ziua 4", "Primești designul complet pe link și îl aprobi sau ceri modificări."],
+              ["Ziua 10", `Site-ul nou e live pe ${esc(host)}, cu SEO configurat, rapid pe telefon. Mutăm gratuit conținutul și facem redirecturile.`],
+            ]) +
+            priceBox() +
+            p("Nu e un credit și nu plătești nimic în avans. Doar abonamentul lunar, cu factură pe firmă."),
+          cta: "Comandă site-ul nou cu 4,99 lei", ctaUrl: `${SITE_URL}/oferta?${utm("audit_3")}`, foot,
+        }),
+      };
+    }
+    case "audit_4": {
+      const host = hostOf(j.url);
+      return {
+        subject: "Agenție, freelancer sau abonament? Comparația pe 12 luni",
+        html: layout({
+          preheader: "Ce plătești, ce primești și ce se întâmplă după lansare.",
+          eyebrow: "Audit · partea 4", title: "Aceeași calitate.", titleDim: "Fără mii de lei în avans.",
+          body: p(`${hi(j.name)} cea mai frecventă întrebare după o analiză ca cea pentru ${esc(host)} este: „cât mă costă să le repar?”. Răspunsul cinstit depinde de drumul ales.`) +
+            compare() +
+            p("Garanțiile LUNAR sunt în contract, nu doar promisiuni:") +
+            li(["lansare în 10 zile lucrătoare sau luna următoare e gratuită;", "domeniul e al tău din prima zi, iar site-ul după 12 plăți;", "anulezi după perioada minimă, fără penalități;", "mutare gratuită de pe site-ul actual, cu redirecturi."]) +
+            p(`Câteva site-uri făcute de noi: ${PORT.map(([n, u]) => `<a href="${u}" style="color:#FF7A45">${esc(n)}</a>`).join(", ")}.`),
+          cta: "Vezi oferta completă", ctaUrl: `${SITE_URL}/oferta?${utm("audit_4")}`, foot,
+        }),
+      };
+    }
+    case "audit_5": {
+      const host = hostOf(j.url);
+      return {
+        subject: `Ultimul email: site-ul nou pentru ${host}, de la 4,99 lei`,
+        html: layout({
+          preheader: "Prima lună 4,99 lei, lansare în 10 zile lucrătoare. Apoi nu te mai deranjăm.",
+          eyebrow: "Audit · ultimul email", title: "Site-ul nou, în 10 zile.", titleDim: "Primul pas costă 4,99 lei.",
+          body: p(`${hi(j.name)} acesta e ultimul email din serie. Pe scurt, ce primești dacă refacem împreună ${esc(host)}:`) +
+            li(["toate problemele din analiză rezolvate de la început;", "design personalizat, texte scrise de noi, gândit întâi pentru telefon;", "hosting, SSL, backup și monitorizare incluse;", "o îmbunătățire inclusă în fiecare lună, din portal;", "al tău după 12 plăți."]) +
+            priceBox() +
+            p("Preferi să vorbim întâi? Răspunde la acest email cu numărul tău de telefon și te sun eu, în cel mult o zi lucrătoare.") +
+            p(`<span style="color:#8C8C93">Andrei, LUNAR</span>`),
+          cta: "Comandă cu 4,99 lei", ctaUrl: `${SITE_URL}/oferta?${utm("audit_5")}`, foot,
+        }),
+      };
+    }
     case "nurture_5":
       return {
         subject: "Ultimul email din serie: prima lună la 4,99 lei",
