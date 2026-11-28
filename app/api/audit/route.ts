@@ -58,7 +58,7 @@ export async function POST(req: Request) {
   after(() => syncContact({ email: d.email, name: d.name, kind: "lead", marketing: d.marketing === true || d.marketing === "1", tags: ["lead-audit"] }));
 
   await sendEmail({
-    template: "audit_report", to: d.email, subject: `Auditul gratuit pentru ${new URL(result.finalUrl).hostname}`,
+    template: "audit_report", to: d.email, subject: `Prima analiză pentru ${new URL(result.finalUrl).hostname}: ce am găsit și cum se repară`,
     html: auditReport({
       url: result.finalUrl,
       scores: [
@@ -66,6 +66,7 @@ export async function POST(req: Request) {
         { label: "Accesibilitate", value: s.accessibility }, { label: "Bune practici", value: s.bestPractices },
       ].filter((x) => result.psi || x.label === "SEO"),
       issues, lcp: result.metrics.lcp, cls: result.metrics.cls, tbt: result.metrics.tbt,
+      name: d.name, checks: result.checks, opportunities: result.opportunities, seo: s.seo, perf: s.performance,
     }),
   });
   await sendEmail({

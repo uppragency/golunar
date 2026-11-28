@@ -1,5 +1,6 @@
 import "server-only";
 import { Resend } from "resend";
+import { AUDIT_COPY, auditVerdict } from "@/lib/audit-copy";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/env";
 import { reportError } from "@/lib/report";
@@ -116,26 +117,54 @@ export function monthlyReport(r: MonthlyReport) {
   });
 }
 
-export type AuditEmail = { url: string; scores: { label: string; value: number | null }[]; issues: string[]; lcp?: string; cls?: string; tbt?: string };
+export type AuditEmail = {
+  url: string; name?: string; scores: { label: string; value: number | null }[]; issues: string[]; lcp?: string; cls?: string; tbt?: string;
+  checks?: { id: string; label: string; ok: boolean; detail?: string; weight: number }[]; opportunities?: string[]; seo?: number | null; perf?: number | null;
+};
 
 export function auditReport(a: AuditEmail) {
+  const host = a.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const color = (v: number | null) => (v == null ? "#8C8C93" : v >= 90 ? "#3DD68C" : v >= 50 ? "#FFB020" : "#FF5B5B");
   const cells = a.scores.map((s) => `<td align="center" style="padding:14px 6px;border:1px solid #232327;border-radius:14px"><div style="font-family:${FONT};font-size:28px;font-weight:600;color:${color(s.value)}">${s.value ?? "—"}</div><div style="font-family:${MONO};font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#8C8C93;margin-top:4px">${esc(s.label)}</div></td>`).join('<td width="6"></td>');
-  const issues = a.issues.length ? `<ul style="margin:6px 0 0;padding-left:18px">${a.issues.map((i) => `<li style="margin:5px 0">${esc(i)}</li>`).join("")}</ul>` : `<p style="color:#8C8C93">Nicio problemă majoră detectată automat.</p>`;
+  const label = (t: string) => `<p style="margin:26px 0 0;font-family:${MONO};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#5E5E65">${t}</p>`;
+  const checks = a.checks ?? [];
+  const failed = checks.filter((c) => !c.ok).sort((x, y) => y.weight - x.weight);
+  const passed = checks.filter((c) => c.ok);
+  const sev = (w: number) => (w >= 3 ? ["#FF5B5B", "Urgent"] : w === 2 ? ["#FFB020", "Important"] : ["#8C8C93", "De îmbunătățit"]);
+  const findings = failed.slice(0, 7).map((c, i) => {
+    const copy = AUDIT_COPY[c.id];
+    const [col, tag] = sev(c.weight);
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;border:1px solid #27272A;border-radius:16px"><tr><td style="padding:16px 18px">
+<p style="margin:0;font-family:${MONO};font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:${col}">${i + 1} · ${tag}</p>
+<p style="margin:6px 0 0;font-size:16px;font-weight:600;color:#F5F5F6">${esc(c.label)}</p>
+${c.detail ? `<p style="margin:8px 0 0"><span style="color:#8C8C93">Ce am găsit:</span> ${esc(c.detail)}</p>` : ""}
+${copy ? `<p style="margin:6px 0 0"><span style="color:#8C8C93">De ce contează:</span> ${esc(copy.why)}</p><p style="margin:6px 0 0"><span style="color:#8C8C93">Cum se repară:</span> ${esc(copy.fix)}</p>` : ""}
+</td></tr></table>`;
+  }).join("");
+  const speedRows = (a.lcp ? row("Încărcarea conținutului principal (LCP)", esc(a.lcp), "ținta: sub 2,5 s") : "") + (a.tbt ? row("Timp de blocare (TBT)", esc(a.tbt), "ținta: sub 200 ms") : "") + (a.cls ? row("Stabilitate vizuală (CLS)", esc(a.cls), "ținta: sub 0,1") : "");
+  const opps = (a.opportunities ?? []).slice(0, 4);
+  const speed = speedRows || opps.length ? `${label("Viteza pe telefon")}
+<p style="margin:6px 0 0">Am măsurat cu Google Lighthouse, pe un telefon simulat cu conexiune 4G, adică exact cum te vede Google.</p>
+${speedRows ? tbl(speedRows) : ""}${opps.length ? `<p style="margin:12px 0 0;color:#8C8C93">Ce ar accelera site-ul cel mai mult:</p><ul style="margin:6px 0 0;padding-left:18px">${opps.map((o) => `<li style="margin:5px 0">${esc(o)}</li>`).join("")}</ul>` : ""}` : "";
+  const good = passed.length ? `${label("Ce funcționează deja")}<p style="margin:6px 0 0">${passed.map((c) => `<span style="color:#3DD68C">&#10003;</span>&nbsp;${esc(c.label)}`).join("<br>")}</p>` : "";
+  const legacy = !checks.length && a.issues.length ? `<ul style="margin:6px 0 0;padding-left:18px">${a.issues.map((i) => `<li style="margin:5px 0">${esc(i)}</li>`).join("")}</ul>` : "";
   return layout({
-    preheader: `Auditul gratuit pentru ${a.url}: scoruri și ce merită reparat întâi.`,
-    eyebrow: "Audit gratuit",
-    title: "Auditul site-ului tău.",
-    titleDim: a.url.replace(/^https?:\/\//, "").replace(/\/$/, ""),
-    body: `<p>Am testat versiunea pentru mobil, cea pe care o văd majoritatea clienților tăi.</p>
+    preheader: `Analiza pentru ${host}: ce am găsit, de ce contează și cum se repară.`,
+    eyebrow: "Audit gratuit · partea 1 din 2",
+    title: "Prima analiză a site-ului tău.",
+    titleDim: host,
+    body: `<p>${a.name ? `Bună, ${esc(a.name.split(" ")[0])}. ` : ""}Am analizat ${esc(host)} pe un telefon simulat, cum îl vede majoritatea clienților tăi și cum îl vede Google.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0"><tr>${cells}</tr></table>
-${tbl((a.lcp ? row("Încărcarea conținutului principal (LCP)", esc(a.lcp)) : "") + (a.tbt ? row("Timp de blocare (TBT)", esc(a.tbt)) : "") + (a.cls ? row("Stabilitate vizuală (CLS)", esc(a.cls)) : ""))}
-<p style="margin:22px 0 0;font-family:${MONO};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#5E5E65">Ce aș repara întâi</p>${issues}
-<p style="margin:22px 0 0;font-family:${MONO};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#5E5E65">Urmează</p>
-<p style="margin:6px 0 0">Acestea sunt verificările automate. <b style="color:#F5F5F6">În 24 de ore îți trimitem analiza completă</b>, făcută pe site-ul tău: capturi adnotate de pe telefon și desktop, primul ecran, drumul până la comandă, lizibilitate, încredere și ce vede Google, plus un PDF cu planul de acțiune.</p>
+${label("Pe scurt")}<p style="margin:6px 0 0;color:#F5F5F6">${esc(auditVerdict(a.seo ?? null, failed.length, a.perf ?? null))}</p>
+${failed.length ? `${label("Ce am găsit, în ordinea importanței")}${findings}` : legacy}
+${speed}
+${good}
+${label("Partea a doua, în 24 de ore")}
+<p style="margin:6px 0 0">Aceasta este analiza tehnică automată. <b style="color:#F5F5F6">În 24 de ore îți trimitem analiza completă</b>, făcută de noi pe site-ul tău: capturi adnotate de pe telefon și desktop, primul ecran, drumul până la comandă, lizibilitate, încredere și un PDF cu planul de acțiune, ordonat după impact.</p>
 <p style="margin:22px 0 0">Vrei să discutăm rezultatele mai devreme? O discuție de 20 de minute, gratuită, fără obligații.</p>`,
     cta: "Programează discuția",
     ctaUrl: `${SITE_URL}/?discutie=1`,
+    foot: "Ai primit acest email pentru că ai cerut un audit gratuit pe golunar.ro. Întrebări? Răspunde direct la acest email.",
   });
 }
 
