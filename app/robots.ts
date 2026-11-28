@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/env";
 import { IS_PROD } from "@/lib/seo";
 
 const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot", "meta-externalagent", "DuckAssistBot", "MistralAI-User"];
-const PRIVATE = ["/cont", "/admin", "/api/", "/auth/", "/login", "/parola-noua", "/comanda/"];
+const PRIVATE = ["/cont", "/admin", "/api/", "/auth/", "/login", "/parola-noua", "/comanda/", "/a/"];
 
 export default function robots(): MetadataRoute.Robots {
   if (!IS_PROD) return { rules: [{ userAgent: "*", disallow: "/" }] };
