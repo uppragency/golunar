@@ -131,7 +131,9 @@ export function auditReport(a: AuditEmail) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0"><tr>${cells}</tr></table>
 ${tbl((a.lcp ? row("Încărcarea conținutului principal (LCP)", esc(a.lcp)) : "") + (a.tbt ? row("Timp de blocare (TBT)", esc(a.tbt)) : "") + (a.cls ? row("Stabilitate vizuală (CLS)", esc(a.cls)) : ""))}
 <p style="margin:22px 0 0;font-family:${MONO};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#5E5E65">Ce aș repara întâi</p>${issues}
-<p style="margin:22px 0 0">Vrei să discutăm rezultatele? O discuție de 20 de minute, gratuită, fără obligații.</p>`,
+<p style="margin:22px 0 0;font-family:${MONO};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#5E5E65">Urmează</p>
+<p style="margin:6px 0 0">Acestea sunt verificările automate. <b style="color:#F5F5F6">În 24 de ore îți trimitem analiza completă</b>, făcută pe site-ul tău: capturi adnotate de pe telefon și desktop, primul ecran, drumul până la comandă, lizibilitate, încredere și ce vede Google, plus un PDF cu planul de acțiune.</p>
+<p style="margin:22px 0 0">Vrei să discutăm rezultatele mai devreme? O discuție de 20 de minute, gratuită, fără obligații.</p>`,
     cta: "Programează discuția",
     ctaUrl: `${SITE_URL}/?discutie=1`,
   });

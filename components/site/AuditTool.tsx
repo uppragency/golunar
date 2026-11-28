@@ -81,7 +81,7 @@ export default function AuditTool() {
         </div>
         <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
         <label className="check mk-opt"><input type="checkbox" name="marketing" value="1" /><span>Vreau și 5 emailuri scurte cu sfaturi și oferte LUNAR, în 14 zile. Mă pot dezabona oricând.</span></label>
-        <p className="audit-note">Primești raportul și pe email. Te putem contacta o singură dată despre rezultate. <a href="/legal/confidentialitate">Confidențialitate</a></p>
+        <p className="audit-note">Primești raportul pe email acum, iar analiza completă, cu capturi și PDF, în 24 de ore. <a href="/legal/confidentialitate">Confidențialitate</a></p>
         {err && <p className="err" role="alert">{err}</p>}
         <button className="btn btn-accent" disabled={busy}><span className="ic"><Arrow /></span>{busy ? "Analizăm…" : "Pornește auditul gratuit"}</button>
         {busy && (
@@ -115,6 +115,7 @@ export default function AuditTool() {
               {r.metrics.ttfbMs != null && <div><span>Răspuns server</span><b>{r.metrics.ttfbMs} ms</b></div>}
             </div>
           )}
+          <div className="audit-next"><b>Urmează analiza completă.</b> În 24 de ore îți trimitem pe email o analiză de design și conversie făcută pe site-ul tău, cu capturi adnotate și un PDF cu planul de acțiune.</div>
           {res.issues.length > 0 && (
             <div className="audit-fix">
               <h3>Ce aș repara întâi</h3>
