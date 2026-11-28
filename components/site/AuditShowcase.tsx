@@ -1,3 +1,5 @@
+import AuditPages from "./AuditPages";
+
 /** Secțiunile de prezentare de pe /audit: ce primești, exemple reale (golunar.ro) și ghidul verificărilor. */
 
 const PART1 = [
@@ -84,13 +86,7 @@ export default function AuditShowcase() {
           <h2>Raportul complet, în PDF. <span className="dim">Făcut pe site-ul tău.</span></h2>
           <p>Capturi adnotate, ce funcționează, ce costă vânzări și un plan de acțiune ordonat după impact. Mai jos, 4 pagini din exemplul pentru golunar.ro. Raportul tău are 8.</p>
         </div>
-        <div className="au-pages">
-          {[1, 2, 3, 4].map((n) => (
-            <a key={n} href="/audit/exemplu-analiza-golunar.pdf" target="_blank" rel="noopener" className="au-page">
-              <img src={`/audit/exemplu-p${n}.webp`} alt={`Exemplu de raport, pagina ${n}`} width={620} height={876} loading="lazy" />
-            </a>
-          ))}
-        </div>
+        <AuditPages />
         <div className="au-dl"><a href="/audit/exemplu-analiza-golunar.pdf" target="_blank" rel="noopener" className="inl">Deschide exemplul PDF (4 pagini) ↗</a></div>
       </section>
 
