@@ -189,7 +189,7 @@ export function renderGrowth(j: GrowthJob, unsubPage: string): { subject: string
             ]) +
             priceBox() +
             p("Nu e un credit și nu plătești nimic în avans. Doar abonamentul lunar, cu factură pe firmă."),
-          cta: "Comandă site-ul nou cu 4,99 lei", ctaUrl: `${SITE_URL}/oferta?${utm("audit_3")}`, foot,
+          cta: "Începe cu 4,99 lei", ctaUrl: `${SITE_URL}/oferta?${utm("audit_3")}`, foot,
         }),
       };
     }
