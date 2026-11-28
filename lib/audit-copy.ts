@@ -63,6 +63,7 @@ export function auditVerdict(seo: number | null, failed: number, perf: number | 
   const speed = perf != null && perf < 50 ? " Viteza pe telefon este punctul cel mai slab și merită tratată prima." : "";
   if (failed === 0) return `Site-ul trece toate verificările tehnice de bază.${speed} Diferența o vor face designul și textele, pe care le analizăm în raportul complet.`;
   if ((seo ?? 0) >= 85) return `Site-ul are o bază tehnică bună. Am găsit ${failed} ${failed === 1 ? "lucru" : "lucruri"} de corectat, majoritatea rapide.${speed}`;
-  if ((seo ?? 0) >= 60) return `Site-ul funcționează, dar ${failed} probleme tehnice îl fac mai greu de găsit în Google decât ar putea fi.${speed}`;
-  return `Site-ul are ${failed} probleme tehnice care îl țin departe de primele rezultate din Google. Vestea bună: toate se pot repara.${speed}`;
+  const n = failed === 1 ? "o problemă tehnică" : `${failed} probleme tehnice`;
+  if ((seo ?? 0) >= 60) return `Site-ul funcționează, dar ${n} ${failed === 1 ? "îl face" : "îl fac"} mai greu de găsit în Google decât ar putea fi.${speed}`;
+  return `Site-ul are ${n} care ${failed === 1 ? "îl ține" : "îl țin"} departe de primele rezultate din Google. Vestea bună: ${failed === 1 ? "se poate repara" : "toate se pot repara"}.${speed}`;
 }

@@ -58,7 +58,7 @@ export function layout({ preheader, title, titleDim, eyebrow = "LUNAR", body, ct
     ? `<tr><td class="px" style="padding:8px 40px 4px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#FF5B1F" style="border-radius:999px;background:#FF5B1F"><a href="${ctaUrl}" target="_blank" style="display:inline-block;padding:8px 26px 8px 8px;font-family:${FONT};font-size:15px;font-weight:600;line-height:20px;color:#FFFFFF;text-decoration:none;border-radius:999px"><span style="display:inline-block;width:36px;height:36px;line-height:36px;text-align:center;border-radius:50%;background:#FFFFFF;color:#FF5B1F;font-size:17px;vertical-align:middle;margin-right:12px">&rarr;</span><span style="vertical-align:middle">${esc(cta)}</span></a></td></tr></table></td></tr>`
     : "";
   return `<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${esc(title)}</title>
-<style>:root{color-scheme:dark;supported-color-schemes:dark} body{margin:0;padding:0} a{color:#FF7A45} @media (max-width:600px){.px{padding-left:24px!important;padding-right:24px!important}.h1{font-size:28px!important;line-height:32px!important}}</style></head>
+<style>:root{color-scheme:dark;supported-color-schemes:dark} body{margin:0;padding:0} a{color:#FF7A45} @media (max-width:600px){.px{padding-left:24px!important;padding-right:24px!important}.h1{font-size:28px!important;line-height:32px!important}.wm{font-size:64px!important;line-height:56px!important;letter-spacing:-4px!important}}</style></head>
 <body style="margin:0;padding:0;background:#0B0B0C" bgcolor="#0B0B0C">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#0B0B0C">${esc(preheader)}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0B0B0C" style="background:#0B0B0C;background-image:radial-gradient(60% 40% at 50% 0%,rgba(255,91,31,.16),transparent 70%)"><tr><td align="center" style="padding:40px 14px 32px">
@@ -73,7 +73,7 @@ ${btn}
 <tr><td class="px" style="padding:28px 40px 36px"><p style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#5E5E65">${foot ?? "Ai primit acest email pentru că ai un cont LUNAR. Întrebări? Răspunde direct la acest email."}</p></td></tr>
 </table></td></tr>
 <tr><td style="padding:26px 8px 0;font-family:${FONT};font-size:13px;line-height:20px;color:#8C8C93"><p style="margin:0;color:#F5F5F6">Website-ul tău, mai bun lună de lună.</p><p style="margin:6px 0 0"><a href="https://golunar.ro" style="color:#8C8C93;text-decoration:none">golunar.ro</a> &nbsp;·&nbsp; <a href="mailto:hello@golunar.ro" style="color:#8C8C93;text-decoration:none">hello@golunar.ro</a></p></td></tr>
-<tr><td style="padding:22px 4px 0;font-family:${FONT};font-size:96px;line-height:80px;font-weight:700;letter-spacing:-6px;color:#17171A;white-space:nowrap" aria-hidden="true">GO LUNAR</td></tr>
+<tr><td style="padding:22px 4px 0"><div class="wm" style="max-width:100%;overflow:hidden;font-family:${FONT};font-size:96px;line-height:80px;font-weight:700;letter-spacing:-6px;color:#17171A;white-space:nowrap" aria-hidden="true">GO LUNAR</div></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -124,44 +124,90 @@ export type AuditEmail = {
 
 export function auditReport(a: AuditEmail) {
   const host = a.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const color = (v: number | null) => (v == null ? "#8C8C93" : v >= 90 ? "#3DD68C" : v >= 50 ? "#FFB020" : "#FF5B5B");
-  const cells = a.scores.map((s) => `<td align="center" style="padding:14px 6px;border:1px solid #232327;border-radius:14px"><div style="font-family:${FONT};font-size:28px;font-weight:600;color:${color(s.value)}">${s.value ?? "—"}</div><div style="font-family:${MONO};font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#8C8C93;margin-top:4px">${esc(s.label)}</div></td>`).join('<td width="6"></td>');
-  const label = (t: string) => `<p style="margin:26px 0 0;font-family:${MONO};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#5E5E65">${t}</p>`;
+  const tone = (v: number | null) => (v == null ? ["#8C8C93", "N/A"] : v >= 90 ? ["#3DD68C", "Bun"] : v >= 50 ? ["#FFB020", "Mediu"] : ["#FF5B5B", "Slab"]);
+  const label = (t: string, mt = 30) => `<p style="margin:${mt}px 0 12px;font-family:${MONO};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#5E5E65">${t}</p>`;
   const checks = a.checks ?? [];
   const failed = checks.filter((c) => !c.ok).sort((x, y) => y.weight - x.weight);
   const passed = checks.filter((c) => c.ok);
-  const sev = (w: number) => (w >= 3 ? ["#FF5B5B", "Urgent"] : w === 2 ? ["#FFB020", "Important"] : ["#8C8C93", "De îmbunătățit"]);
+
+  // Scoruri: carduri cu număr mare, stare și bară de progres.
+  const scoreCard = (sc: { label: string; value: number | null }) => {
+    const [col, word] = tone(sc.value);
+    const pct = Math.max(4, Math.min(100, sc.value ?? 0));
+    return `<td valign="top" width="50%" style="padding:14px 14px 12px;background:#111113;border:1px solid #27272A;border-radius:18px">
+<p style="margin:0;font-family:${MONO};font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#8C8C93">${esc(sc.label)}</p>
+<p style="margin:8px 0 0;font-family:${FONT};font-size:28px;line-height:32px;font-weight:600;letter-spacing:-1px;color:#F5F5F6">${sc.value ?? "—"}<span style="font-size:11px;color:#5E5E65;letter-spacing:0">/100</span></p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 8px"><tr><td style="background:#232327;border-radius:99px;height:6px;font-size:0;line-height:0"><table role="presentation" width="${pct}%" cellpadding="0" cellspacing="0"><tr><td style="background:${col};border-radius:99px;height:6px;font-size:0;line-height:0">&nbsp;</td></tr></table></td></tr></table>
+<p style="margin:0;font-size:12px;font-weight:600;color:${col}">&#9679; ${word}</p></td>`;
+  };
+  // Grilă 2 × 2 (încape și pe telefon).
+  const pairs: { label: string; value: number | null }[][] = [];
+  for (let i = 0; i < a.scores.length; i += 2) pairs.push(a.scores.slice(i, i + 2));
+  const scores = pairs.map((pr, i) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:${i ? 8 : 18}px 0 0;table-layout:fixed"><tr>${scoreCard(pr[0])}<td width="8" style="font-size:0">&nbsp;</td>${pr[1] ? scoreCard(pr[1]) : '<td style="font-size:0">&nbsp;</td>'}</tr></table>`).join("");
+
+  // Bilanț: câte probleme, câte trecute.
+  const stat = (n: number, t: string, col: string) => `<td style="padding:10px 14px;background:#111113;border:1px solid #27272A;border-radius:99px;white-space:nowrap"><span style="font-family:${FONT};font-size:16px;font-weight:700;color:${col}">${n}</span><span style="font-size:13px;color:#8C8C93">&nbsp; ${t}</span></td>`;
+  const urgent = failed.filter((c) => c.weight >= 3).length;
+  const tally = checks.length ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0"><tr>${stat(failed.length, "de reparat", "#FF7A45")}<td width="8"></td>${stat(passed.length, "în regulă", "#3DD68C")}${urgent ? `<td width="8"></td>${stat(urgent, urgent === 1 ? "urgentă" : "urgente", "#FF5B5B")}` : ""}</tr></table>` : "";
+
+  // Concluzia, în card evidențiat.
+  const verdict = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 0"><tr><td width="4" style="background:#FF5B1F;border-radius:4px;font-size:0">&nbsp;</td><td style="padding:16px 18px;background:#1C1512;border-radius:0 16px 16px 0">
+<p style="margin:0;font-family:${MONO};font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#FF7A45">Pe scurt</p>
+<p style="margin:8px 0 0;font-size:16px;line-height:25px;color:#F5F5F6">${esc(auditVerdict(a.seo ?? null, failed.length, a.perf ?? null))}</p></td></tr></table>`;
+
+  // Constatări: număr în cerc, etichetă de severitate, trei rânduri structurate.
+  const sev = (w: number) => (w >= 3 ? ["#FF5B5B", "#2A1416", "Urgent"] : w === 2 ? ["#FFB020", "#2A2112", "Important"] : ["#A1A1AA", "#1F1F23", "De îmbunătățit"]);
+  const line = (k: string, v: string, hl = false) => `<tr><td valign="top" width="78" style="padding:${hl ? "12px 0 12px 14px" : "8px 0"};font-family:${MONO};font-size:10px;letter-spacing:1px;text-transform:uppercase;color:${hl ? "#3DD68C" : "#5E5E65"};${hl ? "background:#0F1F17;border-radius:12px 0 0 12px;" : ""}">${k}</td><td valign="top" style="padding:${hl ? "12px 14px 12px 8px" : "8px 0 8px 8px"};font-size:14px;line-height:22px;color:${hl ? "#E6F7EE" : "#C4C4CA"};${hl ? "background:#0F1F17;border-radius:0 12px 12px 0;" : ""}">${v}</td></tr>`;
   const findings = failed.slice(0, 7).map((c, i) => {
     const copy = AUDIT_COPY[c.id];
-    const [col, tag] = sev(c.weight);
-    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;border:1px solid #27272A;border-radius:16px"><tr><td style="padding:16px 18px">
-<p style="margin:0;font-family:${MONO};font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:${col}">${i + 1} · ${tag}</p>
-<p style="margin:6px 0 0;font-size:16px;font-weight:600;color:#F5F5F6">${esc(c.label)}</p>
-${c.detail ? `<p style="margin:8px 0 0"><span style="color:#8C8C93">Ce am găsit:</span> ${esc(c.detail)}</p>` : ""}
-${copy ? `<p style="margin:6px 0 0"><span style="color:#8C8C93">De ce contează:</span> ${esc(copy.why)}</p><p style="margin:6px 0 0"><span style="color:#8C8C93">Cum se repară:</span> ${esc(copy.fix)}</p>` : ""}
-</td></tr></table>`;
+    const [col, bg, tag] = sev(c.weight);
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;background:#141416;border:1px solid #27272A;border-radius:20px"><tr><td style="padding:18px 18px 14px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td width="34" valign="middle"><div style="width:30px;height:30px;line-height:30px;border-radius:50%;background:${bg};border:1px solid ${col};text-align:center;font-family:${FONT};font-size:13px;font-weight:700;color:${col}">${i + 1}</div></td>
+<td valign="middle" style="padding-left:10px;font-family:${FONT};font-size:16px;line-height:21px;font-weight:600;color:#F5F5F6">${esc(c.label)}</td>
+<td valign="middle" align="right" style="white-space:nowrap"><span style="display:inline-block;padding:4px 10px;border-radius:99px;background:${bg};font-family:${MONO};font-size:9px;letter-spacing:1px;text-transform:uppercase;color:${col}">${tag}</span></td>
+</tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;border-top:1px solid #232327">
+${c.detail ? line("Găsit", esc(c.detail)) : ""}${copy ? line("De ce", esc(copy.why)) + `<tr><td colspan="2" height="6" style="font-size:0">&nbsp;</td></tr>` + line("Soluție", esc(copy.fix), true) : ""}
+</table></td></tr></table>`;
   }).join("");
-  const speedRows = (a.lcp ? row("Încărcarea conținutului principal (LCP)", esc(a.lcp), "ținta: sub 2,5 s") : "") + (a.tbt ? row("Timp de blocare (TBT)", esc(a.tbt), "ținta: sub 200 ms") : "") + (a.cls ? row("Stabilitate vizuală (CLS)", esc(a.cls), "ținta: sub 0,1") : "");
+
+  // Viteza.
+  const metric = (k: string, v: string | undefined, target: string) => v ? `<td valign="top" width="33%" style="padding:12px 10px;background:#111113;border:1px solid #27272A;border-radius:14px"><p style="margin:0;font-family:${MONO};font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#8C8C93">${k}</p><p style="margin:6px 0 0;font-size:18px;font-weight:600;color:#F5F5F6">${esc(v)}</p><p style="margin:2px 0 0;font-size:11px;color:#5E5E65">țintă ${target}</p></td>` : "";
+  const mets = [metric("Încărcare (LCP)", a.lcp, "< 2,5 s"), metric("Blocare (TBT)", a.tbt, "< 200 ms"), metric("Stabilitate (CLS)", a.cls, "< 0,1")].filter(Boolean);
   const opps = (a.opportunities ?? []).slice(0, 4);
-  const speed = speedRows || opps.length ? `${label("Viteza pe telefon")}
-<p style="margin:6px 0 0">Am măsurat cu Google Lighthouse, pe un telefon simulat cu conexiune 4G, adică exact cum te vede Google.</p>
-${speedRows ? tbl(speedRows) : ""}${opps.length ? `<p style="margin:12px 0 0;color:#8C8C93">Ce ar accelera site-ul cel mai mult:</p><ul style="margin:6px 0 0;padding-left:18px">${opps.map((o) => `<li style="margin:5px 0">${esc(o)}</li>`).join("")}</ul>` : ""}` : "";
-  const good = passed.length ? `${label("Ce funcționează deja")}<p style="margin:6px 0 0">${passed.map((c) => `<span style="color:#3DD68C">&#10003;</span>&nbsp;${esc(c.label)}`).join("<br>")}</p>` : "";
-  const legacy = !checks.length && a.issues.length ? `<ul style="margin:6px 0 0;padding-left:18px">${a.issues.map((i) => `<li style="margin:5px 0">${esc(i)}</li>`).join("")}</ul>` : "";
+  const speed = mets.length || opps.length ? `${label("Viteza pe telefon")}
+<p style="margin:0;color:#8C8C93;font-size:14px">Măsurată cu Google Lighthouse, pe un telefon simulat cu 4G, adică exact cum te vede Google.</p>
+${mets.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;table-layout:fixed"><tr>${mets.join('<td width="8" style="font-size:0">&nbsp;</td>')}</tr></table>` : ""}
+${opps.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;background:#141416;border:1px solid #27272A;border-radius:16px"><tr><td style="padding:14px 16px"><p style="margin:0 0 6px;font-size:13px;color:#8C8C93">Ce ar accelera site-ul cel mai mult</p>${opps.map((o) => `<p style="margin:6px 0 0;font-size:14px;color:#C4C4CA"><span style="color:#FF7A45">&rarr;</span>&nbsp; ${esc(o)}</p>`).join("")}</td></tr></table>` : ""}` : "";
+
+  // Ce funcționează: două coloane.
+  const half = Math.ceil(passed.length / 2);
+  const col = (arr: typeof passed) => arr.map((c) => `<p style="margin:0 0 8px;font-size:13px;line-height:19px;color:#C4C4CA"><span style="display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#0F1F17;color:#3DD68C;text-align:center;font-size:11px;margin-right:6px">&#10003;</span>${esc(c.label)}</p>`).join("");
+  const good = passed.length ? `${label("Ce funcționează deja")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td valign="top" width="50%" style="padding-right:8px">${col(passed.slice(0, half))}</td><td valign="top" width="50%">${col(passed.slice(half))}</td></tr></table>` : "";
+
+  // Partea a doua: card cu ce urmează.
+  const nextItem = (t: string) => `<p style="margin:8px 0 0;font-size:14px;color:#E4E4E7"><span style="color:#FF7A45">&#9679;</span>&nbsp; ${t}</p>`;
+  const next = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:30px 0 0;border:1px solid #3A2418;border-radius:22px;background:#1A1310;background-image:linear-gradient(160deg,#23160F,#141416)"><tr><td style="padding:22px 22px 20px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding:5px 12px;border-radius:99px;background:#0F1F17;font-family:${MONO};font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#3DD68C">&#10003; Partea 1 · acum</td><td width="8"></td><td style="padding:5px 12px;border-radius:99px;background:#2A1A12;font-family:${MONO};font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#FF7A45">Partea 2 · în 24 de ore</td></tr></table>
+<p style="margin:14px 0 0;font-family:${FONT};font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.4px;color:#F5F5F6">Urmează analiza completă, făcută de noi pe site-ul tău.</p>
+${nextItem("Capturi adnotate de pe telefon și desktop")}${nextItem("Primul ecran și drumul până la comandă")}${nextItem("Lizibilitate, design și încredere")}${nextItem("PDF cu planul de acțiune, ordonat după impact")}
+</td></tr></table>`;
+
+  const legacy = !checks.length && a.issues.length ? `${label("Ce aș repara întâi")}<ul style="margin:0;padding-left:18px">${a.issues.map((i) => `<li style="margin:5px 0">${esc(i)}</li>`).join("")}</ul>` : "";
+
   return layout({
     preheader: `Analiza pentru ${host}: ce am găsit, de ce contează și cum se repară.`,
     eyebrow: "Audit gratuit · partea 1 din 2",
     title: "Prima analiză a site-ului tău.",
     titleDim: host,
-    body: `<p>${a.name ? `Bună, ${esc(a.name.split(" ")[0])}. ` : ""}Am analizat ${esc(host)} pe un telefon simulat, cum îl vede majoritatea clienților tăi și cum îl vede Google.</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0"><tr>${cells}</tr></table>
-${label("Pe scurt")}<p style="margin:6px 0 0;color:#F5F5F6">${esc(auditVerdict(a.seo ?? null, failed.length, a.perf ?? null))}</p>
+    body: `<p style="margin:0">${a.name ? `Bună, ${esc(a.name.split(" ")[0])}. ` : ""}Am analizat ${esc(host)} pe un telefon simulat, cum îl văd majoritatea clienților tăi și cum îl vede Google.</p>
+${scores}${tally}${verdict}
 ${failed.length ? `${label("Ce am găsit, în ordinea importanței")}${findings}` : legacy}
 ${speed}
 ${good}
-${label("Partea a doua, în 24 de ore")}
-<p style="margin:6px 0 0">Aceasta este analiza tehnică automată. <b style="color:#F5F5F6">În 24 de ore îți trimitem analiza completă</b>, făcută de noi pe site-ul tău: capturi adnotate de pe telefon și desktop, primul ecran, drumul până la comandă, lizibilitate, încredere și un PDF cu planul de acțiune, ordonat după impact.</p>
-<p style="margin:22px 0 0">Vrei să discutăm rezultatele mai devreme? O discuție de 20 de minute, gratuită, fără obligații.</p>`,
+${next}
+<p style="margin:26px 0 0">Vrei să discutăm rezultatele mai devreme? O discuție de 20 de minute, gratuită, fără obligații.</p>`,
     cta: "Programează discuția",
     ctaUrl: `${SITE_URL}/?discutie=1`,
     foot: "Ai primit acest email pentru că ai cerut un audit gratuit pe golunar.ro. Întrebări? Răspunde direct la acest email.",

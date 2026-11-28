@@ -63,7 +63,7 @@ export async function POST(req: Request) {
       url: result.finalUrl,
       scores: [
         { label: "Viteză", value: s.performance }, { label: "SEO", value: s.seo },
-        { label: "Accesibilitate", value: s.accessibility }, { label: "Bune practici", value: s.bestPractices },
+        { label: "Accesibilitate", value: s.accessibility }, { label: "Practici", value: s.bestPractices },
       ].filter((x) => result.psi || x.label === "SEO"),
       issues, lcp: result.metrics.lcp, cls: result.metrics.cls, tbt: result.metrics.tbt,
       name: d.name, checks: result.checks, opportunities: result.opportunities, seo: s.seo, perf: s.performance,
