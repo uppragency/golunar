@@ -70,7 +70,7 @@ export default function AuditTool() {
   const r = res?.result;
   return (
     <>
-      <form className="audit-form card form-dark" onSubmit={submit} aria-busy={busy}>
+      <form id="audit-form" className="audit-form card form-dark" onSubmit={submit} aria-busy={busy} style={{ scrollMarginTop: 110 }}>
         <div className="fld audit-url">
           <label htmlFor="au-url">Adresa site-ului</label>
           <input id="au-url" name="url" placeholder="firmata.ro" required inputMode="url" autoComplete="url" autoCapitalize="off" spellCheck={false} />

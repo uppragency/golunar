@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/site/PageShell";
 import AuditTool from "@/components/site/AuditTool";
+import AuditShowcase from "@/components/site/AuditShowcase";
 import { SITE_URL } from "@/lib/env";
 
 const TITLE = "Audit SEO gratuit pentru site: viteză, SEO și mobil în 60 de secunde";
@@ -35,6 +36,7 @@ export default function AuditPage() {
       ctaTitle={<>Vrei problemele rezolvate, nu doar găsite? <span>Le reparăm în abonament.</span></>}
     >
       <AuditTool />
+      <AuditShowcase />
       <article className="article" style={{ marginTop: 64 }}>
         <h2>Ce primești din audit</h2>
         <ul>

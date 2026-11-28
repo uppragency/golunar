@@ -148,7 +148,7 @@ export function auditReport(a: AuditEmail) {
   // Bilanț: câte probleme, câte trecute.
   const stat = (n: number, t: string, col: string) => `<td style="padding:10px 14px;background:#111113;border:1px solid #27272A;border-radius:99px;white-space:nowrap"><span style="font-family:${FONT};font-size:16px;font-weight:700;color:${col}">${n}</span><span style="font-size:13px;color:#8C8C93">&nbsp; ${t}</span></td>`;
   const urgent = failed.filter((c) => c.weight >= 3).length;
-  const tally = checks.length ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0"><tr>${stat(failed.length, "de reparat", "#FF7A45")}<td width="8"></td>${stat(passed.length, "în regulă", "#3DD68C")}${urgent ? `<td width="8"></td>${stat(urgent, urgent === 1 ? "urgentă" : "urgente", "#FF5B5B")}` : ""}</tr></table>` : "";
+  const tally = checks.length ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0"><tr>${failed.length ? `${stat(failed.length, "de reparat", "#FF7A45")}<td width="8"></td>` : ""}${stat(passed.length, "în regulă", "#3DD68C")}${urgent ? `<td width="8"></td>${stat(urgent, urgent === 1 ? "urgentă" : "urgente", "#FF5B5B")}` : ""}</tr></table>` : "";
 
   // Concluzia, în card evidențiat.
   const verdict = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 0"><tr><td width="4" style="background:#FF5B1F;border-radius:4px;font-size:0">&nbsp;</td><td style="padding:16px 18px;background:#1C1512;border-radius:0 16px 16px 0">
@@ -189,7 +189,7 @@ ${opps.length ? `<table role="presentation" width="100%" cellpadding="0" cellspa
   // Partea a doua: card cu ce urmează.
   const nextItem = (t: string) => `<p style="margin:8px 0 0;font-size:14px;color:#E4E4E7"><span style="color:#FF7A45">&#9679;</span>&nbsp; ${t}</p>`;
   const next = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:30px 0 0;border:1px solid #3A2418;border-radius:22px;background:#1A1310;background-image:linear-gradient(160deg,#23160F,#141416)"><tr><td style="padding:22px 22px 20px">
-<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding:5px 12px;border-radius:99px;background:#0F1F17;font-family:${MONO};font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#3DD68C">&#10003; Partea 1 · acum</td><td width="8"></td><td style="padding:5px 12px;border-radius:99px;background:#2A1A12;font-family:${MONO};font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#FF7A45">Partea 2 · în 24 de ore</td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding:5px 10px;border-radius:99px;background:#0F1F17;font-family:${MONO};font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:#3DD68C;white-space:nowrap">&#10003; Acum</td><td width="6"></td><td style="padding:5px 10px;border-radius:99px;background:#2A1A12;font-family:${MONO};font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:#FF7A45;white-space:nowrap">În 24 de ore</td></tr></table>
 <p style="margin:14px 0 0;font-family:${FONT};font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.4px;color:#F5F5F6">Urmează analiza completă, făcută de noi pe site-ul tău.</p>
 ${nextItem("Capturi adnotate de pe telefon și desktop")}${nextItem("Primul ecran și drumul până la comandă")}${nextItem("Lizibilitate, design și încredere")}${nextItem("PDF cu planul de acțiune, ordonat după impact")}
 </td></tr></table>`;
