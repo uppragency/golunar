@@ -28,6 +28,7 @@ export default function AuditPage() {
       crumbs={[["/audit", "Audit gratuit"]]}
       eyebrow="Audit SEO gratuit"
       title={<>Cât de bun e site-ul tău? <span className="dim">Află în 60 de secunde.</span></>}
+      meta={<a href="#despre-audit" className="au-more"><span>Află mai multe despre audit</span><i aria-hidden="true">↓</i></a>}
       lede="Introdu adresa site-ului. Primești pe loc scorurile de viteză și SEO, iar în 24 de ore, pe email, analiza completă de design și conversie, cu capturi de pe site-ul tău și PDF."
       jsonLd={[
         { "@context": "https://schema.org", "@type": "WebApplication", name: "Audit SEO gratuit LUNAR", url: `${SITE_URL}/audit`, applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "ro-RO", offers: { "@type": "Offer", price: "0", priceCurrency: "RON" }, provider: { "@id": `${SITE_URL}/#org` } },

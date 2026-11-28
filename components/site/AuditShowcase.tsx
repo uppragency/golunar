@@ -27,8 +27,12 @@ const GUIDE: { t: string; d: string; items: string[] }[] = [
 export default function AuditShowcase() {
   return (
     <div className="au">
+      <a href="#despre-audit" className="au-jump">
+        <span className="au-jump-q">Ce conține auditul gratuit?</span>
+        <span className="au-more"><span>Află mai multe</span><i aria-hidden="true">↓</i></span>
+      </a>
       {/* Ce primești */}
-      <section className="au-sec">
+      <section className="au-sec" id="despre-audit">
         <div className="au-head">
           <div className="eyebrow">Ce primești</div>
           <h2>Un audit în două părți. <span className="dim">Nu doar un scor.</span></h2>
