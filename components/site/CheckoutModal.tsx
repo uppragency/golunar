@@ -116,7 +116,7 @@ export function CheckoutModal({ open, onClose, cart, cur, discount, onDiscount, 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setErr(null);
-    const bad = (Object.keys(checks) as FieldKey[]).filter((k) => checks[k](f[k])?.ok === false);
+    const bad = (["contact", "email", "phone", "cui", "name", "regCom", "address", "domain"] as FieldKey[]).filter((k) => checks[k](f[k])?.ok === false);
     if (bad.length) {
       setTouched(Object.fromEntries(bad.map((k) => [k, true])));
       const ids: Record<FieldKey, string> = { cui: "co-cui", name: "co-name", regCom: "co-reg", address: "co-addr", contact: "co-contact", email: "co-email", phone: "co-phone", domain: "co-dom" };
@@ -185,10 +185,15 @@ export function CheckoutModal({ open, onClose, cart, cur, discount, onDiscount, 
           ) : (
             <>
               <span className="eyebrow">Pasul 1 din 2</span>
-              <h3 style={{ marginTop: 14 }}>Date de facturare</h3>
-              <p style={{ color: "var(--inkmute)", fontSize: 14, marginBottom: 20 }}>Introdu CUI-ul. Completăm automat restul din ANAF.</p>
+              <h3 style={{ marginTop: 14 }}>Datele tale</h3>
+              <div style={{ height: 20 }} />
+              <div className="grid2">
+                <div className="fld"><label htmlFor="co-contact">Nume complet</label><span className="vwrap"><input id="co-contact" value={f.contact} onChange={set("contact")} onBlur={() => { touch("contact")(); saveDraft(); }} placeholder="Nume Prenume" required autoComplete="name" aria-invalid={st("contact")?.ok === false} />{mark("contact")}</span></div>
+                <div className="fld"><label htmlFor="co-email">Email (cont și facturi)</label><span className="vwrap"><input id="co-email" type="email" value={f.email} onChange={set("email")} onBlur={() => { touch("email")(); saveDraft(); }} placeholder="contabilitate@firma.ro" required autoComplete="email" aria-invalid={st("email")?.ok === false} />{mark("email")}</span></div>
+              </div>
+              <div className="fld"><label htmlFor="co-phone">Telefon</label><span className="vwrap"><input id="co-phone" type="tel" value={f.phone} onChange={set("phone")} onBlur={() => { touch("phone")(); mkPhone(f.phone); saveDraft(); }} placeholder="+40 7xx xxx xxx" autoComplete="tel" aria-invalid={st("phone")?.ok === false} />{mark("phone")}</span></div>
               <div className="fld">
-                <label htmlFor="co-cui">CUI</label>
+                <label htmlFor="co-cui">CUI firmă <span style={{ fontWeight: 400 }}>· completăm automat restul din ANAF</span></label>
                 <div className="cui">
                   <span className="vwrap"><input id="co-cui" value={f.cui} onChange={set("cui")} onBlur={touch("cui")} placeholder="RO12345678" required inputMode="text" autoComplete="off" aria-invalid={st("cui")?.ok === false} />{mark("cui")}</span>
                   <button type="button" onClick={lookup} disabled={busy === "anaf" || f.cui.replace(/\D/g, "").length < 2}>{busy === "anaf" ? "Caut…" : "Caută"}</button>
@@ -199,15 +204,7 @@ export function CheckoutModal({ open, onClose, cart, cur, discount, onDiscount, 
                 <div className="fld"><label htmlFor="co-reg">Nr. Reg. Com.</label><span className="vwrap"><input id="co-reg" value={f.regCom} onChange={set("regCom")} onBlur={touch("regCom")} aria-invalid={st("regCom")?.ok === false} />{mark("regCom")}</span></div>
               </div>
               <div className="fld"><label htmlFor="co-addr">Adresă sediu</label><span className="vwrap"><input id="co-addr" value={f.address} onChange={set("address")} onBlur={touch("address")} required autoComplete="street-address" aria-invalid={st("address")?.ok === false} />{mark("address")}</span></div>
-              <div className="grid2">
-                <div className="fld"><label htmlFor="co-contact">Persoană de contact</label><span className="vwrap"><input id="co-contact" value={f.contact} onChange={set("contact")} onBlur={() => { touch("contact")(); saveDraft(); }} placeholder="Nume Prenume" required autoComplete="name" aria-invalid={st("contact")?.ok === false} />{mark("contact")}</span></div>
-                <div className="fld"><label htmlFor="co-email">Email (cont și facturi)</label><span className="vwrap"><input id="co-email" type="email" value={f.email} onChange={set("email")} onBlur={() => { touch("email")(); saveDraft(); }} placeholder="contabilitate@firma.ro" required autoComplete="email" aria-invalid={st("email")?.ok === false} />{mark("email")}</span></div>
-              </div>
-              <div className="grid2">
-                <div className="fld"><label htmlFor="co-phone">Telefon</label><span className="vwrap"><input id="co-phone" type="tel" value={f.phone} onChange={set("phone")} onBlur={() => { touch("phone")(); mkPhone(f.phone); }} placeholder="+40 7xx xxx xxx" autoComplete="tel" aria-invalid={st("phone")?.ok === false} />{mark("phone")}</span></div>
-                <div className="fld"><label htmlFor="co-dom">Domeniu dorit</label><span className="vwrap"><input id="co-dom" value={f.domain} onChange={set("domain")} onBlur={touch("domain")} placeholder="firmata.ro" aria-invalid={st("domain")?.ok === false} />{mark("domain")}</span></div>
-              </div>
-              <p className="co-save">Îți salvăm comanda pe acest email. Dacă nu o finalizezi, îți trimitem cel mult două amintiri.</p>
+              <div className="fld"><label htmlFor="co-dom">Domeniu dorit</label><span className="vwrap"><input id="co-dom" value={f.domain} onChange={set("domain")} onBlur={touch("domain")} placeholder="firmata.ro" aria-invalid={st("domain")?.ok === false} />{mark("domain")}</span></div>
               <span className="eyebrow" style={{ marginTop: 20 }}>Pasul 2 din 2</span>
               <h3 style={{ marginTop: 14, fontSize: 22 }}>Metodă de plată</h3>
               <div className="pm">
@@ -224,7 +221,7 @@ export function CheckoutModal({ open, onClose, cart, cur, discount, onDiscount, 
                 <span>Accept <Link href="/legal/termeni" target="_blank" style={{ textDecoration: "underline" }}>contractul-cadru și condițiile abonamentului</Link>. Confirm că achiziționez în numele unei persoane juridice.</span>
               </label>
               {err && <p className="err" role="alert">{err}</p>}
-              <button className="btn btn-accent" style={{ width: "100%", justifyContent: "space-between", marginTop: 6 }} disabled={busy === "pay"}>
+              <button className="btn btn-accent co-go" style={{ width: "100%", justifyContent: "space-between", marginTop: 6 }} disabled={busy === "pay"}>
                 <span className="ic"><Arrow /></span>
                 <span>{busy === "pay" ? "Se procesează…" : pm === "card" ? `Plătește ${fmt(today, cur)}` : `Trimite comanda · ${fmt(today, cur)}`}</span>
                 <span style={{ width: 8 }} />
@@ -310,7 +307,7 @@ export function CheckoutModal({ open, onClose, cart, cur, discount, onDiscount, 
             )}
           </div>
           </>)}
-          {!done && <button className="btn btn-accent co-end" disabled={busy === "pay"}>
+          {!done && <button className="btn btn-accent co-go co-end" disabled={busy === "pay"}>
             <span className="ic"><Arrow /></span>
             <span>{busy === "pay" ? "Se procesează…" : pm === "card" ? `Plătește ${fmt(today, cur)}` : `Trimite comanda · ${fmt(today, cur)}`}</span>
             <span style={{ width: 8 }} />
