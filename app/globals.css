@@ -50,7 +50,7 @@ h2 .dim{color:var(--mute2)}
 .nav ul a{display:block;padding:8px 14px;border-radius:999px;font-size:14px;color:var(--mute);transition:color .2s,background .2s}
 .nav ul a,.nav .login{white-space:nowrap}
 @media (max-width:1180px){.nav ul a{padding:8px 10px}}
-@media (max-width:1080px){.nav ul,.nav .login{display:none}.burger{display:grid;place-items:center}}
+@media (max-width:980px){.nav ul,.nav .login{display:none}.burger{display:grid;place-items:center}}
 .nav ul a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .nav-r{display:flex;align-items:center;gap:8px}
 .seg{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
