@@ -123,7 +123,10 @@ export function CheckoutModal({ open, onClose, cart, cur, discount, onDiscount, 
       document.getElementById(ids[bad[0]])?.focus();
       return setErr("Verifică câmpurile marcate cu roșu.");
     }
-    if (!accept) return setErr("Bifează acceptarea contractului-cadru.");
+    if (!accept) {
+      document.getElementById("co-accept")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return setErr("Bifează acceptarea contractului-cadru.");
+    }
     setBusy("pay");
     try {
       const r = await fetch("/api/checkout", {
@@ -217,11 +220,11 @@ export function CheckoutModal({ open, onClose, cart, cur, discount, onDiscount, 
                 <div style={{ fontSize: 14, color: "var(--inkmute)" }}>După ce trimiți comanda, primești datele de plată pe ecran și pe email. Lansarea începe după ce confirmăm plata, de obicei în aceeași zi lucrătoare.</div>
               )}
               <label className="check">
-                <input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} />
+                <input id="co-accept" type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} />
                 <span>Accept <Link href="/legal/termeni" target="_blank" style={{ textDecoration: "underline" }}>contractul-cadru și condițiile abonamentului</Link>. Confirm că achiziționez în numele unei persoane juridice.</span>
               </label>
               {err && <p className="err" role="alert">{err}</p>}
-              <button className="btn btn-ink" style={{ width: "100%", justifyContent: "space-between", marginTop: 6 }} disabled={busy === "pay"}>
+              <button className="btn btn-accent" style={{ width: "100%", justifyContent: "space-between", marginTop: 6 }} disabled={busy === "pay"}>
                 <span className="ic"><Arrow /></span>
                 <span>{busy === "pay" ? "Se procesează…" : pm === "card" ? `Plătește ${fmt(today, cur)}` : `Trimite comanda · ${fmt(today, cur)}`}</span>
                 <span style={{ width: 8 }} />
@@ -307,6 +310,11 @@ export function CheckoutModal({ open, onClose, cart, cur, discount, onDiscount, 
             )}
           </div>
           </>)}
+          {!done && <button className="btn btn-accent co-end" disabled={busy === "pay"}>
+            <span className="ic"><Arrow /></span>
+            <span>{busy === "pay" ? "Se procesează…" : pm === "card" ? `Plătește ${fmt(today, cur)}` : `Trimite comanda · ${fmt(today, cur)}`}</span>
+            <span style={{ width: 8 }} />
+          </button>}
         </div>
         <button type="button" className="x" onClick={onClose} aria-label="Închide">✕</button>
       </form>
