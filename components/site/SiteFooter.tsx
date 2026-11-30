@@ -77,7 +77,7 @@ export default function SiteFooter({ onLead }: { onLead?: () => void }) {
             </div>
             <div>
               <h6>Resurse</h6>
-              <Link href="/audit">Audit SEO gratuit</Link>
+              <Link href="/audit">Audit site gratuit</Link>
               {RESOURCES.slice(0, 2).map((r) => <Link key={r.slug} href={`/resurse/${r.slug}`}>{r.title.split(":")[0]}</Link>)}
               <Link href="/lunar-vs-agentie-vs-ai">LUNAR vs agenție vs AI</Link><Link href="/tehnologii">Tehnologii</Link>
               <Link href="/resurse">Toate resursele →</Link>

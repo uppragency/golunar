@@ -4,11 +4,11 @@ import AuditTool from "@/components/site/AuditTool";
 import AuditShowcase from "@/components/site/AuditShowcase";
 import { SITE_URL } from "@/lib/env";
 
-const TITLE = "Audit SEO gratuit pentru site: viteză, SEO și mobil în 60 de secunde";
-const DESC = "Audit SEO gratuit pentru site-ul tău: scor de viteză Google, SEO tehnic, adaptare pe mobil și lista cu ce merită reparat întâi. În 24 de ore primești și analiza completă de design, cu capturi și PDF.";
+const TITLE = "Audit site gratuit: viteză, SEO și mobil în 60 de secunde";
+const DESC = "Audit site gratuit: scor de viteză Google, SEO tehnic, adaptare pe mobil și lista cu ce merită reparat întâi. În 24 de ore primești și analiza completă de design, cu capturi și PDF.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Audit SEO gratuit pentru site · LUNAR" },
+  title: { absolute: "Audit site gratuit · LUNAR" },
   description: DESC,
   alternates: { canonical: "/audit" },
   openGraph: { title: TITLE, description: DESC, url: "/audit", type: "website" },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const FAQ: [string, string][] = [
   ["Cât costă auditul?", "Nimic. Auditul este gratuit și nu te obligă la nimic. Primești rezultatul pe pagină și raportul pe email imediat, iar analiza completă de design, cu capturi și PDF, în 24 de ore."],
-  ["Ce verifică auditul SEO gratuit?", "Viteza de încărcare pe mobil măsurată cu Google Lighthouse, SEO tehnic (titlu, descriere, H1, canonical, indexare, date structurate), securitatea HTTPS, adaptarea pe telefon și accesibilitatea."],
+  ["Ce verifică auditul de site gratuit?", "Viteza de încărcare pe mobil măsurată cu Google Lighthouse, SEO tehnic (titlu, descriere, H1, canonical, indexare, date structurate), securitatea HTTPS, adaptarea pe telefon și accesibilitatea."],
   ["De ce se testează varianta de mobil?", "Google indexează site-urile după versiunea de mobil, iar majoritatea vizitatorilor vin de pe telefon. Un site lent pe mobil pierde clienți și poziții."],
   ["Ce conține analiza completă din 24 de ore?", "O analiză făcută pe site-ul tău, nu doar scoruri: capturi adnotate de pe telefon și desktop, primul ecran, drumul până la produse sau servicii, lizibilitatea, încrederea și ce vede Google. Primești un PDF cu planul de acțiune, ordonat după impact."],
   ["Cât de exact este scorul?", "Scorul de viteză variază cu câteva puncte de la un test la altul, în funcție de server și rețea. Contează tendința și problemele listate, nu un punct în plus sau în minus."],
@@ -26,12 +26,12 @@ export default function AuditPage() {
   return (
     <PageShell
       crumbs={[["/audit", "Audit gratuit"]]}
-      eyebrow="Audit SEO gratuit"
+      eyebrow="Audit site gratuit"
       title={<>Cât de bun e site-ul tău? <span className="dim">Află în 60 de secunde.</span></>}
       meta={<a href="#despre-audit" className="au-more"><span>Află mai multe despre audit</span><i aria-hidden="true">↓</i></a>}
       lede="Introdu adresa site-ului. Primești pe loc scorurile de viteză și SEO, iar în 24 de ore, pe email, analiza completă de design și conversie, cu capturi de pe site-ul tău și PDF."
       jsonLd={[
-        { "@context": "https://schema.org", "@type": "WebApplication", name: "Audit SEO gratuit LUNAR", url: `${SITE_URL}/audit`, applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "ro-RO", offers: { "@type": "Offer", price: "0", priceCurrency: "RON" }, provider: { "@id": `${SITE_URL}/#org` } },
+        { "@context": "https://schema.org", "@type": "WebApplication", name: "Audit site gratuit LUNAR", url: `${SITE_URL}/audit`, applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "ro-RO", offers: { "@type": "Offer", price: "0", priceCurrency: "RON" }, provider: { "@id": `${SITE_URL}/#org` } },
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       ]}
       ctaTitle={<>Vrei problemele rezolvate, nu doar găsite? <span>Le reparăm în abonament.</span></>}

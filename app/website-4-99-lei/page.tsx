@@ -90,7 +90,7 @@ export default function LaunchOffer() {
         <h2>De ce 4,99 lei?</h2>
         <p>Pentru că vrem să vezi diferența înainte să plătești abonamentul întreg. Prima lună acoperă designul și lansarea, adică exact partea pentru care o agenție clasică cere mii de lei în avans. Dacă după perioada minimă nu ești mulțumit, anulezi.</p>
         <div className="callout"><b>Condiții, pe scurt</b><p>Ofertă pentru firme fără abonament LUNAR anterior, verificate după CUI. Se aplică doar planului Esențial, doar primei rate. Nu se cumulează cu alte coduri. Perioada minimă a planului este de {E.minMonths} luni. Toate prețurile includ TVA.</p></div>
-        <p>Vrei să vezi întâi cum stă site-ul actual? Fă un <Link className="inl" href="/audit">audit SEO gratuit</Link> sau citește <Link className="inl" href="/cum-lucram">cum lucrăm, zi cu zi</Link>.</p>
+        <p>Vrei să vezi întâi cum stă site-ul actual? Fă un <Link className="inl" href="/audit">audit de site gratuit</Link> sau citește <Link className="inl" href="/cum-lucram">cum lucrăm, zi cu zi</Link>.</p>
         <h2>Întrebări frecvente</h2>
         {FAQ.map(([q, a]) => (<div key={q}><h3>{q}</h3><p>{a}</p></div>))}
       </article>

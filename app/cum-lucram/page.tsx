@@ -85,7 +85,7 @@ export default function HowWeWork() {
       <article className="article">
         <h2>Întrebări frecvente</h2>
         {FAQ.map(([q, a]) => (<div key={q}><h3>{q}</h3><p>{a}</p></div>))}
-        <p>Vrei să știi cum arată site-ul tău acum? Fă un <Link className="inl" href="/audit">audit SEO gratuit</Link> în 60 de secunde.</p>
+        <p>Vrei să știi cum arată site-ul tău acum? Fă un <Link className="inl" href="/audit">audit de site gratuit</Link> în 60 de secunde.</p>
       </article>
     </PageShell>
   );

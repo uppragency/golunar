@@ -172,6 +172,7 @@ export default function Landing() {
           <li><a href="#abonamente">Abonamente</a></li>
           <li><a href="#intrebari">Întrebări</a></li>
           <li><a href="#resurse">Resurse</a></li>
+          <li><Link href="/audit">Audit site</Link></li>
         </ul>
         <div className="nav-r">
           <CurSeg cur={cur} onChange={switchCur} />
@@ -186,7 +187,7 @@ export default function Landing() {
       <div id="mnav" className={`mnav${menu ? " on" : ""}`} aria-hidden={!menu} onClick={(e) => e.target === e.currentTarget && setMenu(false)}>
         <div className="mnav-in">
           <ul>
-            {[["#proces", "Proces"], ["#portofoliu", "Portofoliu"], ["#abonamente", "Abonamente"], ["#intrebari", "Întrebări"], ["#resurse", "Resurse"], ["/contact", "Contact"]].map(([href, label], i) => (
+            {[["#proces", "Proces"], ["#portofoliu", "Portofoliu"], ["#abonamente", "Abonamente"], ["#intrebari", "Întrebări"], ["#resurse", "Resurse"], ["/audit", "Audit site"], ["/contact", "Contact"]].map(([href, label], i) => (
               <li key={href} style={{ transitionDelay: menu ? `${80 + i * 45}ms` : "0ms" }}>
                 <a href={href} tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)}><span className="mono">0{i + 1}</span>{label}</a>
               </li>

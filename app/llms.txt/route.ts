@@ -43,7 +43,7 @@ ${addons}
 - [Pagina principală și abonamente](${SITE_URL}/)
 - [Website la 4,99 lei în prima lună](${SITE_URL}/website-4-99-lei)
 - [Cum lucrăm, zi cu zi](${SITE_URL}/cum-lucram)
-- [Audit SEO gratuit](${SITE_URL}/audit)
+- [Audit site gratuit](${SITE_URL}/audit)
 - [Întrebări frecvente](${SITE_URL}/intrebari-frecvente)
 - [Migrare website gratuită](${SITE_URL}/migrare-website)
 - [Portofoliu](${SITE_URL}/portofoliu)

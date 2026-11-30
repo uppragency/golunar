@@ -6,7 +6,7 @@ import { CATEGORIES, RESOURCES, type ResourceCategory } from "@/lib/resources";
 
 /** Instrumente care trăiesc în afara /resurse, afișate în hub. */
 const TOOLS = [
-  { href: "/audit", kicker: "Instrument gratuit", title: "Audit SEO gratuit pentru site-ul tău", excerpt: "Viteza pe mobil, SEO tehnic și ce merită reparat întâi, în 60 de secunde. Raportul complet vine pe email.", meta: "1 min · rezultat instant", cat: "instrument" as ResourceCategory },
+  { href: "/audit", kicker: "Instrument gratuit", title: "Audit site gratuit", excerpt: "Viteza pe mobil, SEO tehnic și ce merită reparat întâi, în 60 de secunde. Raportul complet vine pe email.", meta: "1 min · rezultat instant", cat: "instrument" as ResourceCategory },
 ];
 
 export default function ResourceHub() {

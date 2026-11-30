@@ -5,7 +5,7 @@ import Link from "next/link";
 import { LeadModal } from "./LeadModal";
 import PromoBar from "./PromoBar";
 
-const LINKS: [string, string][] = [["/#proces", "Proces"], ["/#portofoliu", "Portofoliu"], ["/#abonamente", "Abonamente"], ["/resurse", "Resurse"], ["/intrebari-frecvente", "Întrebări"], ["/contact", "Contact"]];
+const LINKS: [string, string][] = [["/#proces", "Proces"], ["/#portofoliu", "Portofoliu"], ["/#abonamente", "Abonamente"], ["/resurse", "Resurse"], ["/audit", "Audit site"], ["/intrebari-frecvente", "Întrebări"], ["/contact", "Contact"]];
 
 export default function SubHeader() {
   const [lead, setLead] = useState(false);
@@ -24,7 +24,7 @@ export default function SubHeader() {
       <PromoBar />
       <nav className="nav" aria-label="Principal">
         <Link href="/" className="logo"><i />LUNAR</Link>
-        <ul>{LINKS.slice(0, 4).map(([h, l]) => <li key={h}><Link href={h}>{l}</Link></li>)}</ul>
+        <ul>{LINKS.slice(0, 5).map(([h, l]) => <li key={h}><Link href={h}>{l}</Link></li>)}</ul>
         <div className="nav-r">
           <Link href="/cont" className="login">Contul meu</Link>
           <button className={`burger${menu ? " on" : ""}`} aria-label={menu ? "Închide meniul" : "Deschide meniul"} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
