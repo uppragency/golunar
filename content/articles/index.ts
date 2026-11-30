@@ -11,6 +11,11 @@ import a8 from "./obligatii-legale-site-firma";
 import a9 from "./seo-local-ghid";
 import a10 from "./site-de-prezentare-ce-pagini-trebuie-sa-aiba";
 import a11 from "./site-sau-pagina-de-facebook";
+import a12 from "./analiza-site-concurenta";
+import a13 from "./cat-costa-un-audit-seo";
+import a14 from "./cum-faci-un-audit-seo";
+import a15 from "./instrumente-gratuite-audit-site";
+import a16 from "./raport-audit-seo-cum-il-citesti";
 
 /** Articolele lungi din Resurse, randate de app/resurse/[slug]. */
 export const ARTICLES: Record<string, Article> = {
@@ -26,4 +31,9 @@ export const ARTICLES: Record<string, Article> = {
   "seo-local-ghid": a9,
   "site-de-prezentare-ce-pagini-trebuie-sa-aiba": a10,
   "site-sau-pagina-de-facebook": a11,
+  "analiza-site-concurenta": a12,
+  "cat-costa-un-audit-seo": a13,
+  "cum-faci-un-audit-seo": a14,
+  "instrumente-gratuite-audit-site": a15,
+  "raport-audit-seo-cum-il-citesti": a16,
 };

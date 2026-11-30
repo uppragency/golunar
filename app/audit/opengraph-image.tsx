@@ -5,5 +5,5 @@ export const size = OG_SIZE;
 export const contentType = OG_TYPE;
 
 export default function Image() {
-  return ogImage({ kicker: "Audit site gratuit", title: "Cât de bun e site-ul tău?", dim: "Viteză, SEO și mobil în 60 de secunde." });
+  return ogImage({ kicker: "Audit site gratuit · LUNAR", title: "Audit site gratuit:", dim: "SEO, viteză și mobil în 60 de secunde." });
 }

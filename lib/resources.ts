@@ -21,9 +21,77 @@ export type Resource = {
   keyword: string;
   metaTitle: string;
   metaDesc: string;
+  /** Grup tematic: articolele din același grup se recomandă între ele. */
+  cluster?: "audit";
 };
 
 export const RESOURCES: Resource[] = [
+  {
+    slug: "cum-faci-un-audit-seo",
+    cluster: "audit",
+    title: "Cum faci un audit SEO: ghid pas cu pas, cu checklist",
+    excerpt: "Ordinea corectă a verificărilor: indexare, SEO tehnic, viteză pe mobil, conținut și autoritate. Cu checklist de 15 puncte, gata de bifat.",
+    kicker: "Ghid · Checklist",
+    categories: ["ghid", "checklist"],
+    minutes: 9,
+    extra: "checklist inclus",
+    updated: "2026-11-30",
+    keyword: "cum faci un audit SEO",
+    metaTitle: "Cum faci un audit SEO pas cu pas, cu checklist",
+    metaDesc: "Cum faci un audit SEO gratuit, pas cu pas: indexare, SEO tehnic, viteză pe mobil, conținut și autoritate. Checklist de 15 puncte pentru site-ul tău.",
+  },
+  {
+    slug: "cat-costa-un-audit-seo",
+    cluster: "audit",
+    title: "Cât costă un audit SEO: gratuit sau plătit?",
+    excerpt: "Ce primești dintr-un audit SEO gratuit, ce justifică unul plătit, prețuri orientative în România și cum recunoști un raport slab.",
+    kicker: "Ghid · Prețuri",
+    categories: ["ghid", "articol"],
+    minutes: 6,
+    updated: "2026-11-30",
+    keyword: "cât costă un audit SEO",
+    metaTitle: "Cât costă un audit SEO? Gratuit vs plătit, prețuri",
+    metaDesc: "Cât costă un audit SEO în România: ce include un audit SEO gratuit, ce primești în plus la unul plătit și cum alegi. Prețuri orientative și semnale de alarmă.",
+  },
+  {
+    slug: "instrumente-gratuite-audit-site",
+    cluster: "audit",
+    title: "Instrumente gratuite pentru audit de site: 8 unelte utile",
+    excerpt: "Ce verifici cu fiecare unealtă gratuită, de la Search Console la Screaming Frog, unde se oprește versiunea gratuită și în ce ordine le folosești.",
+    kicker: "Ghid · Unelte",
+    categories: ["ghid", "instrument"],
+    minutes: 8,
+    updated: "2026-11-30",
+    keyword: "instrumente audit site gratuit",
+    metaTitle: "Instrumente gratuite pentru audit site: 8 unelte",
+    metaDesc: "Instrumente gratuite pentru audit de site și audit SEO: Search Console, PageSpeed Insights, Lighthouse, Screaming Frog și altele. Ce verifici cu fiecare.",
+  },
+  {
+    slug: "raport-audit-seo-cum-il-citesti",
+    cluster: "audit",
+    title: "Raport de audit SEO: cum îl citești și ce repari întâi",
+    excerpt: "Scorurile Lighthouse și indicatorii de viteză explicați simplu, plus o metodă în trei trepte ca să transformi orice raport într-o listă scurtă de acțiuni.",
+    kicker: "Ghid",
+    categories: ["ghid", "articol"],
+    minutes: 7,
+    updated: "2026-11-30",
+    keyword: "raport audit SEO",
+    metaTitle: "Raport audit SEO: cum îl citești și ce repari întâi",
+    metaDesc: "Cum citești un raport de audit SEO: ce înseamnă scorurile, LCP, CLS și TBT, ce probleme sunt urgente și ce avertismente poți ignora. Ghid pe înțeles.",
+  },
+  {
+    slug: "analiza-site-concurenta",
+    cluster: "audit",
+    title: "Analiza site-ului concurenței: gratuit, în 30 de minute",
+    excerpt: "Afli cine apare înaintea ta în Google, rulezi un audit pe fiecare site, compari paginile și profilurile din hartă și găsești ce lipsește la toți.",
+    kicker: "Ghid · Concurență",
+    categories: ["ghid", "articol"],
+    minutes: 6,
+    updated: "2026-11-30",
+    keyword: "analiza site concurență",
+    metaTitle: "Analiza site-ului concurenței: ghid gratuit",
+    metaDesc: "Analiza site-ului concurenței pas cu pas, cu instrumente gratuite: cine apare înaintea ta în Google, ce fac mai bine și unde ai un avantaj.",
+  },
   {
     slug: "abonament-vs-plata-unica",
     title: "Abonament sau plată unică: costul real pe 3 ani",

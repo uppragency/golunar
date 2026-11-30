@@ -10,7 +10,7 @@ import { Arrow } from "./visuals";
 const fmtDate = (d: string) => new Date(d).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" });
 
 export default function ResourceShell({ r, children, faq }: { r: Resource; children: React.ReactNode; faq?: [string, string][] }) {
-  const related = RESOURCES.filter((x) => x.slug !== r.slug).slice(0, 3);
+  const related = RESOURCES.filter((x) => x.slug !== r.slug && x.cluster === r.cluster).slice(0, 3);
   const jsonLd = [
     {
       "@context": "https://schema.org",
