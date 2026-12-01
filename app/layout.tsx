@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import VercelAnalytics from "@/components/VercelAnalytics";
 import RefCapture from "@/components/RefCapture";
+import VisitPing from "@/components/VisitPing";
 import Gtm, { GtmNoScript } from "@/components/Gtm";
 import CookieBanner from "@/components/CookieBanner";
 import Mktr from "@/components/Mktr";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <VercelAnalytics />
         <RefCapture />
+        <VisitPing />
         <CookieBanner />
         <Mktr />
         <Clarity />

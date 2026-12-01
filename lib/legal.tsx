@@ -185,6 +185,7 @@ export const LEGAL: Record<string, { title: string; lede: string; description: s
           <li><b>Microsoft Clarity</b> (_clck, _clsk, CLID): modul în care vizitatorii folosesc paginile (click-uri, derulare), ca să îmbunătățim site-ul. Datele din formulare sunt mascate. Durată: până la 1 an.</li>
           <li><b>Meta Pixel</b> (_fbp), dacă este activat: măsurarea campaniilor Facebook și Instagram. Durată: până la 90 de zile.</li>
         </ul>
+        <p>Pentru statistici de bază (pagini vizitate, sursa vizitei, pașii din auditul gratuit) folosim și o măsurare proprie fără cookie-uri: sursa vizitei și un cod aleator stau doar în tabul deschis (sessionStorage) și se șterg când îl închizi. Nu salvăm adresa IP și nu te putem recunoaște de la o vizită la alta.</p>
         <p>Folosim și Vercel Web Analytics, care măsoară vizitele fără cookie-uri și fără date care te identifică, și Sentry, care ne anunță erorile tehnice ale site-ului fără să plaseze cookie-uri.</p>
 
         <h2>4. Cum ștergi cookie-urile</h2>

@@ -16,6 +16,8 @@ const Body = z.object({
   name: z.string().trim().min(2).max(120),
   website: z.string().optional(), // honeypot
   marketing: z.union([z.literal("1"), z.boolean()]).optional(),
+  // Sursa vizitei din tab (fără cookie), folosită când vizitatorul n-a acceptat cookie-urile.
+  src: z.object({ s: z.string().max(60), m: z.string().max(40), c: z.string().max(80), l: z.string().max(80) }).partial().optional(),
 });
 
 // Limită simplă per instanță: 5 audituri / oră / IP.
@@ -27,6 +29,12 @@ function limited(ip: string) {
   hits.set(ip, [...list, now]);
   return false;
 }
+
+const cleanSrc = (v?: { s?: string; m?: string; c?: string; l?: string }) => {
+  if (!v?.s) return null;
+  const t = (x: unknown, n: number) => String(x ?? "").replace(/[^\p{L}\p{N} ._/:-]/gu, "").slice(0, n);
+  return { s: t(v.s, 60), m: t(v.m, 40), c: t(v.c, 80), l: t(v.l, 80) };
+};
 
 export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => ({})));
@@ -52,7 +60,7 @@ export async function POST(req: Request) {
   const { error } = await supabase.rpc("submit_lead", {
     p_name: d.name, p_email: d.email, p_phone: "", p_company: "", p_message: `Audit: ${result.finalUrl}`,
     p_plan: "", p_source: "audit", p_ref: ref ?? "",
-    p_meta: { full: "pending", src: await getSource(), marketing: d.marketing === true || d.marketing === "1", url: result.finalUrl, psi: result.psi, scores: s, failed: result.checks.filter((c) => !c.ok).map((c) => c.id) },
+    p_meta: { full: "pending", src: (await getSource()) ?? cleanSrc(d.src), marketing: d.marketing === true || d.marketing === "1", url: result.finalUrl, psi: result.psi, scores: s, failed: result.checks.filter((c) => !c.ok).map((c) => c.id) },
   });
   if (error) reportError("audit-lead", error);
   after(() => syncContact({ email: d.email, name: d.name, kind: "lead", marketing: d.marketing === true || d.marketing === "1", tags: ["lead-audit"] }));

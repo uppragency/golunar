@@ -2,7 +2,8 @@
 
 import { track } from "@/lib/track";
 import { mkCustom, mkIdentify } from "@/lib/mktr";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ping, visitSrc } from "@/lib/visit";
 import { Arrow } from "./visuals";
 
 type Check = { id: string; label: string; ok: boolean; detail?: string };
@@ -38,6 +39,8 @@ export default function AuditTool() {
   const [step, setStep] = useState(0);
   const [err, setErr] = useState<string | null>(null);
   const [res, setRes] = useState<{ result: Result; issues: string[] } | null>(null);
+  const started = useRef(false);
+  const onStart = () => { if (!started.current) { started.current = true; ping("audit_start"); } };
 
   useEffect(() => {
     if (!busy) return;
@@ -52,10 +55,11 @@ export default function AuditTool() {
     setBusy(true);
     const data = Object.fromEntries(new FormData(e.currentTarget));
     try {
-      const r = await fetch("/api/audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+      const r = await fetch("/api/audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...data, src: visitSrc() }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || "Auditul nu a putut fi realizat.");
       setRes(j);
+      ping("audit_submit");
       track("generate_lead", { lead_source: "audit" });
       mkIdentify(String(data.email ?? ""), String(data.name ?? ""));
       mkCustom("lead_audit", String(data.email ?? ""), { url: String(data.url ?? "") });
@@ -70,7 +74,7 @@ export default function AuditTool() {
   const r = res?.result;
   return (
     <>
-      <form id="audit-form" className="audit-form card form-dark" onSubmit={submit} aria-busy={busy} style={{ scrollMarginTop: 110 }}>
+      <form id="audit-form" className="audit-form card form-dark" onSubmit={submit} onFocus={onStart} aria-busy={busy} style={{ scrollMarginTop: 110 }}>
         <div className="fld audit-url">
           <label htmlFor="au-url">Adresa site-ului</label>
           <input id="au-url" name="url" placeholder="firmata.ro" required inputMode="url" autoComplete="url" autoCapitalize="off" spellCheck={false} />
