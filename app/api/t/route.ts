@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { z } from "zod";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
 
 // Măsurare fără cookie-uri: nu salvăm IP, user agent sau alt identificator persistent.
 const t = (n: number) => z.string().max(400).transform((v) => v.replace(/[^\p{L}\p{N} ._/:+-]/gu, "").slice(0, n));
@@ -21,13 +21,11 @@ export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return new NextResponse(null, { status: 204 });
   const d = parsed.data;
-  const db = createAdminClient();
-  if (db) {
-    await db.from("site_events").insert({
-      name: d.n, path: d.p, sid: d.sid,
-      s: d.src?.s ?? "", m: d.src?.m ?? "", c: d.src?.c ?? "", landing: d.src?.l ?? "",
-      device: d.mob ? "mobile" : "desktop",
-    });
-  }
+  const db = await createClient();
+  await db.rpc("log_site_event", {
+    p_name: d.n, p_path: d.p, p_sid: d.sid,
+    p_s: d.src?.s ?? "", p_m: d.src?.m ?? "", p_c: d.src?.c ?? "", p_landing: d.src?.l ?? "",
+    p_device: d.mob ? "mobile" : "desktop",
+  });
   return new NextResponse(null, { status: 204 });
 }
