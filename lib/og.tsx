@@ -44,3 +44,31 @@ export async function ogImage({ kicker, title, dim, foot = "golunar.ro" }: { kic
     { ...OG_SIZE, fonts: await loadFonts() },
   );
 }
+
+/** Imagine pătrată de produs (feed theMarketer, blocuri de produse în email). */
+export async function productImage({ kicker, title, price, note }: { kicker: string; title: string; price: string; note: string }) {
+  return new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "72px", background: "#0B0B0C", color: "#F5F5F6", fontFamily: "Geist", position: "relative" }}>
+        <div style={{ position: "absolute", left: 180, top: 520, width: 1000, height: 1000, borderRadius: 9999, background: "radial-gradient(circle at 50% 30%, rgba(255,91,31,0.5), rgba(255,91,31,0) 60%)", display: "flex" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <img src={LOGO_MARK} width={52} height={52} alt="" />
+          <div style={{ fontSize: 42, fontWeight: 600, letterSpacing: -1.5 }}>LUNAR</div>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: "GeistMono", fontSize: 28, letterSpacing: 3, textTransform: "uppercase", color: "#8C8C93" }}>
+            <div style={{ width: 12, height: 12, borderRadius: 9999, background: "#FF5B1F", display: "flex" }} />
+            {kicker}
+          </div>
+          <div style={{ display: "flex", fontSize: title.length > 22 ? 84 : 104, fontWeight: 600, letterSpacing: -3, lineHeight: 1.02 }}>{title}</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
+            <span style={{ fontSize: 72, fontWeight: 600, color: "#FF5B1F", letterSpacing: -2 }}>{price}</span>
+            <span style={{ fontSize: 34, color: "#8C8C93" }}>lei / lună</span>
+          </div>
+        </div>
+        <div style={{ display: "flex", fontFamily: "GeistMono", fontSize: 26, color: "#8C8C93", letterSpacing: 1 }}>{note}</div>
+      </div>
+    ),
+    { width: 1080, height: 1080, fonts: await loadFonts() },
+  );
+}

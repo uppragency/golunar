@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/env";
 
 /**
  * Feed de produse pentru theMarketer: planurile și opțiunile LUNAR, cu aceleași id-uri
- * ca evenimentele din lib/mktr.ts (view_product, add_to_cart, order). Prețuri în lei, TVA inclus.
+ * ca evenimentele din lib/mktr.ts (view_product, add_to_cart, order). Prețuri finale în lei.
  */
 export const revalidate = 3600;
 
@@ -22,7 +22,7 @@ const ADDON_DESC: Record<AddonCode, string> = {
 };
 
 function item(o: { id: string; name: string; desc: string; url: string; category: string; price: number }) {
-  const img = `${SITE_URL}/opengraph-image`;
+  const img = `${SITE_URL}/feed/img/${o.id}.png`;
   return `  <product>
     <id>${o.id}</id>
     <sku>${o.id}</sku>
@@ -51,7 +51,7 @@ export function GET() {
     item({ id: k, name: `Website pe abonament · Plan ${PLANS[k].name}`, desc: PLAN_DESC[k], url: `${SITE_URL}/?plan=${k}#abonamente`, category: "Website|Abonamente", price: PLANS[k].ron }),
   );
   const addons = (Object.keys(ADDONS) as AddonCode[]).map((k) =>
-    item({ id: k, name: ADDONS[k].name, desc: ADDON_DESC[k], url: `${SITE_URL}/#abonamente`, category: "Website|Opțiuni", price: ADDONS[k].ron }),
+    item({ id: k, name: ADDONS[k].name, desc: ADDON_DESC[k], url: `${SITE_URL}/?optiune=${k}#abonamente`, category: "Website|Opțiuni", price: ADDONS[k].ron }),
   );
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<products>\n${[...plans, ...addons].join("\n")}\n</products>\n`;
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
