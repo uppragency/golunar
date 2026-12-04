@@ -54,7 +54,7 @@ export default async function BillingPage() {
                 const [tone, label] = SPV_PILL[v.spv_status] ?? [undefined, v.spv_status];
                 return (
                   <tr key={v.id}>
-                    <td className="mono">{v.smartbill_series}-{v.smartbill_number}</td><td>{dateNum(v.issued_at)}</td><td>{v.period_label ?? "—"}</td>
+                    <td className="mono">{v.series}-{v.number}</td><td>{dateNum(v.issued_at)}</td><td>{v.period_label ?? "—"}</td>
                     <td className="r">{money(+v.total, v.currency, 2)}</td><td>{v.payment_label ?? "—"}</td><td><Pill tone={tone}>{label}</Pill></td>
                     <td className="r"><span className="dl">
                       {v.pdf_path ? <a className="btn-plain sm" href={`/api/files/${v.id}?k=pdf`}>PDF</a> : <button disabled title="PDF-ul apare după emiterea în SmartBill">PDF</button>}

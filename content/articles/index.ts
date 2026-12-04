@@ -16,6 +16,9 @@ import a13 from "./cat-costa-un-audit-seo";
 import a14 from "./cum-faci-un-audit-seo";
 import a15 from "./instrumente-gratuite-audit-site";
 import a16 from "./raport-audit-seo-cum-il-citesti";
+import a17 from "./promovare-online-firma-ilfov";
+import a18 from "./clienti-online-firma-chiajna";
+import a19 from "./pagini-zone-deservite-bucuresti-ilfov";
 
 /** Articolele lungi din Resurse, randate de app/resurse/[slug]. */
 export const ARTICLES: Record<string, Article> = {
@@ -36,4 +39,7 @@ export const ARTICLES: Record<string, Article> = {
   "cum-faci-un-audit-seo": a14,
   "instrumente-gratuite-audit-site": a15,
   "raport-audit-seo-cum-il-citesti": a16,
+  "promovare-online-firma-ilfov": a17,
+  "clienti-online-firma-chiajna": a18,
+  "pagini-zone-deservite-bucuresti-ilfov": a19,
 };

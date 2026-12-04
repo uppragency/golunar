@@ -141,7 +141,7 @@ async function markPaid(db: Awaited<ReturnType<typeof requireAdmin>>["supabase"]
     console.error("[smartbill]", e);
     spv = "error";
   }
-  await db.from("invoices").insert({ company_id: inst.company_id, installment_id: installmentId, smartbill_series: series, smartbill_number: number, issued_at: new Date().toISOString().slice(0, 10),
+  await db.from("invoices").insert({ company_id: inst.company_id, installment_id: installmentId, series: series, number: number, issued_at: new Date().toISOString().slice(0, 10),
     period_label: new Date(inst.due_date).toLocaleDateString("ro-RO", { month: "long", year: "numeric" }), total: gross, currency: inst.currency, payment_label: method, spv_status: spv });
   if (inst.number === 1) {
     await rewardReferrer(db, inst.company_id);

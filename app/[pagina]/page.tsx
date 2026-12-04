@@ -5,14 +5,14 @@ import { notFound } from "next/navigation";
 import PageShell from "@/components/site/PageShell";
 import { CITIES, INDUSTRIES, LANDINGS, landingBySlug, type City, type Industry } from "@/lib/landings";
 import { PLANS } from "@/lib/plans";
-import { CITY_LINKS, INDUSTRY_LINKS } from "@/lib/landing-links";
+import { CITY_LINKS, HIDDEN_LANDINGS, INDUSTRY_LINKS } from "@/lib/landing-links";
 import { SITE_URL } from "@/lib/env";
 import { RATE_PAGES, ratePageBySlug, type RatePage } from "@/lib/rate-pages";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const linked = [...INDUSTRY_LINKS, ...CITY_LINKS].map(([s]) => s).sort().join();
+  const linked = [...[...INDUSTRY_LINKS, ...CITY_LINKS].map(([s]) => s), ...HIDDEN_LANDINGS].sort().join();
   if (linked !== LANDINGS.map((l) => l.slug).sort().join()) throw new Error("lib/landing-links.ts nu corespunde cu lib/landings.ts");
   return [...LANDINGS, ...RATE_PAGES].map((l) => ({ pagina: l.slug }));
 }
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ pagina: s
 
 const faqLd = (faq: [string, string][]) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
 
-const serviceLd = (name: string, desc: string, url: string, area?: string) => ({
+const serviceLd = (name: string, desc: string, url: string, area?: string, areaType: "City" | "AdministrativeArea" = "City") => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name,
@@ -41,7 +41,7 @@ const serviceLd = (name: string, desc: string, url: string, area?: string) => ({
   url,
   serviceType: "Creare și administrare website pe abonament",
   provider: { "@id": `${SITE_URL}/#org` },
-  areaServed: area ? { "@type": "City", name: area } : { "@type": "Country", name: "România" },
+  areaServed: area ? { "@type": areaType, name: area } : { "@type": "Country", name: "România" },
   offers: (["essential", "growth", "partner"] as const).map((p) => ({
     "@type": "Offer", name: `Plan ${PLANS[p].name}`, price: PLANS[p].ron, priceCurrency: "RON",
     priceSpecification: { "@type": "UnitPriceSpecification", price: PLANS[p].ron, priceCurrency: "RON", unitText: "lună", valueAddedTaxIncluded: true },
@@ -98,7 +98,7 @@ function IndustryPage({ l }: { l: Industry }) {
 }
 
 function CityPage({ l }: { l: City }) {
-  const others = CITIES.filter((x) => x.slug !== l.slug);
+  const others = CITIES.filter((x) => x.slug !== l.slug && !x.hidden);
   return (
     <PageShell
       crumbs={[[`/${l.slug}`, `Creare site ${l.city}`]]}
@@ -106,7 +106,7 @@ function CityPage({ l }: { l: City }) {
       title={<>{l.h1} <span className="dim">{l.h1Dim}</span></>}
       lede={l.lede}
       meta={<><span className="pill acc"><span className="d" />Lansare în 10 zile lucrătoare</span><Link href="/website-4-99-lei" className="pill acc">Prima lună 4,99 lei</Link><span className="pill">Apoi {PLANS.essential.ron} lei / lună, TVA inclus</span><span className="pill">0 lei taxă de creare</span></>}
-      jsonLd={[serviceLd(`Creare site ${l.city}`, l.desc, `${SITE_URL}/${l.slug}`, l.city), faqLd(l.faq)]}
+      jsonLd={[serviceLd(`Creare site ${l.city}`, l.desc, `${SITE_URL}/${l.slug}`, l.city, l.areaType), faqLd(l.faq)]}
     >
       <article className="article">
         <h2>Ce contează pentru un site {l.inCity}</h2>

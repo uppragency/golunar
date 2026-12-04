@@ -163,8 +163,8 @@ async function onInvoicePaid(s: Stripe, db: SupabaseClient, inv: Stripe.Invoice)
   }
   const period = new Date(inst.due_date).toLocaleDateString("ro-RO", { month: "long", year: "numeric" });
   await db.from("invoices").upsert(
-    { company_id: sub.company_id, installment_id: inst.id, smartbill_series: series, smartbill_number: number, issued_at: new Date().toISOString().slice(0, 10), period_label: period, total, currency, payment_label: card, spv_status: spv },
-    { onConflict: "smartbill_series,smartbill_number" },
+    { company_id: sub.company_id, installment_id: inst.id, series: series, number: number, issued_at: new Date().toISOString().slice(0, 10), period_label: period, total, currency, payment_label: card, spv_status: spv },
+    { onConflict: "series,number" },
   );
 
   if (company.billing_email)

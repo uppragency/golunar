@@ -22,10 +22,49 @@ export type Resource = {
   metaTitle: string;
   metaDesc: string;
   /** Grup tematic: articolele din același grup se recomandă între ele. */
-  cluster?: "audit";
+  cluster?: "audit" | "local";
 };
 
 export const RESOURCES: Resource[] = [
+  {
+    slug: "promovare-online-firma-ilfov",
+    cluster: "local",
+    title: "Promovarea online a unei firme din Ilfov: ghid pe localități",
+    excerpt: "Cum îți organizezi promovarea pe localitățile din Ilfov în care lucrezi: profil Google pe zone, pagini dedicate, recenzii, grupuri locale și reclame.",
+    kicker: "Ghid · Ilfov",
+    categories: ["ghid", "articol"],
+    minutes: 7,
+    updated: "2026-12-04",
+    keyword: "promovare online firmă Ilfov",
+    metaTitle: "Promovare online firmă Ilfov: ghid pe localități",
+    metaDesc: "Cum îți promovezi online firma din Ilfov: SEO local pe localități, Google Business Profile, pagini pentru Voluntari, Otopeni, Chiajna și recenzii.",
+  },
+  {
+    slug: "clienti-online-firma-chiajna",
+    cluster: "local",
+    title: "Firmă în Chiajna: cum aduci clienți online din Militari Residence, Roșu și Dudu",
+    excerpt: "Cum caută clienții din Chiajna, ce pui pe harta Google și pe site, cum strângi recenzii de la vecini și ce greșeli vedem des la firmele din comună.",
+    kicker: "Ghid · Chiajna",
+    categories: ["ghid", "articol"],
+    minutes: 6,
+    updated: "2026-12-04",
+    keyword: "promovare firmă Chiajna",
+    metaTitle: "Firmă în Chiajna: cum aduci clienți online",
+    metaDesc: "Ghid pentru firmele din Chiajna: cum apari în Google la căutările din Militari Residence, Roșu, Dudu și Sectorul 6, cu profil Google, site și recenzii.",
+  },
+  {
+    slug: "pagini-zone-deservite-bucuresti-ilfov",
+    cluster: "local",
+    title: "Pagini pentru zone deservite: cum apari în București și Ilfov fără spam",
+    excerpt: "Ce pui într-o pagină de zonă ca să conteze pentru Google și pentru clienți, câte pagini să faci și cum eviți paginile copiate cu numele schimbat.",
+    kicker: "Ghid · SEO local",
+    categories: ["ghid", "articol"],
+    minutes: 6,
+    updated: "2026-12-04",
+    keyword: "pagini zone deservite SEO",
+    metaTitle: "Pagini pentru zone deservite: SEO local fără spam",
+    metaDesc: "Cum faci pagini pentru zone deservite în București și Ilfov: ce conținut pui, câte pagini îți trebuie și cum eviți paginile de tip doorway.",
+  },
   {
     slug: "cum-faci-un-audit-seo",
     cluster: "audit",
@@ -240,6 +279,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     slug: "google-business-profile-ghid",
+    cluster: "local",
     title: "Google Business Profile: ghid complet ca să apari primul pe Google Maps",
     excerpt: "Creare, confirmare, categoria principală, recenzii, fotografii, postări și greșelile care pot suspenda profilul.",
     kicker: "Ghid · Local",
@@ -252,6 +292,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     slug: "seo-local-ghid",
+    cluster: "local",
     title: "SEO local: cum ajungi primul în orașul tău, pas cu pas",
     excerpt: "Profilul Google, datele firmei, paginile locale, directoarele, recenziile și măsurarea, cu un plan pe 30 de zile.",
     kicker: "Ghid · Local",

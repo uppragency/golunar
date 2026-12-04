@@ -39,6 +39,10 @@ export type City = {
   localSeo: string[];
   faq: [string, string][];
   updated: string;
+  /** Pagină doar pentru Google: nu apare în footer și nici în lista „alte orașe”. */
+  hidden?: boolean;
+  /** Tipul zonei în schema Service (comună sau județ = AdministrativeArea). */
+  areaType?: "City" | "AdministrativeArea";
 };
 
 export const INDUSTRIES: Industry[] = [
@@ -428,6 +432,64 @@ export const CITIES: City[] = [
       ["Ce primesc lunar după lansare?", "Hosting, mentenanță, backup zilnic, monitorizare, raport lunar și numărul de îmbunătățiri din planul ales."],
     ],
     updated: "2026-11-19",
+  },
+  {
+    kind: "city",
+    slug: "creare-site-chiajna",
+    keyword: "creare site Chiajna",
+    city: "Chiajna",
+    inCity: "în Chiajna",
+    metaTitle: "Creare site Chiajna pe abonament lunar · LUNAR",
+    desc: "Creare site Chiajna pentru firme din Militari Residence, Roșu și Dudu: design personalizat, SEO local, lansare în 10 zile. Abonament lunar, fără taxă.",
+    h1: "Creare site Chiajna.",
+    h1Dim: "De la o firmă cu sediul tot în Chiajna.",
+    lede: "LUNAR este operat de UPPRMARKETING S.R.L., firmă cu sediul în comuna Chiajna. Știm cum caută clienții de aici: aproape de casă, de pe telefon, cu numele cartierului în căutare.",
+    market: [
+      "La recensământul din 2021, Chiajna avea 43.584 de locuitori, de trei ori mai mulți decât în 2011. Cei mai mulți s-au mutat în blocurile noi din Militari Residence și din satele Roșu și Dudu, iar odată cu ei au apărut cabinete, saloane, grădinițe, service-uri și magazine de cartier.",
+      "Clienții din Chiajna caută servicii aproape de casă: „grădiniță Militari Residence”, „dentist Chiajna”, „service auto Dudu”. Un site care numește zona, are programul la vedere și un buton de apel câștigă aceste căutări mai ușor decât o firmă mare din București.",
+      "Chiajna se lipește de Sectorul 6, așa că mulți clienți vin și din Militari și Drumul Taberei. Un site bun acoperă ambele direcții: comuna ta și cartierele din București de lângă ea.",
+    ],
+    areas: ["Chiajna, satul de reședință", "Militari Residence", "Roșu", "Dudu", "Militari și Drumul Taberei, Sectorul 6", "Bragadiru, Domnești și Dragomirești-Vale"],
+    sectors: ["Grădinițe, afterschool și centre educaționale", "Cabinete medicale, stomatologice și veterinare", "Saloane de înfrumusețare și săli de fitness", "Service-uri auto și spălătorii", "Construcții, amenajări și instalații pentru locuințele noi"],
+    localSeo: ["Pagini pentru Militari Residence, Roșu și Dudu, scrise separat pentru fiecare zonă", "Google Business Profile complet, cu zona deservită și programul", "Date structurate LocalBusiness cu adresa din Chiajna", "Buton de apel și WhatsApp vizibile pe mobil", "Recenzii Google afișate pe site"],
+    faq: [
+      ["Cât costă crearea unui site în Chiajna?", "Prima lună costă 4,99 lei pe planul Esențial, apoi 269 lei pe lună, preț final, fără taxă de creare. Abonamentul include designul, hostingul și îmbunătățirile lunare, iar după 12 plăți site-ul e al tău."],
+      ["Sunteți o firmă din Chiajna?", "Da. LUNAR este operat de UPPRMARKETING S.R.L., cu sediul în comuna Chiajna, județul Ilfov. Lucrăm online, pe Google Meet și în portalul de client, ca să lansăm în 10 zile lucrătoare."],
+      ["Puteți optimiza site-ul pentru Militari Residence?", "Da. Scriem conținut pentru zonele în care ai clienți, inclusiv Militari Residence, Roșu și Dudu, și setăm zona deservită în Google Business Profile, ca să apari și în hartă."],
+      ["Pot apărea și la căutările din București?", "Da, mai ales în Sectorul 6 și în cartierele vecine, cu pagini dedicate și profil Google cu zonă deservită. Pentru tot Bucureștiul concurența e mare, iar pozițiile se construiesc în câteva luni, cu conținut și recenzii."],
+    ],
+    updated: "2026-12-04",
+    hidden: true,
+    areaType: "AdministrativeArea",
+  },
+  {
+    kind: "city",
+    slug: "creare-site-ilfov",
+    keyword: "creare site Ilfov",
+    city: "Ilfov",
+    inCity: "în Ilfov",
+    metaTitle: "Creare site Ilfov pe abonament lunar · LUNAR",
+    desc: "Creare site Ilfov pentru firme din Voluntari, Otopeni, Popești-Leordeni, Chiajna și Bragadiru: SEO local pe localități, lansare în 10 zile. Abonament lunar.",
+    h1: "Creare site Ilfov.",
+    h1Dim: "Pentru firmele din județul care crește cel mai repede.",
+    lede: "Ilfovul a câștigat aproape 154.000 de locuitori în zece ani, cei mai mulți veniți din București. Clienții noi caută servicii aproape de casă, iar firmele locale care apar primele în Google câștigă cartiere întregi.",
+    market: [
+      "La recensământul din 2021, Ilfovul avea 542.704 locuitori, față de 388.738 în 2011, și cea mai tânără populație din țară, cu vârsta medie de 38,6 ani. Este un public care caută, compară și cumpără de pe telefon.",
+      "Căutările se fac pe localitate, nu pe județ: „dentist Voluntari”, „grădiniță Popești-Leordeni”, „service auto Otopeni”. De aceea construim pagini pentru localitățile în care lucrezi efectiv și conectăm site-ul cu profilul tău Google Business.",
+      "Ilfovul înconjoară Bucureștiul, deci mulți clienți vin și din sectoarele vecine. Un site bun acoperă ambele direcții: localitatea ta și cartierele din București de lângă ea.",
+    ],
+    areas: ["Voluntari, Pipera și Corbeanca", "Otopeni, Tunari și Balotești", "Popești-Leordeni, Berceni și Jilava", "Chiajna, Militari Residence și Bragadiru", "Pantelimon, Cernica și Brănești", "Buftea, Chitila și Mogoșoaia", "Măgurele, Domnești și Cornetu"],
+    sectors: ["Clinici și cabinete medicale", "Grădinițe, școli private și afterschool", "Construcții, amenajări și dezvoltatori imobiliari", "Logistică, depozite și firme B2B de lângă centură", "Restaurante, evenimente și HoReCa"],
+    localSeo: ["Pagini pentru fiecare localitate deservită, cu conținut real", "Google Business Profile cu zona deservită setată pe localități", "Date structurate LocalBusiness cu zona deservită", "Viteză mare pe mobil, pentru căutările din mers", "Recenzii Google afișate pe site"],
+    faq: [
+      ["Cât costă crearea unui site în Ilfov?", "Prima lună costă 4,99 lei pe planul Esențial, apoi 269 lei pe lună, preț final, fără taxă de creare. Abonamentul include designul, hostingul și îmbunătățirile lunare, iar după 12 plăți site-ul e al tău."],
+      ["Lucrați cu firme din toate localitățile din Ilfov?", "Da, din toate cele 8 orașe și 32 de comune ale județului, cu aceleași prețuri și condiții. Firma care operează LUNAR are sediul chiar în Ilfov, în comuna Chiajna."],
+      ["Pot apărea în Google în mai multe localități?", "Da, cu pagini dedicate fiecărei localități în care lucrezi efectiv și cu zona deservită setată în Google Business Profile. Paginile copiate cu numele localității schimbat nu funcționează și pot fi tratate de Google ca spam."],
+      ["Cât durează până apare firma în Google?", "Site-ul se indexează în câteva zile. Pozițiile bune pe căutările locale se construiesc în câteva luni, cu conținut pe localități și recenzii."],
+    ],
+    updated: "2026-12-04",
+    hidden: true,
+    areaType: "AdministrativeArea",
   },
 ];
 

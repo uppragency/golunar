@@ -142,7 +142,7 @@ export default async function ClientDetail({ params }: { params: Promise<{ id: s
         <div className="panel">
           <h3>Facturi</h3>
           {(inv ?? []).length ? (inv ?? []).map((v) => (
-            <div className="kv" key={v.id}><span className="mono">{v.smartbill_series}-{v.smartbill_number} · {date(v.issued_at, { day: "numeric", month: "short" })}</span><span>{money(+v.total, v.currency, 2)} <Pill tone={SPV_PILL[v.spv_status]?.[0]}>{SPV_PILL[v.spv_status]?.[1] ?? v.spv_status}</Pill></span></div>
+            <div className="kv" key={v.id}><span className="mono">{v.series}-{v.number} · {date(v.issued_at, { day: "numeric", month: "short" })}</span><span>{money(+v.total, v.currency, 2)} <Pill tone={SPV_PILL[v.spv_status]?.[0]}>{SPV_PILL[v.spv_status]?.[1] ?? v.spv_status}</Pill></span></div>
           )) : <div className="empty">Nicio factură.</div>}
           <h3 style={{ marginTop: 24 }}>Acces portal</h3>
           {(invites ?? []).map((m) => <div className="kv" key={m.email}><span>{m.email} · {m.role}</span><b>{m.accepted_at ? "Activ" : "Invitat"}</b></div>)}
