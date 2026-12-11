@@ -313,7 +313,6 @@ export const INDUSTRIES: Industry[] = [
       ["Puteți afișa recenziile din Google?", "Da, recenziile reale din profilul Google Business, cu legătură spre profil."],
     ],
     updated: "2026-12-11",
-    hidden: true,
   },
   {
     kind: "industry",
@@ -547,7 +546,6 @@ export const INDUSTRIES: Industry[] = [
       ["Puteți face pagini pentru fiecare cartier?", "Da, pentru zonele în care lucrezi efectiv, cu informații reale, nu pagini copiate."],
     ],
     updated: "2026-12-11",
-    hidden: true,
   },
   {
     kind: "industry",
@@ -859,7 +857,6 @@ export const CITIES: City[] = [
       ["Cât durează până apar în Google?", "Site-ul se indexează în câteva zile. Pozițiile bune pe căutările locale se construiesc în câteva luni, cu conținut și recenzii."],
     ],
     updated: "2026-12-11",
-    hidden: true,
   },
   {
     kind: "city",
@@ -887,7 +884,6 @@ export const CITIES: City[] = [
       ["Cât durează până apar în Google?", "Site-ul se indexează în câteva zile. Pozițiile bune pe căutările locale se construiesc în câteva luni, cu conținut și recenzii."],
     ],
     updated: "2026-12-11",
-    hidden: true,
   },
   {
     kind: "city",
