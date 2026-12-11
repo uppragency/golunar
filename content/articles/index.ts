@@ -32,6 +32,8 @@ import a29 from "./accesibilitate-site-legea-232-2022";
 import a30 from "./mutare-site-de-pe-wix";
 import a31 from "./site-facut-de-un-prieten";
 import a32 from "./intrebari-firma-web-design";
+import a33 from "./studiu-site-uri-firme-mici-romania-2026";
+import a34 from "./analize-site-exemple";
 
 /** Articolele lungi din Resurse, randate de app/resurse/[slug]. */
 export const ARTICLES: Record<string, Article> = {
@@ -68,4 +70,6 @@ export const ARTICLES: Record<string, Article> = {
   "mutare-site-de-pe-wix": a30,
   "site-facut-de-un-prieten": a31,
   "intrebari-firma-web-design": a32,
+  "studiu-site-uri-firme-mici-romania-2026": a33,
+  "analize-site-exemple": a34,
 };

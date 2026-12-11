@@ -27,6 +27,32 @@ export type Resource = {
 
 export const RESOURCES: Resource[] = [
   {
+    slug: "studiu-site-uri-firme-mici-romania-2026",
+    cluster: "audit",
+    title: "Studiu: cum arată site-urile firmelor mici din România în 2026",
+    excerpt: "Am măsurat cu Google Lighthouse 20 de site-uri de firme mici: viteza pe mobil, SEO, accesibilitate și platformele folosite. 19 din 20 se încarcă prea încet pe telefon.",
+    kicker: "Studiu · Date",
+    categories: ["articol"],
+    minutes: 8,
+    updated: "2026-12-11",
+    keyword: "studiu site-uri firme mici România",
+    metaTitle: "Studiu 2026: site-urile firmelor mici din România",
+    metaDesc: "Studiu LUNAR 2026: viteza pe mobil, SEO și accesibilitatea a 20 de site-uri de firme mici din România, măsurate cu Google Lighthouse. Rezultate și metodă.",
+  },
+  {
+    slug: "analize-site-exemple",
+    cluster: "audit",
+    title: "Analize de site făcute: 8 exemple, ce am găsit și ce am recomandat",
+    excerpt: "8 analize anonimizate din auditul gratuit: magazine online și firme de servicii, problemele găsite pe telefon și recomandările, în ordinea impactului.",
+    kicker: "Exemple",
+    categories: ["articol"],
+    minutes: 7,
+    updated: "2026-12-11",
+    keyword: "exemple audit site",
+    metaTitle: "Analize de site: 8 exemple anonimizate",
+    metaDesc: "8 exemple anonimizate de analize de site făcute de LUNAR: ce am găsit pe telefon, de la primul ecran la formulare, și ce am recomandat fiecărei firme.",
+  },
+  {
     slug: "cum-faci-un-site-pentru-firma",
     cluster: "start",
     title: "Cum faci un site pentru firma ta, pas cu pas",

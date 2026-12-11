@@ -37,7 +37,7 @@ Comparația detaliată e în [abonament sau plată unică](/resurse/abonament-vs
 
 ## Pasul 4: structura paginilor
 
-Un site de prezentare are de obicei între 5 și 8 pagini: Acasă, Servicii (sau o pagină pentru fiecare serviciu important), Despre noi, Prețuri, Portofoliu sau Lucrări, Întrebări frecvente, Contact. Lista completă, cu ce pui pe fiecare, e în [ce pagini trebuie să aibă un site de prezentare](/resurse/site-de-prezentare-ce-pagini-trebuie-sa-aiba).
+Un site de prezentare are de obicei între 5 și 8 pagini: Acasă, Servicii (sau o pagină pentru fiecare serviciu important), Despre noi, Prețuri, Portofoliu sau Lucrări, Întrebări frecvente, Contact. Lista completă, cu ce pui pe fiecare, e în [ce pagini trebuie să aibă un site de prezentare](/resurse/site-de-prezentare-ce-pagini-trebuie-sa-aiba). Structuri recomandate pe domenii găsești, de exemplu, pentru [cabinete medicale](/site-cabinet-medical), [service-uri auto](/site-service-auto) sau [instalatori și electricieni](/site-instalator-electrician).
 
 ## Pasul 5: textele
 

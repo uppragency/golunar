@@ -17,6 +17,8 @@ Trei lucruri fac Ilfovul diferit de un oraș obișnuit:
 
 Fă o listă scurtă, de 3 până la 6 localități, după două criterii: de unde vin clienții tăi de acum și unde poți ajunge repede. Pentru un cabinet sau un salon, raza e de obicei de 10 până la 15 minute de mers cu mașina. Pentru un instalator sau o firmă de amenajări, poate fi tot vestul sau tot nordul județului.
 
+Am scris ce contează în cele mai mari localități în paginile pentru [Voluntari](/creare-site-voluntari), [Otopeni](/creare-site-otopeni), [Popești-Leordeni](/creare-site-popesti-leordeni), [Bragadiru](/creare-site-bragadiru) și [Chiajna](/creare-site-chiajna).
+
 Nu încerca să acoperi toate cele 40 de localități din Ilfov. Google te va poziționa mai bine pe câteva zone bine lucrate decât pe zeci de zone menționate în treacăt.
 
 ## Pasul 2: profilul Google Business, setat pe zone
