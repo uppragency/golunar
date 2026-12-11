@@ -308,7 +308,8 @@ export default function AdsLanding() {
       <footer className="ads-foot">
         <div className="wrap">
           <span>© {new Date().getFullYear()} LUNAR · UPPRMARKETING S.R.L. · CIF 52762670 · hello@golunar.ro</span>
-          <nav><Link href="/legal/termeni">Termeni</Link><Link href="/legal/confidentialitate">Confidențialitate</Link><Link href="/legal/cookies">Cookie-uri</Link><button type="button" className="ck-link" onClick={() => window.dispatchEvent(new Event("lunar:cookies"))}>Preferințe cookie</button><a href="https://anpc.ro/ce-este-sal/" rel="noopener" target="_blank">ANPC · SAL</a></nav>
+          <nav><Link href="/legal/termeni">Termeni</Link><Link href="/legal/confidentialitate">Confidențialitate</Link><Link href="/legal/cookies">Cookie-uri</Link><button type="button" className="ck-link" onClick={() => window.dispatchEvent(new Event("lunar:cookies"))}>Preferințe cookie</button></nav>
+            <a className="fb-anpc" href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener noreferrer" aria-label="ANPC: Soluționarea alternativă a litigiilor (se deschide într-o filă nouă)"><img src="/anpc-sal.webp" width={250} height={64} alt="ANPC, Soluționarea alternativă a litigiilor" loading="lazy" decoding="async" /></a>
         </div>
       </footer>
 
