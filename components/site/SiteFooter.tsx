@@ -4,9 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Arrow } from "./visuals";
 import { LeadModal } from "./LeadModal";
-import { RESOURCES } from "@/lib/resources";
 import { CITY_LINKS, INDUSTRY_LINKS } from "@/lib/landing-links";
 import { PAYEE } from "@/lib/bank";
+
+const RES_LINKS: [href: string, label: string][] = [
+  ["/audit", "Audit site gratuit"],
+  ["/unelte", "Unelte gratuite"],
+  ["/resurse/cat-costa-un-site-de-prezentare", "Cât costă un site"],
+  ["/resurse/studiu-site-uri-firme-mici-romania-2026", "Studiu site-uri firme mici 2026"],
+  ["/resurse/cum-apari-in-chatgpt", "Cum apari în ChatGPT"],
+  ["/lunar-vs-agentie-vs-ai", "LUNAR vs agenție vs AI"],
+  ["/tehnologii", "Tehnologii"],
+  ["/resurse", "Toate resursele →"],
+];
 
 function addWorkdays(d: Date, n: number) {
   const x = new Date(d);
@@ -24,6 +34,7 @@ export default function SiteFooter({ onLead }: { onLead?: () => void }) {
   const [lead, setLead] = useState(false);
   const [allInd, setAllInd] = useState(false);
   const [allCity, setAllCity] = useState(false);
+  const [allRes, setAllRes] = useState(false);
   const wordRef = useRef<HTMLDivElement>(null);
   const openLead = onLead ?? (() => setLead(true));
 
@@ -77,10 +88,8 @@ export default function SiteFooter({ onLead }: { onLead?: () => void }) {
             </div>
             <div>
               <h6>Resurse</h6>
-              <Link href="/audit">Audit site gratuit</Link>
-              {RESOURCES.slice(0, 2).map((r) => <Link key={r.slug} href={`/resurse/${r.slug}`}>{r.title.split(":")[0]}</Link>)}
-              <Link href="/lunar-vs-agentie-vs-ai">LUNAR vs agenție vs AI</Link><Link href="/tehnologii">Tehnologii</Link>
-              <Link href="/resurse">Toate resursele →</Link>
+              {RES_LINKS.map(([href, label], i) => <Link key={href} href={href} className={i > 2 && !allRes ? "fb-x" : undefined}>{label}</Link>)}
+              <button type="button" className="fb-more" aria-expanded={allRes} onClick={() => setAllRes((v) => !v)}>{allRes ? "Arată mai puțin" : "Afișează toate"}</button>
             </div>
             <div>
               <h6>Website pentru</h6>
