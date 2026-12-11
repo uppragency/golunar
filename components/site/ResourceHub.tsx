@@ -3,11 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CATEGORIES, RESOURCES, type ResourceCategory } from "@/lib/resources";
+import { TOOLS as TOOL_LIST } from "@/lib/tools";
 
 /** Instrumente care trăiesc în afara /resurse, afișate în hub. */
-const TOOLS = [
-  { href: "/audit", kicker: "Instrument gratuit", title: "Audit site gratuit", excerpt: "Viteza pe mobil, SEO tehnic și ce merită reparat întâi, în 60 de secunde. Raportul complet vine pe email.", meta: "1 min · rezultat instant", cat: "instrument" as ResourceCategory },
-];
+const TOOLS = TOOL_LIST.map((t) => ({ ...t, kicker: "Instrument gratuit", cat: "instrument" as ResourceCategory }));
 
 export default function ResourceHub() {
   const [cat, setCat] = useState<ResourceCategory | "toate">("toate");

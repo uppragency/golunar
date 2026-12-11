@@ -58,7 +58,7 @@ function Faq({ faq }: { faq: [string, string][] }) {
 }
 
 function IndustryPage({ l }: { l: Industry }) {
-  const others = INDUSTRIES.filter((x) => x.slug !== l.slug);
+  const others = INDUSTRIES.filter((x) => x.slug !== l.slug && (l.hidden || !x.hidden));
   const plan = PLANS[l.plan];
   return (
     <PageShell
@@ -98,7 +98,7 @@ function IndustryPage({ l }: { l: Industry }) {
 }
 
 function CityPage({ l }: { l: City }) {
-  const others = CITIES.filter((x) => x.slug !== l.slug && !x.hidden);
+  const others = CITIES.filter((x) => x.slug !== l.slug && (l.hidden || !x.hidden));
   return (
     <PageShell
       crumbs={[[`/${l.slug}`, `Creare site ${l.city}`]]}
@@ -129,7 +129,7 @@ function CityPage({ l }: { l: City }) {
         <ul>{l.localSeo.map((s) => <li key={s}>{s}</li>)}</ul>
         <h2>Domenii pentru care lucrăm des</h2>
         <ul>{l.sectors.map((s) => <li key={s}>{s}</li>)}</ul>
-        <p>Vezi paginile dedicate: {INDUSTRIES.map((i, n) => <span key={i.slug}>{n ? ", " : ""}<Link className="inl" href={`/${i.slug}`}>{i.short.toLowerCase()}</Link></span>)}.</p>
+        <p>Vezi paginile dedicate: {INDUSTRIES.filter((i) => l.hidden || !i.hidden).map((i, n) => <span key={i.slug}>{n ? ", " : ""}<Link className="inl" href={`/${i.slug}`}>{i.short.toLowerCase()}</Link></span>)}.</p>
         <div className="callout"><b>Cum lucrăm cu firme {l.inCity}</b><p>Totul online: discuția de 20 de minute pe Google Meet, brief-ul în portal, designul aprobat pe link. Lansarea are loc în 10 zile lucrătoare, iar dacă întârziem din vina noastră, luna următoare e gratuită.</p></div>
         <Faq faq={l.faq} />
         <h2>Creare site în alte orașe</h2>

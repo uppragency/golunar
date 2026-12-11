@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/env";
 import { RESOURCES } from "@/lib/resources";
 import { CITIES, INDUSTRIES } from "@/lib/landings";
 import { RATE_PAGES } from "@/lib/rate-pages";
+import { TOOLS } from "@/lib/tools";
 
 const SITE_UPDATED = "2026-11-19";
 
@@ -14,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u("/", SITE_UPDATED, "weekly", 1),
     u("/website-4-99-lei", SITE_UPDATED, "weekly", 0.9),
     u("/audit", "2026-11-30", "weekly", 0.9),
+    u("/unelte", "2026-12-11", "monthly", 0.6),
+    ...TOOLS.filter((t) => t.href !== "/audit").map((t) => u(t.href, "2026-12-11", "monthly", 0.7)),
     u("/cum-lucram", SITE_UPDATED, "monthly", 0.7),
     u("/garantii", SITE_UPDATED, "monthly", 0.7),
     u("/legal/termeni", SITE_UPDATED, "yearly", 0.3),

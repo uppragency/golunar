@@ -3,6 +3,7 @@ import { RATE_PAGES } from "@/lib/rate-pages";
 import { PLANS, ADDONS } from "@/lib/plans";
 import { RESOURCES } from "@/lib/resources";
 import { CITIES, INDUSTRIES } from "@/lib/landings";
+import { TOOLS } from "@/lib/tools";
 import { FAQ, FAQ_EXTRA } from "@/lib/faq";
 
 export const dynamic = "force-static";
@@ -44,6 +45,7 @@ ${addons}
 - [Website la 4,99 lei în prima lună](${SITE_URL}/website-4-99-lei)
 - [Cum lucrăm, zi cu zi](${SITE_URL}/cum-lucram)
 - [Audit site gratuit](${SITE_URL}/audit)
+${TOOLS.filter((t) => t.href !== "/audit").map((t) => `- [${t.title}](${SITE_URL}${t.href}): ${t.excerpt}`).join("\n")}
 - [Întrebări frecvente](${SITE_URL}/intrebari-frecvente)
 - [Migrare website gratuită](${SITE_URL}/migrare-website)
 - [Portofoliu](${SITE_URL}/portofoliu)

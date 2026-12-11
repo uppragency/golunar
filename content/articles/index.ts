@@ -19,6 +19,19 @@ import a16 from "./raport-audit-seo-cum-il-citesti";
 import a17 from "./promovare-online-firma-ilfov";
 import a18 from "./clienti-online-firma-chiajna";
 import a19 from "./pagini-zone-deservite-bucuresti-ilfov";
+import a20 from "./cum-faci-un-site-pentru-firma";
+import a21 from "./site-gratuit-pentru-firma";
+import a22 from "./cat-dureaza-sa-faci-un-site";
+import a23 from "./cum-scrii-textele-pentru-site";
+import a24 from "./cum-ceri-recenzii-google";
+import a25 from "./site-pentru-pfa";
+import a26 from "./plan-marketing-online-2027";
+import a27 from "./de-ce-site-ul-nu-aduce-clienti";
+import a28 from "./site-wordpress-spart";
+import a29 from "./accesibilitate-site-legea-232-2022";
+import a30 from "./mutare-site-de-pe-wix";
+import a31 from "./site-facut-de-un-prieten";
+import a32 from "./intrebari-firma-web-design";
 
 /** Articolele lungi din Resurse, randate de app/resurse/[slug]. */
 export const ARTICLES: Record<string, Article> = {
@@ -42,4 +55,17 @@ export const ARTICLES: Record<string, Article> = {
   "promovare-online-firma-ilfov": a17,
   "clienti-online-firma-chiajna": a18,
   "pagini-zone-deservite-bucuresti-ilfov": a19,
+  "cum-faci-un-site-pentru-firma": a20,
+  "site-gratuit-pentru-firma": a21,
+  "cat-dureaza-sa-faci-un-site": a22,
+  "cum-scrii-textele-pentru-site": a23,
+  "cum-ceri-recenzii-google": a24,
+  "site-pentru-pfa": a25,
+  "plan-marketing-online-2027": a26,
+  "de-ce-site-ul-nu-aduce-clienti": a27,
+  "site-wordpress-spart": a28,
+  "accesibilitate-site-legea-232-2022": a29,
+  "mutare-site-de-pe-wix": a30,
+  "site-facut-de-un-prieten": a31,
+  "intrebari-firma-web-design": a32,
 };

@@ -16,4 +16,10 @@ export const CITY_LINKS: [slug: string, label: string][] = [
   ["creare-site-brasov", "Brașov"],
 ];
 /** Pagini locale doar pentru Google: publice și în sitemap, dar fără link din meniu, footer sau homepage. */
-export const HIDDEN_LANDINGS: string[] = ["creare-site-chiajna", "creare-site-ilfov"];
+export const HIDDEN_LANDINGS: string[] = [
+  "creare-site-chiajna", "creare-site-ilfov",
+  "site-cabinet-medical", "site-gradinita-afterschool", "site-service-auto", "site-firma-curatenie",
+  "site-agentie-imobiliara", "site-pensiune", "site-instalator-electrician", "site-cabinet-veterinar",
+  "creare-site-ploiesti", "creare-site-craiova", "creare-site-oradea", "creare-site-sibiu", "creare-site-pitesti",
+  "creare-site-voluntari", "creare-site-otopeni", "creare-site-popesti-leordeni", "creare-site-bragadiru",
+];
