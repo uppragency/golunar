@@ -1,6 +1,6 @@
 import "server-only";
 
-export type AnafCompany = { cui: string; name: string; regCom: string; address: string; phone: string; vatPayer: boolean; active: boolean };
+export type AnafCompany = { cui: string; name: string; regCom: string; address: string; phone: string; vatPayer: boolean; active: boolean; state: string; city: string };
 
 /** Public ANAF API (PlatitorTvaRest v9). No key required. */
 export async function lookupCui(raw: string): Promise<AnafCompany | null> {
@@ -20,6 +20,7 @@ export async function lookupCui(raw: string): Promise<AnafCompany | null> {
   if (!f) return null;
   const g = f.date_generale ?? {};
   const vat = Boolean(f.inregistrare_scop_Tva?.scpTVA);
+  const sed = f.adresa_sediu_social ?? {};
   return {
     cui: `${vat ? "RO" : ""}${g.cui ?? cui}`,
     name: g.denumire ?? "",
@@ -28,5 +29,7 @@ export async function lookupCui(raw: string): Promise<AnafCompany | null> {
     phone: g.telefon ?? "",
     vatPayer: vat,
     active: !f.stare_inactiv?.statusInactivi,
+    state: String(sed.sdenumire_Judet ?? "").trim(),
+    city: String(sed.sdenumire_Localitate ?? "").trim(),
   };
 }

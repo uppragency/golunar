@@ -98,7 +98,7 @@ export default function SiteFooter({ onLead }: { onLead?: () => void }) {
         <div className="fb-word" ref={wordRef} aria-hidden="true"><span className="go">GO</span><span>LUNAR</span></div>
         <div className="fb-legal">
           <div className="wrap">
-            <p className="fb-co"><span>© {new Date().getFullYear()} LUNAR este un serviciu {PAYEE.name}</span> <span>CIF {PAYEE.cif} · {PAYEE.regCom}</span></p>
+            <p className="fb-co">© {new Date().getFullYear()} LUNAR este un serviciu {PAYEE.name}<br />CIF {PAYEE.cif} · {PAYEE.regCom}</p>
             <nav><Link href="/legal/termeni">Termeni</Link><Link href="/legal/confidentialitate">Confidențialitate</Link><Link href="/legal/cookies">Cookie-uri</Link><button type="button" className="ck-link" onClick={() => window.dispatchEvent(new Event("lunar:cookies"))}>Preferințe cookie</button></nav>
             <a className="fb-anpc" href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener noreferrer" aria-label="ANPC: Soluționarea alternativă a litigiilor (se deschide într-o filă nouă)"><img src="/anpc-sal.webp" width={250} height={64} alt="ANPC, Soluționarea alternativă a litigiilor" loading="lazy" decoding="async" /></a>
           </div>
