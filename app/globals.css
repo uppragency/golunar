@@ -1646,3 +1646,4 @@ input[type=file]::file-selector-button{height:30px;padding:0 14px;margin-right:1
 .ads-foot .wrap{align-items:center}
 .fb-legal .fb-co{margin:0}
 @media (max-width:640px){.fb-legal .wrap{grid-template-columns:7fr 3fr;align-items:center!important}.fb-legal .fb-co{grid-column:1/-1}.fb-legal nav{grid-column:1;grid-row:auto}.fb-anpc{grid-column:2;grid-row:auto;justify-self:end}.fb-anpc img{width:100%;max-width:140px}}
+@media (max-width:640px){.fb-legal nav{gap:3px 15px}}
