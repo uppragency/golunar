@@ -259,8 +259,9 @@ export async function emailCheck(domain: string): Promise<CheckResult> {
     const r = spf[0];
     const lookups = (r.match(/\b(include|a|mx|ptr|exists|redirect)[:=\s]/gi) || []).length;
     const all = /[-~?+]all\b/i.exec(r)?.[0] ?? null;
-    const st: Status = all === "+all" || !all ? "bad" : all === "?all" || lookups > 10 ? "warn" : "ok";
-    checks.push({ id: "spf", label: "SPF", status: st, detail: r.slice(0, 220), fix: st === "ok" ? undefined : !all ? "Încheie înregistrarea cu „~all” sau „-all”." : all === "+all" ? "„+all” permite oricui să trimită în numele tău. Folosește „~all” sau „-all”." : lookups > 10 ? "Înregistrarea are peste 10 căutări DNS și poate fi respinsă. Simplifică lista de include-uri." : "„?all” nu protejează domeniul. Folosește „~all” sau „-all”." });
+    const redirect = /\bredirect=/i.test(r);
+    const st: Status = all === "+all" || (!all && !redirect) ? "bad" : all === "?all" || lookups > 10 ? "warn" : "ok";
+    checks.push({ id: "spf", label: "SPF", status: st, detail: r.slice(0, 220), fix: st === "ok" ? undefined : !all && !redirect ? "Încheie înregistrarea cu „~all” sau „-all”." : all === "+all" ? "„+all” permite oricui să trimită în numele tău. Folosește „~all” sau „-all”." : lookups > 10 ? "Înregistrarea are peste 10 căutări DNS și poate fi respinsă. Simplifică lista de include-uri." : "„?all” nu protejează domeniul. Folosește „~all” sau „-all”." });
   }
 
   const found: string[] = [];
