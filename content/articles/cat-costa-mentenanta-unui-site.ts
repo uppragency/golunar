@@ -80,7 +80,7 @@ Modelul pe abonament rezolvă problema costurilor ascunse: crearea, găzduirea, 
 - între una și patru îmbunătățiri pe lună, în funcție de plan;
 - răspuns în 48 de ore lucrătoare.
 
-Planul Esențial costă 269 de lei pe lună, cu TVA inclus, iar după 12 plăți site-ul devine al tău. Compară costul pe trei ani cu varianta clasică în [calculatorul nostru](/resurse/abonament-vs-plata-unica).
+Planul Esențial costă 269 de lei pe lună, cu preț final, iar după 12 plăți site-ul devine al tău. Compară costul pe trei ani cu varianta clasică în [calculatorul nostru](/resurse/abonament-vs-plata-unica).
 
 ## Cât timp îți ia dacă faci singur mentenanța
 

@@ -17,7 +17,7 @@ export const ADDONS: Record<AddonCode, { name: string; eur: number; ron: number;
 
 /** LUNAR nu este plătitoare de TVA: prețurile afișate sunt prețuri finale. */
 export const VAT_RATE = 0;
-export const PRICE_NOTE = "TVA inclus";
+export const PRICE_NOTE = "preț final";
 export const EUR_RON = 5.09; // curs indicativ pentru afișare; facturile folosesc cursul BNR al zilei
 
 export type Cart = { plan: PlanCode; brand: boolean; local: boolean; ai?: boolean; langs: number };

@@ -93,7 +93,7 @@ Am făcut calculul complet, cu un instrument în care îți pui propriile cifre,
 
 ## Cât costă un site de prezentare la LUNAR
 
-Pentru transparență, iată prețurile noastre. Toate includ TVA și nu au taxă de creare:
+Pentru transparență, iată prețurile noastre. Sunt prețuri finale, fără TVA adăugat, și nu au taxă de creare:
 
 | Plan | Preț lunar | Ce include |
 |---|---|---|

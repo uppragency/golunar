@@ -32,7 +32,7 @@ const WHY: [string, string, string][] = [
   ["Timp", "Săptămâni sau luni de așteptare.", "Live în 10 zile lucrătoare, garantat. Dacă întârziem, luna următoare e gratuită."],
   ["După lansare", "Site predat și uitat. Orice modificare se plătește separat.", "Îmbunătățiri lunare incluse în abonament."],
   ["Liniște", "Erori, site căzut, mesaje fără răspuns.", "Monitorizare la 10 minute, backup zilnic, răspuns în 48 de ore."],
-  ["Preț", "Costuri ascunse: hosting, domeniu, SSL, mentenanță.", "Un singur preț lunar, cu TVA inclus."],
+  ["Preț", "Costuri ascunse: hosting, domeniu, SSL, mentenanță.", "Un singur preț lunar, final."],
   ["Control", "Ești legat de furnizor.", "Domeniul e al tău din prima zi, site-ul după 12 plăți."],
 ];
 

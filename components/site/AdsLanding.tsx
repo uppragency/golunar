@@ -51,7 +51,7 @@ const BENEFITS: [string, string, string][] = [
 ];
 
 const OBJECTIONS: [string, string][] = [
-  ["„4,99 lei sună prea bine ca să fie adevărat.”", `Prima lună e redusă ca să ne poți încerca fără risc. Din luna a doua plătești ${lei(E)} pe lună pe planul Esențial, iar perioada minimă este de 3 luni. Costul total până devine al tău este ${lei(FIRST_YEAR)} în primul an, TVA inclus. Îl vezi afișat înainte de plată.`],
+  ["„4,99 lei sună prea bine ca să fie adevărat.”", `Prima lună e redusă ca să ne poți încerca fără risc. Din luna a doua plătești ${lei(E)} pe lună pe planul Esențial, iar perioada minimă este de 3 luni. Costul total până devine al tău este ${lei(FIRST_YEAR)} în primul an, preț final. Îl vezi afișat înainte de plată.`],
   ["„Abonament înseamnă că plătesc la nesfârșit.”", "Nu. După 12 plăți, website-ul devine al tău. Din acel moment alegi: rămâi la noi pentru hosting și mentenanță sau îl muți unde vrei. Domeniul este pe firma ta din prima zi."],
   ["„Și dacă vreau să renunț?”", "După perioada minimă a planului anulezi oricând, fără penalități, iar abonamentul se oprește la finalul lunii plătite. Dacă vrei să păstrezi site-ul înainte de 12 luni, plătești ratele rămase și îl preiei."],
   ["„La prețul ăsta primesc un șablon.”", "Nu folosim șabloane cumpărate. Fiecare site pornește de la brief-ul tău, iar în ziua 4 primești designul complet pe care îl aprobi sau îl modifici. Uită-te mai sus la proiectele reale."],
@@ -141,7 +141,7 @@ export default function AdsLanding() {
           <ul className="ads-proof">
             <li><b>0 lei</b><span>avans sau taxă de creare</span></li>
             <li><b>10 zile</b><span>lucrătoare până la lansare</span></li>
-            <li><b>{lei(E)}</b><span>pe lună din luna a doua, TVA inclus</span></li>
+            <li><b>{lei(E)}</b><span>pe lună din luna a doua, preț final</span></li>
             <li><b>12 plăți</b><span>și site-ul devine al tău</span></li>
           </ul>
         </div>
@@ -269,7 +269,7 @@ export default function AdsLanding() {
         <div className="wrap">
           <div className="sec-head reveal">
             <div><div className="eyebrow">Abonamente</div><h2 style={{ marginTop: 20 }}>Alege ritmul. <span className="dim">Prețul e final.</span></h2></div>
-            <p>Toate prețurile includ TVA. Fără taxă de creare. Opțiunile suplimentare le alegi la comandă, dacă ai nevoie de ele.</p>
+            <p>Prețurile sunt finale, fără TVA adăugat. Fără taxă de creare. Opțiunile suplimentare le alegi la comandă, dacă ai nevoie de ele.</p>
           </div>
           <div className="plans ads-plans" role="radiogroup" aria-label="Plan">
             <PlanCard code="essential" sel={cart.plan} onPick={pick} price={lei(E)} promo="4,99 lei" tag="Prima lună 4,99 lei" lead="Prezență online profesionistă și credibilă." items={PLAN_FEATURES.essential} />

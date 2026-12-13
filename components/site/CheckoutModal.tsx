@@ -265,7 +265,7 @@ export function CheckoutModal({ open, onClose, cart, cur, discount, onDiscount, 
             <span>{annual ? "Plătești o dată" : "Azi plătești"}</span>
             <b>{fmt(today, cur)}</b>
           </div>
-          <p className="co-note co-inv">Factură fiscală pe CUI-ul firmei, {annual ? "pentru plata anuală" : "pentru fiecare plată"}. Prețul este final, TVA inclus.</p>
+          <p className="co-note co-inv">Factură fiscală pe CUI-ul firmei, {annual ? "pentru plata anuală" : "pentru fiecare plată"}. Prețul este final, fără TVA adăugat.</p>
 
           <h4 className="co-h" style={{ marginTop: 28 }}>Ce primești</h4>
           <ul className="co-feat">

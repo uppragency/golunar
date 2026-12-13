@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/env";
 import { ORG_ID } from "@/lib/seo";
 
 const E = PLANS.essential;
-const DESC = `Website-ul tău la 4,99 lei în prima lună: design personalizat, domeniu, hosting și lansare în 10 zile. Apoi ${E.ron} lei pe lună, TVA inclus. Ofertă pentru clienți noi.`;
+const DESC = `Website-ul tău la 4,99 lei în prima lună: design personalizat, domeniu, hosting și lansare în 10 zile. Apoi ${E.ron} lei pe lună, preț final. Ofertă pentru clienți noi.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Website la 4,99 lei în prima lună · LUNAR" },
@@ -22,7 +22,7 @@ const lei = (v: number) => `${v.toLocaleString("ro-RO")} lei`;
 const eur = (v: number) => `${v.toLocaleString("ro-RO")} €`;
 
 const FAQ: [string, string][] = [
-  ["Chiar costă 4,99 lei prima lună?", `Da. Pentru clienții noi, prima rată a planului Esențial este ${lei(LAUNCH.ron)} (${LAUNCH.eur} €), TVA inclus. Din luna a doua, abonamentul costă ${E.ron} lei (${E.eur} €) pe lună.`],
+  ["Chiar costă 4,99 lei prima lună?", `Da. Pentru clienții noi, prima rată a planului Esențial este ${lei(LAUNCH.ron)} (${LAUNCH.eur} €), preț final. Din luna a doua, abonamentul costă ${E.ron} lei (${E.eur} €) pe lună.`],
   ["Care este perioada minimă?", `Planul Esențial are o perioadă minimă de ${E.minMonths} luni. Costul minim total este ${lei(LAUNCH.ron + E.ron * (E.minMonths - 1))}: prima lună de ${lei(LAUNCH.ron)} și încă ${E.minMonths - 1} luni de ${E.ron} lei.`],
   ["Cum aplic oferta?", `Nu trebuie să faci nimic. Codul ${LAUNCH.code} se aplică automat când alegi planul Esențial pe golunar.ro. Îl vezi în rezumat și în desfășurătorul de plată.`],
   ["Cine poate folosi oferta?", "Firmele care nu au avut până acum un abonament LUNAR. Verificarea se face după CUI, la plată. Oferta nu se cumulează cu alte coduri de reducere."],
@@ -39,7 +39,7 @@ export default function LaunchOffer() {
       eyebrow="Ofertă de lansare"
       title={<>Website-ul tău la 4,99 lei pe lună. <span className="dim">Prima lună, pe planul Esențial.</span></>}
       lede={`Începi fără investiție: plătești ${lei(LAUNCH.ron)} (${LAUNCH.eur} €) pentru prima lună, iar noi îți facem website-ul personalizat și îl lansăm în 10 zile lucrătoare. Apoi ${E.ron} lei pe lună, cu tot inclus.`}
-      meta={<><span className="pill acc"><span className="d" />Cod {LAUNCH.code} aplicat automat</span><span className="pill">Doar pentru clienți noi</span><span className="pill">TVA inclus</span></>}
+      meta={<><span className="pill acc"><span className="d" />Cod {LAUNCH.code} aplicat automat</span><span className="pill">Doar pentru clienți noi</span><span className="pill">preț final</span></>}
       jsonLd={[
         {
           "@context": "https://schema.org", "@type": "Offer", name: "Website la 4,99 lei în prima lună", description: DESC, url: `${SITE_URL}/website-4-99-lei`,
@@ -59,7 +59,7 @@ export default function LaunchOffer() {
           <div className="card offer-price">
             <span className="offer-k">Prima lună</span>
             <b>{lei(LAUNCH.ron)}</b>
-            <small>{eur(LAUNCH.eur)} · TVA inclus</small>
+            <small>{eur(LAUNCH.eur)} · preț final</small>
             <div className="offer-rows">
               <div><span>Din luna a doua</span><b>{lei(E.ron)} / lună</b></div>
               <div><span>Perioadă minimă</span><b>{E.minMonths} luni · {lei(LAUNCH.ron + E.ron * (E.minMonths - 1))}</b></div>
@@ -89,7 +89,7 @@ export default function LaunchOffer() {
         </ol>
         <h2>De ce 4,99 lei?</h2>
         <p>Pentru că vrem să vezi diferența înainte să plătești abonamentul întreg. Prima lună acoperă designul și lansarea, adică exact partea pentru care o agenție clasică cere mii de lei în avans. Dacă după perioada minimă nu ești mulțumit, anulezi.</p>
-        <div className="callout"><b>Condiții, pe scurt</b><p>Ofertă pentru firme fără abonament LUNAR anterior, verificate după CUI. Se aplică doar planului Esențial, doar primei rate. Nu se cumulează cu alte coduri. Perioada minimă a planului este de {E.minMonths} luni. Toate prețurile includ TVA.</p></div>
+        <div className="callout"><b>Condiții, pe scurt</b><p>Ofertă pentru firme fără abonament LUNAR anterior, verificate după CUI. Se aplică doar planului Esențial, doar primei rate. Nu se cumulează cu alte coduri. Perioada minimă a planului este de {E.minMonths} luni. Prețurile sunt finale, fără TVA adăugat.</p></div>
         <p>Vrei să vezi întâi cum stă site-ul actual? Fă un <Link className="inl" href="/audit">audit de site gratuit</Link> sau citește <Link className="inl" href="/cum-lucram">cum lucrăm, zi cu zi</Link>.</p>
         <h2>Întrebări frecvente</h2>
         {FAQ.map(([q, a]) => (<div key={q}><h3>{q}</h3><p>{a}</p></div>))}

@@ -66,7 +66,7 @@ function IndustryPage({ l }: { l: Industry }) {
       eyebrow={`Website pentru ${l.name}`}
       title={<>{l.h1} <span className="dim">{l.h1Dim}</span></>}
       lede={l.lede}
-      meta={<><span className="pill acc"><span className="d" />Lansare în 10 zile lucrătoare</span><Link href="/website-4-99-lei" className="pill acc">Prima lună 4,99 lei</Link><span className="pill">Apoi {PLANS.essential.ron} lei / lună, TVA inclus</span><span className="pill">Al tău după 12 plăți</span></>}
+      meta={<><span className="pill acc"><span className="d" />Lansare în 10 zile lucrătoare</span><Link href="/website-4-99-lei" className="pill acc">Prima lună 4,99 lei</Link><span className="pill">Apoi {PLANS.essential.ron} lei / lună, preț final</span><span className="pill">Al tău după 12 plăți</span></>}
       jsonLd={[serviceLd(`Site pentru ${l.name}`, l.desc, `${SITE_URL}/${l.slug}`), faqLd(l.faq)]}
     >
       <article className="article">
@@ -105,7 +105,7 @@ function CityPage({ l }: { l: City }) {
       eyebrow={`Website ${l.inCity}`}
       title={<>{l.h1} <span className="dim">{l.h1Dim}</span></>}
       lede={l.lede}
-      meta={<><span className="pill acc"><span className="d" />Lansare în 10 zile lucrătoare</span><Link href="/website-4-99-lei" className="pill acc">Prima lună 4,99 lei</Link><span className="pill">Apoi {PLANS.essential.ron} lei / lună, TVA inclus</span><span className="pill">0 lei taxă de creare</span></>}
+      meta={<><span className="pill acc"><span className="d" />Lansare în 10 zile lucrătoare</span><Link href="/website-4-99-lei" className="pill acc">Prima lună 4,99 lei</Link><span className="pill">Apoi {PLANS.essential.ron} lei / lună, preț final</span><span className="pill">0 lei taxă de creare</span></>}
       jsonLd={[serviceLd(`Creare site ${l.city}`, l.desc, `${SITE_URL}/${l.slug}`, l.city, l.areaType), faqLd(l.faq)]}
     >
       <article className="article">
@@ -147,7 +147,7 @@ function RatePageView({ r }: { r: RatePage }) {
       eyebrow={r.eyebrow}
       title={<>{r.h1} <span className="dim">{r.h1Dim}</span></>}
       lede={r.lede}
-      meta={<><span className="pill acc"><span className="d" />Lansare în 10 zile lucrătoare</span><Link href="/website-4-99-lei" className="pill acc">Prima lună 4,99 lei</Link><span className="pill">Apoi {PLANS.essential.ron} lei / lună, TVA inclus</span><span className="pill">Al tău după 12 plăți</span></>}
+      meta={<><span className="pill acc"><span className="d" />Lansare în 10 zile lucrătoare</span><Link href="/website-4-99-lei" className="pill acc">Prima lună 4,99 lei</Link><span className="pill">Apoi {PLANS.essential.ron} lei / lună, preț final</span><span className="pill">Al tău după 12 plăți</span></>}
       jsonLd={[serviceLd(r.metaTitle.replace(" · LUNAR", ""), r.desc, `${SITE_URL}/${r.slug}`, r.area), faqLd(r.faq)]}
     >
       <article className="article">

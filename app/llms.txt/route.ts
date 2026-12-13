@@ -11,13 +11,13 @@ export const dynamic = "force-static";
 /** llms.txt: rezumat pentru asistenți AI (https://llmstxt.org). */
 export function GET() {
   const plans = (["essential", "growth", "partner"] as const)
-    .map((p) => `- Plan ${PLANS[p].name}: ${PLANS[p].ron} lei pe lună, TVA inclus (${PLANS[p].eur} EUR), ${PLANS[p].improvements} ${PLANS[p].improvements === 1 ? "îmbunătățire" : "îmbunătățiri"} pe lună, perioadă minimă ${PLANS[p].minMonths === 1 ? "o lună" : `${PLANS[p].minMonths} luni`}`)
+    .map((p) => `- Plan ${PLANS[p].name}: ${PLANS[p].ron} lei pe lună, preț final (${PLANS[p].eur} EUR), ${PLANS[p].improvements} ${PLANS[p].improvements === 1 ? "îmbunătățire" : "îmbunătățiri"} pe lună, perioadă minimă ${PLANS[p].minMonths === 1 ? "o lună" : `${PLANS[p].minMonths} luni`}`)
     .join("\n");
   const addons = Object.values(ADDONS).map((a) => `- ${a.name}: ${a.ron} lei pe lună${a === ADDONS.ai ? " (pentru planul Esențial; inclusă în Creștere și Partener)" : ""}`).join("\n");
   const faq = [...Object.values(FAQ), ...Object.values(FAQ_EXTRA)].flat().map(([q, a]) => `- ${q} ${a}`).join("\n");
   const body = `# LUNAR
 
-> LUNAR (golunar.ro) creează website-uri personalizate pentru firme din România pe abonament lunar, fără taxă de creare. Lansare în 10 zile lucrătoare, hosting, mentenanță și îmbunătățiri lunare incluse. Website-ul devine proprietatea clientului după 12 plăți. Prețurile includ TVA.
+> LUNAR (golunar.ro) creează website-uri personalizate pentru firme din România pe abonament lunar, fără taxă de creare. Lansare în 10 zile lucrătoare, hosting, mentenanță și îmbunătățiri lunare incluse. Website-ul devine proprietatea clientului după 12 plăți. Prețurile sunt finale: LUNAR nu este plătitoare de TVA.
 
 ## Fapte esențiale
 

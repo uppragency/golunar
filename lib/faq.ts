@@ -3,12 +3,12 @@ export const FAQ: Record<string, [string, string][]> = {
   Abonament: [
     ["Ce primesc concret?", "Website personalizat, domeniu, hosting, SSL, mentenanță, backup zilnic, suport și numărul de îmbunătățiri lunare din plan."],
     ["Există taxă de creare sau de setup?", "Nu. Designul și dezvoltarea sunt incluse în abonament. Plătești doar prima lună la comandă."],
-    ["Prețurile includ TVA?", "Da. Prețul afișat este prețul final pe care îl plătești, fără TVA adăugat la factură."],
+    ["Se adaugă TVA la preț?", "Nu. LUNAR nu este plătitoare de TVA, așa că prețul afișat este prețul final pe care îl plătești, fără TVA adăugat la factură."],
     ["Ce diferență este între planuri?", "Esențial acoperă prezența online. Creștere adaugă SEO, vizibilitate în AI și tracking de conversii. Partener adaugă landing pages, CRO și automatizări."],
   ],
   "Plată și facturare": [
     ["Cum plătesc?", "Momentan prin transfer bancar, în lei, către UPPRMARKETING S.R.L. Primești datele de plată imediat după comandă și înainte de fiecare scadență. Plata cu cardul va fi disponibilă în curând."],
-    ["Cum funcționează oferta de 4,99 lei?", "Pentru clienții noi, prima lună pe planul Esențial costă 4,99 lei (1 €), TVA inclus. Codul GOLUNAR se aplică automat când alegi planul Esențial. Din luna a doua plătești 269 lei (53 €) pe lună. Perioada minimă a planului este de 3 luni."],
+    ["Cum funcționează oferta de 4,99 lei?", "Pentru clienții noi, prima lună pe planul Esențial costă 4,99 lei (1 €), preț final. Codul GOLUNAR se aplică automat când alegi planul Esențial. Din luna a doua plătești 269 lei (53 €) pe lună. Perioada minimă a planului este de 3 luni."],
     ["Cum folosesc un cod de reducere?", "Introdu codul la „Ai un cod de reducere?”, în rezumatul abonamentului sau în pagina de plată. Reducerea se aplică ratelor indicate de cod și apare în desfășurătorul de plată."],
     ["Primesc factură fiscală?", "Da. Pentru fiecare plată emitem factură fiscală pe CUI-ul firmei, transmisă în SPV prin e-Factura și disponibilă în contul tău."],
     ["Pot plăti tot anul o dată?", "Da. La comandă alegi plata anuală: plătești 12 luni o singură dată, cu 20% reducere, iar website-ul devine al tău imediat după confirmarea plății. Plata anuală nu se cumulează cu alte coduri de reducere."],

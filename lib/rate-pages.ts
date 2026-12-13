@@ -34,7 +34,7 @@ const INCLUDES = [
   "Domeniu .ro, hosting în Uniunea Europeană, certificat SSL și backup zilnic.",
   "Mentenanță, actualizări de securitate și monitorizare la fiecare 10 minute.",
   "Îmbunătățiri lunare incluse și raport pe email în fiecare lună.",
-  "Factură fiscală pe firmă pentru fiecare plată. Prețul afișat este final, TVA inclus.",
+  "Factură fiscală pe firmă pentru fiecare plată. Prețul afișat este final, fără TVA adăugat.",
 ];
 
 const PLANS_UL = [
@@ -60,7 +60,7 @@ const SHOP_INCLUDES = [
   "Coș, checkout simplu și integrare cu procesatorul de plăți și curierul pe care le folosești.",
   "Pagini legale pentru comerț online: termeni, politica de retur, confidențialitate, ANPC și SAL.",
   "Domeniu .ro, hosting în Uniunea Europeană, certificat SSL, backup zilnic și monitorizare la fiecare 10 minute.",
-  "Îmbunătățiri lunare incluse, factură pe firmă pentru fiecare plată, preț final cu TVA inclus.",
+  "Îmbunătățiri lunare incluse, factură pe firmă pentru fiecare plată, preț final, fără TVA adăugat.",
 ];
 
 
@@ -151,7 +151,7 @@ const cityPage = (c: CityRate): RatePage => ({
       "Plătești apoi o rată lunară fixă, cu factură pe firmă. Nu este un credit: nu există dobândă, comision sau verificare la bancă. După 12 rate, site-ul devine al tău.",
     ] },
     { h: "Ce intră în rata lunară", ul: INCLUDES },
-    { h: `Cât costă un site în rate ${c.inCity}`, p: [OFFER, "Prețurile sunt aceleași în toată țara și includ TVA. Nu există costuri de deplasare sau taxe locale, pentru că lucrăm online."], ul: PLANS_UL },
+    { h: `Cât costă un site în rate ${c.inCity}`, p: [OFFER, "Prețurile sunt aceleași în toată țara și sunt finale, fără TVA adăugat. Nu există costuri de deplasare sau taxe locale, pentru că lucrăm online."], ul: PLANS_UL },
     { h: `Site în rate pentru firme din ${c.city} și împrejurimi`, p: [c.local], ul: c.areas },
     { h: `Domenii pentru care facem des site-uri ${c.inCity}`, ul: c.sectors },
     { h: "Proprietate și garanții", p: [OWNERSHIP, "Dacă lansarea depășește 10 zile lucrătoare de la brief din vina noastră, luna următoare de abonament este gratuită."] },
@@ -196,7 +196,7 @@ export const RATE_PAGES: RatePage[] = [
         "Dacă hostingul, mentenanța și modificările sunt incluse sau se plătesc separat.",
         "Dacă primești factură fiscală pe firmă pentru fiecare rată.",
       ], p: [OWNERSHIP] },
-      { h: "Site în rate cu factură pe firmă", p: ["Fiecare rată a site-ului în rate este facturată pe CUI-ul firmei, cu prețul final, TVA inclus. Pentru contabilitate, abonamentul este o cheltuială lunară de servicii, ușor de urmărit.", "Toate ratele, plătite și viitoare, se văd în portalul clientului, împreună cu facturile și contractul. Știi oricând câte rate mai ai până când site-ul devine al tău."] },
+      { h: "Site în rate cu factură pe firmă", p: ["Fiecare rată a site-ului în rate este facturată pe CUI-ul firmei, cu prețul final, fără TVA adăugat. Pentru contabilitate, abonamentul este o cheltuială lunară de servicii, ușor de urmărit.", "Toate ratele, plătite și viitoare, se văd în portalul clientului, împreună cu facturile și contractul. Știi oricând câte rate mai ai până când site-ul devine al tău."] },
     ],
     faq: [
       ["Pot plăti site-ul în rate și ca PFA?", "Da. Comanda se face pe CUI, iar persoanele fizice autorizate, întreprinderile individuale și firmele au același proces și aceleași prețuri."],
@@ -311,7 +311,7 @@ export const RATE_PAGES: RatePage[] = [
   {
     slug: "site-cu-plata-lunara",
     keyword: "site cu plată lunară",
-    metaTitle: `Site cu plată lunară de la ${E} lei, TVA inclus · LUNAR`,
+    metaTitle: `Site cu plată lunară de la ${E} lei, preț final · LUNAR`,
     desc: `Site cu plată lunară pentru firme: o sumă fixă pe lună, factură pe firmă, fără avans. Domeniu, hosting și mentenanță incluse. De la ${E} lei pe lună.`,
     eyebrow: "Site cu plată lunară",
     h1: "Site cu plată lunară.",
@@ -417,7 +417,7 @@ export const RATE_PAGES: RatePage[] = [
         `Partener: ${fmt(P * 12)} lei.`,
         `Cu plata anuală primești 20% reducere: de exemplu, ${fmt(Math.round(E * 12 * 0.8))} lei pe Esențial, iar site-ul devine al tău imediat.`,
       ] },
-      { h: "Ce este inclus în aceste sume", ul: INCLUDES, p: ["Prețurile sunt finale, TVA inclus. Nu există taxă de creare, avans sau costuri separate pentru hosting și domeniu."] },
+      { h: "Ce este inclus în aceste sume", ul: INCLUDES, p: ["Prețurile sunt finale, fără TVA adăugat. Nu există taxă de creare, avans sau costuri separate pentru hosting și domeniu."] },
       { h: "Comparația cu un site plătit integral", p: [
         "Un site de prezentare făcut de o agenție costă de obicei între 3.000 și 10.000 de lei la început. La această sumă se adaugă anual hostingul și domeniul, de obicei câteva sute de lei, plus mentenanța și fiecare modificare, facturate separat.",
         "Pe 3 ani, diferența dintre cele două variante se reduce mult. Avantajul ratelor este că nu blochezi bani la început și ai pe cineva responsabil de site în fiecare lună.",
@@ -426,7 +426,7 @@ export const RATE_PAGES: RatePage[] = [
       { h: "Ce poate crește costul unui site în rate", p: ["Costul unui site în rate crește doar dacă adaugi opțiuni: identitate vizuală (399 lei pe lună, timp de 12 luni), vizibilitate locală Google (99 lei pe lună), vizibilitate în AI pe planul Esențial (99 lei pe lună) sau limbi suplimentare (149 lei pe lună pentru fiecare).", "Fără opțiuni, rata rămâne cea a planului. Nu există taxe de setup, de lansare sau de transfer al proprietății."] },
     ],
     faq: [
-      ["Cât costă un site în rate pe lună?", "Între 269 și 1379 de lei pe lună, în funcție de plan, TVA inclus. Prima lună pe planul Esențial costă 4,99 lei pentru clienții noi."],
+      ["Cât costă un site în rate pe lună?", "Între 269 și 1379 de lei pe lună, în funcție de plan, preț final. Prima lună pe planul Esențial costă 4,99 lei pentru clienții noi."],
       ["Cât costă în total un site în rate?", "Pe planul Esențial, primele 12 luni costă 2.963,99 lei cu oferta de lansare. După aceste 12 plăți, site-ul este al tău."],
       ...FAQ_COMMON,
     ],
@@ -461,7 +461,7 @@ export const RATE_PAGES: RatePage[] = [
     ],
     faq: [
       ["Pot muta un magazin online existent?", "Da. Mutarea unui magazin cu comenzi și conturi de clienți o discutăm înainte de comandă, ca să stabilim ce date se preiau."],
-      ["Primesc factură pentru fiecare rată a magazinului online?", "Da. Fiecare rată este facturată pe CUI-ul firmei, cu prețul final, TVA inclus."],
+      ["Primesc factură pentru fiecare rată a magazinului online?", "Da. Fiecare rată este facturată pe CUI-ul firmei, cu prețul final, fără TVA adăugat."],
       ["Costă mai mult un magazin online decât un site de prezentare?", "Nu. Prețul este același abonament, indiferent de tipul site-ului. Diferă doar planul pe care îl alegi, în funcție de ce ai nevoie lunar."],
       ...FAQ_COMMON,
     ],
@@ -527,7 +527,7 @@ export const RATE_PAGES: RatePage[] = [
       { h: "De la ce depinde cât costă un magazin online", p: ["Prețul unui magazin online plătit integral depinde de numărul de produse, de integrări (facturare, stoc, curier), de designul personalizat și de cine încarcă produsele. De aceea ofertele diferă atât de mult de la o firmă la alta.", "La LUNAR costul nu depinde de aceste lucruri: plătești abonamentul planului ales, iar munca se împarte în îmbunătățirile lunare incluse."] },
     ],
     faq: [
-      ["Cât costă un magazin online pe lună?", "La LUNAR, între 269 și 1.379 de lei pe lună, TVA inclus, în funcție de plan. Prima lună pe Esențial costă 4,99 lei pentru clienții noi."],
+      ["Cât costă un magazin online pe lună?", "La LUNAR, între 269 și 1.379 de lei pe lună, preț final, în funcție de plan. Prima lună pe Esențial costă 4,99 lei pentru clienții noi."],
       ["Cât costă un magazin online mic?", "Un magazin cu puține produse poate porni pe planul Esențial, la 269 de lei pe lună, fără avans și fără taxă de creare."],
       ["Plătesc comision din vânzări către LUNAR?", "Nu. Plătești doar abonamentul lunar. Comisioanele de plată și livrare merg direct la procesatorul de plăți și la curier."],
       ...FAQ_COMMON,
