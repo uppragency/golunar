@@ -11,6 +11,7 @@ import { CONTACT_TOPICS, type Topic } from "@/lib/contact";
 const PRESET: Record<string, { topic: Topic; message: string }> = {
   migrare: { topic: "nou", message: "Am deja un site și vreau migrarea gratuită la LUNAR. Adresa site-ului actual: " },
   anual: { topic: "nou", message: "Mă interesează plata anuală. " },
+  ong: { topic: "nou", message: "Suntem un ONG și vrem să aplicăm pentru reducerea de 20%. Numele organizației și CIF-ul: " },
 };
 
 /** Formularul de contact în 2 pași: subiectul, apoi datele și mesajul. */

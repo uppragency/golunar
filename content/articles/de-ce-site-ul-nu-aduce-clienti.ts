@@ -53,7 +53,10 @@ Dacă nu știi câte cereri vin din site și de pe ce pagini, nu știi ce să re
 
 [Auditul de site gratuit](/audit) verifică viteza pe mobil, SEO-ul tehnic și problemele de bază, iar în 24 de ore primești pe email o analiză completă, cu capturi de pe site-ul tău și ordinea în care să repari.
 
-> **Pe scurt** Un site care nu aduce clienți are de obicei o combinație de probleme: nu e găsit, e lent, nu spune clar ce faci, nu are pas următor, prețuri sau dovezi. Începe cu formularele, primul ecran și viteza pe mobil.`,
+> **Pe scurt** Un site care nu aduce clienți are de obicei o combinație de probleme: nu e găsit, e lent, nu spune clar ce faci, nu are pas următor, prețuri sau dovezi. Începe cu formularele, primul ecran și viteza pe mobil.
+
+Verifică întâi dacă Google poate indexa site-ul, cu unealta [De ce nu apare site-ul meu în Google?](/unelte/verificare-indexare-google). Dacă problema e site-ul însuși, vezi [refacerea site-ului](/refacere-site).
+`,
   faq: [
     ["De ce site-ul meu nu aduce clienți?", "Cele mai frecvente cauze sunt: Google nu îl găsește, se încarcă greu pe telefon, primul ecran nu spune clar ce faci, lipsește pasul următor, nu ai prețuri, lipsesc dovezile, formularul nu funcționează, site-ul arată vechi sau nu măsori nimic."],
     ["Cum verific dacă site-ul meu are probleme?", "Rulează un audit gratuit pentru viteză și SEO tehnic, verifică în Search Console ce pagini sunt indexate și trimite un test din fiecare formular."],

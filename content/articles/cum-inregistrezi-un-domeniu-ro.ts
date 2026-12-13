@@ -134,7 +134,10 @@ Domeniul e o țintă pentru fraude: emailuri false care anunță că „domeniul
 
 Înregistrarea unui domeniu .ro durează câteva minute și costă în jur de 12 euro plus TVA pe an la registru. Esențial e să-l înregistrezi pe firma ta, cu un email pe care îl controlezi, și să nu ratezi reînnoirea. Restul (DNS, găzduire, email) se poate schimba oricând, dar titularul greșit poate costa luni de bătăi de cap.
 
-Ai domeniul și vrei să vezi cum stă site-ul? Rulează [auditul gratuit](/audit). Vrei să afli cât costă și site-ul în sine? Citește [cât costă un site de prezentare](/resurse/cat-costa-un-site-de-prezentare).`,
+Ai domeniul și vrei să vezi cum stă site-ul? Rulează [auditul gratuit](/audit). Vrei să afli cât costă și site-ul în sine? Citește [cât costă un site de prezentare](/resurse/cat-costa-un-site-de-prezentare).
+
+După domeniu, configurează și [emailul pe domeniu](/email-pe-domeniu), apoi verifică setările cu unealta [De ce ajung emailurile în spam?](/unelte/verificare-email-spam).
+`,
   faq: [
     ["Cât costă un domeniu .ro pe an?", "Tariful ROTLD pentru vânzarea directă este de 12 euro plus TVA pe an. Registrarii parteneri au prețuri proprii, uneori cu promoții în primul an, așa că verifică și prețul de reînnoire."],
     ["Pentru câți ani pot înregistra un domeniu .ro?", "Pentru o perioadă între 1 și 10 ani. După expirare ai 90 de zile să-l reînnoiești înainte să fie șters, dar site-ul și emailul pot înceta să funcționeze imediat."],

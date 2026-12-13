@@ -193,7 +193,10 @@ Dacă alegi o agenție, cere acces la contul Google Ads (contul trebuie să fie 
 
 Google Ads funcționează pentru firme mici când trei lucruri sunt făcute corect: setările (doar căutare, locație pe „prezență”, cuvinte negative), măsurarea conversiilor și pagina de destinație. Bugetul contează, dar o campanie bine setată cu 2.000 de lei pe lună bate de multe ori una neglijată cu 5.000.
 
-Înainte să pornești reclamele, verifică pagina pe care vor ajunge clienții: [auditul gratuit](/audit) îți arată în 60 de secunde viteza pe mobil și problemele tehnice.`,
+Înainte să pornești reclamele, verifică pagina pe care vor ajunge clienții: [auditul gratuit](/audit) îți arată în 60 de secunde viteza pe mobil și problemele tehnice.
+
+Calculează ce aduce bugetul tău cu [calculatorul Google Ads](/unelte/calculator-google-ads).
+`,
   faq: [
     ["Care este bugetul minim pentru Google Ads?", "Google nu impune un minim, dar pentru date utile agențiile recomandă frecvent, pentru firme mici, aproximativ 1.500 până la 3.000 de lei pe lună pentru click-uri. Calculează pornind de la costul pe click din domeniul tău și de la rata de conversie a site-ului."],
     ["Ce tip de campanie Google Ads e potrivit pentru o firmă mică?", "Campania în rețeaua de căutare (Search), afișată celor care caută activ serviciul tău, cu rețeaua de display dezactivată la început."],

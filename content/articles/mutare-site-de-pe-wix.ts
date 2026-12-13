@@ -49,7 +49,10 @@ Atenție la email: dacă ai adrese de email pe domeniu, păstrează înregistră
 
 Un site de prezentare se mută de obicei în una sau două săptămâni. La LUNAR, migrarea e gratuită: preluăm conținutul, facem redirecționările și lansăm site-ul nou în 10 zile lucrătoare. Detalii în [migrare website](/migrare-website) și comparația completă în [LUNAR vs Wix](/resurse/lunar-vs-wix).
 
-> **Pe scurt** Fă inventarul adreselor, preia conținutul, construiește site-ul nou, configurează redirecționările 301, mută domeniul fără să pierzi emailul și oprește Wix doar după ce totul e verificat.`,
+> **Pe scurt** Fă inventarul adreselor, preia conținutul, construiește site-ul nou, configurează redirecționările 301, mută domeniul fără să pierzi emailul și oprește Wix doar după ce totul e verificat.
+
+Dacă vrei și un design nou odată cu mutarea, vezi [redesign site](/redesign-site).
+`,
   faq: [
     ["Pot muta site-ul de pe Wix pe altă platformă?", "Da, dar nu ca fișiere: conținutul (texte, poze, produse, articole) se preia, iar designul se refac pe noua platformă."],
     ["Pierd pozițiile din Google dacă plec de pe Wix?", "Nu, dacă faci redirecționări 301 de la adresele vechi spre cele noi și păstrezi conținutul paginilor care aduc trafic."],

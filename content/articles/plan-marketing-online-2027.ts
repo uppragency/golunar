@@ -56,7 +56,10 @@ Pentru o firmă mică, un buget lunar realist acoperă trei lucruri:
 - **Doar postări pe Facebook.** Social media e bună pentru imagine, dar clienții cu nevoie concretă caută pe Google.
 - **Fără măsurare.** Dacă nu știi de unde vin cererile, nu știi ce să plătești.
 
-> **Pe scurt** Pentru 2027: repară fundația în ianuarie (site, profil Google, măsurare), adaugă conținut și SEO local în primăvară, testează reclame în vară și lucrează cu clienții existenți în toamnă. Urmărește lunar cererile, costul pe cerere și rata de închidere.`,
+> **Pe scurt** Pentru 2027: repară fundația în ianuarie (site, profil Google, măsurare), adaugă conținut și SEO local în primăvară, testează reclame în vară și lucrează cu clienții existenți în toamnă. Urmărește lunar cererile, costul pe cerere și rata de închidere.
+
+Toate datele importante ale anului sunt în [calendarul de marketing 2027](/unelte/calendar-marketing-2027).
+`,
   faq: [
     ["Cum fac un plan de marketing online pentru o firmă mică?", "Stabilești trei cifre de urmărit (cereri, cost pe cerere, rată de închidere), repari fundația (site, profil Google, măsurare), apoi adaugi canalele pe rând: recenzii, conținut și SEO local, reclame plătite testate mic și email către clienții existenți."],
     ["Cât să investesc în marketing online?", "Depinde de marja serviciilor tale. Pornește cu costul fix al site-ului și un buget mic de test pentru reclame, apoi crește doar canalele care aduc cereri la un cost acceptabil."],

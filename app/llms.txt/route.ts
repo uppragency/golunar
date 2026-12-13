@@ -30,6 +30,7 @@ export function GET() {
 - Plată anuală: 12 luni plătite o dată, cu 20% reducere; website-ul devine proprietatea clientului imediat după confirmarea plății; nu se cumulează cu alte coduri
 - Migrare gratuită: preluarea conținutului unui site existent (WordPress, Wix etc.), redirecturi 301, mutarea domeniului fără întreruperea emailului. Detalii: ${SITE_URL}/migrare-website
 - Găzduire: infrastructură în UE, SSL, backup zilnic, monitorizare la fiecare 10 minute
+- ONG-uri: 20% reducere la abonamentul lunar, pe orice plan, pentru asociații și fundații din România (locuri limitate). Detalii: ${SITE_URL}/site-ong
 - Contact: hello@golunar.ro
 
 ## Prețuri
@@ -42,6 +43,7 @@ ${addons}
 ## Pagini principale
 
 - [Pagina principală și abonamente](${SITE_URL}/)
+- [Prețuri: planuri, cost pe 12 luni, opțiuni](${SITE_URL}/preturi)
 - [Website la 4,99 lei în prima lună](${SITE_URL}/website-4-99-lei)
 - [Cum lucrăm, zi cu zi](${SITE_URL}/cum-lucram)
 - [Audit site gratuit](${SITE_URL}/audit)
@@ -65,7 +67,11 @@ ${CITIES.map((l) => `- [${l.metaTitle.replace(" · LUNAR", "")}](${SITE_URL}/${l
 
 ## Site în rate și pe abonament
 
-${RATE_PAGES.map((p) => `- [${p.metaTitle.replace(" · LUNAR", "")}](${SITE_URL}/${p.slug}): ${p.desc}`).join("\n")}
+${RATE_PAGES.filter((p) => !p.group).map((p) => `- [${p.metaTitle.replace(" · LUNAR", "")}](${SITE_URL}/${p.slug}): ${p.desc}`).join("\n")}
+
+## Servicii
+
+${RATE_PAGES.filter((p) => p.group === "service").map((p) => `- [${p.metaTitle.replace(" · LUNAR", "")}](${SITE_URL}/${p.slug}): ${p.desc}`).join("\n")}
 
 ## Ghiduri
 

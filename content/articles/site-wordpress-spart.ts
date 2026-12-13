@@ -53,7 +53,10 @@ Dacă site-ul a fost spart de mai multe ori, dacă nimeni nu se ocupă de actual
 
 La LUNAR, mutarea e gratuită: preluăm conținutul, păstrăm adresele importante cu redirecționări și lansăm site-ul nou în 10 zile lucrătoare. Detalii în [migrare website](/migrare-website) și în [cum schimbi furnizorul fără să pierzi trafic](/resurse/schimbi-furnizorul-web-fara-sa-pierzi-trafic).
 
-> **Pe scurt** Fă o copie, schimbă toate parolele, anunță hostingul, restaurează sau curăță, actualizează tot și cere revizuirea în Search Console. Apoi pune actualizările și copiile de siguranță pe pilot automat sau mută site-ul pe o platformă întreținută.`,
+> **Pe scurt** Fă o copie, schimbă toate parolele, anunță hostingul, restaurează sau curăță, actualizează tot și cere revizuirea în Search Console. Apoi pune actualizările și copiile de siguranță pe pilot automat sau mută site-ul pe o platformă întreținută.
+
+Dacă repararea costă mai mult decât un site nou, vezi [refacerea site-ului](/refacere-site) și ce include [mentenanța lunară](/mentenanta-site).
+`,
   faq: [
     ["Cum îmi dau seama că site-ul WordPress a fost spart?", "Semnele obișnuite sunt redirecționări spre alte site-uri, pagini sau linkuri pe care nu le-ai creat, avertismente Google sau Chrome, mesaje de securitate în Search Console și suspendarea contului de hosting."],
     ["Ce fac primul când site-ul e spart?", "Faci o copie a site-ului așa cum e, apoi schimbi toate parolele (WordPress, hosting, FTP, bază de date, email) și anunți firma de hosting."],

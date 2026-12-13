@@ -78,7 +78,10 @@ Orice site de firmă din România trebuie să afișeze datele firmei, să aibă 
 
 Cu materialele pregătite, un site de prezentare se poate lansa în două săptămâni. Fără texte și poze, procesul se întinde de obicei pe luni. Detalii în [cât durează să faci un site](/resurse/cat-dureaza-sa-faci-un-site).
 
-> **Pe scurt** Stabilește scopul, alege domeniul, decide cum îl construiești, scrie textele pentru client și verifică SEO-ul de bază înainte de lansare. Dacă vrei să sari peste pașii tehnici, la LUNAR site-ul se face pe abonament, cu lansare în 10 zile lucrătoare și [prima lună 4,99 lei](/website-4-99-lei).`,
+> **Pe scurt** Stabilește scopul, alege domeniul, decide cum îl construiești, scrie textele pentru client și verifică SEO-ul de bază înainte de lansare. Dacă vrei să sari peste pașii tehnici, la LUNAR site-ul se face pe abonament, cu lansare în 10 zile lucrătoare și [prima lună 4,99 lei](/website-4-99-lei).
+
+Dacă firma e nou înființată, pornești mai repede cu [site-ul pentru firmă nouă](/site-firma-noua). Toate costurile sunt pe pagina de [prețuri](/preturi).
+`,
   faq: [
     ["Cum faci un site pentru firma ta?", "Stabilești scopul site-ului (cereri, programări, apeluri sau comenzi), alegi un domeniu, decizi cum îl construiești (singur, cu freelancer, cu agenție sau pe abonament), pregătești structura și textele, verifici SEO-ul de bază și obligațiile legale, apoi îl lansezi și măsori cererile."],
     ["Câte pagini trebuie să aibă un site de firmă?", "Un site de prezentare are de obicei între 5 și 8 pagini: Acasă, Servicii, Despre noi, Prețuri, Lucrări, Întrebări frecvente și Contact."],

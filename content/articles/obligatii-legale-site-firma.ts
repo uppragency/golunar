@@ -186,7 +186,10 @@ Cea mai bună protecție e documentarea: păstrează dovezile consimțămintelor
 
 Site-ul unei firme din România trebuie să aibă: datele de identificare, politica de confidențialitate, consimțământ real pentru cookie-uri, termeni și condiții dacă vinde online și informarea SAL cerută de ANPC. Cele mai multe probleme apar din texte copiate și din cookie-uri încărcate înainte de acord, nu din lipsa paginilor.
 
-Începe cu un test simplu: deschide site-ul într-o fereastră privată și verifică dacă Google Analytics sau alte instrumente pornesc înainte să apeși „Accept”. Apoi parcurge lista de mai sus. Pentru restul întrebărilor despre site, vezi [întrebările frecvente](/intrebari-frecvente).`,
+Începe cu un test simplu: deschide site-ul într-o fereastră privată și verifică dacă Google Analytics sau alte instrumente pornesc înainte să apeși „Accept”. Apoi parcurge lista de mai sus. Pentru restul întrebărilor despre site, vezi [întrebările frecvente](/intrebari-frecvente).
+
+Pentru comerț online, vezi ce include un [magazin online la cheie](/magazin-online-la-cheie): plăți, curieri, facturare și paginile ANPC.
+`,
   faq: [
     ["Ce pagini legale sunt obligatorii pe un site de firmă?", "Datele de identificare ale firmei, politica de confidențialitate și politica de cookie-uri cu banner de consimțământ. Dacă vinzi online, și termeni și condiții, plus informarea despre soluționarea alternativă a litigiilor (SAL) cerută de ANPC."],
     ["Am nevoie de banner de cookie-uri dacă folosesc doar Google Analytics?", "Da. Google Analytics folosește cookie-uri care nu sunt strict necesare, deci ai nevoie de consimțământ prealabil. Fără acord, Analytics nu trebuie să seteze cookie-uri."],

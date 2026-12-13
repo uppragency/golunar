@@ -201,7 +201,10 @@ Structura de mai jos funcționează pentru aproape orice serviciu:
 
 Ca să apari în ChatGPT, Gemini și Perplexity, ai nevoie de trei lucruri: un site pe care asistenții îl pot citi, conținut care răspunde direct și concret la întrebările clienților și o prezență coerentă în afara site-ului, cu recenzii și mențiuni. Nu e un truc nou, ci SEO făcut bine, cu accent pe claritate și pe informație verificabilă.
 
-Vrei să vezi de unde pornești? [Auditul gratuit](/audit) îți arată în 60 de secunde problemele tehnice care te pot ține în afara rezultatelor.`,
+Vrei să vezi de unde pornești? [Auditul gratuit](/audit) îți arată în 60 de secunde problemele tehnice care te pot ține în afara rezultatelor.
+
+Verifică acum site-ul tău cu unealta gratuită [Apari în ChatGPT?](/unelte/apari-in-chatgpt).
+`,
   faq: [
     ["Pot plăti ca firma mea să apară în ChatGPT?", "Nu există poziții plătite în răspunsurile organice ale asistenților AI. Apariția depinde de informațiile publice despre firma ta: site, Google Business Profile, recenzii, directoare și mențiuni în alte surse."],
     ["Ce este GEO?", "GEO (Generative Engine Optimization) este optimizarea conținutului și a prezenței online ca o firmă să fie citată sau recomandată de asistenții AI precum ChatGPT, Gemini și Perplexity. Se bazează pe principiile SEO clasice, cu accent pe răspunsuri clare și date structurate."],

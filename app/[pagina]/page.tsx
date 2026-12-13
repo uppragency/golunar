@@ -140,14 +140,14 @@ function CityPage({ l }: { l: City }) {
 }
 
 function RatePageView({ r }: { r: RatePage }) {
-  const others = RATE_PAGES.filter((x) => x.slug !== r.slug);
+  const others = RATE_PAGES.filter((x) => x.slug !== r.slug && x.group === r.group);
   return (
     <PageShell
       crumbs={[[`/${r.slug}`, r.eyebrow]]}
       eyebrow={r.eyebrow}
       title={<>{r.h1} <span className="dim">{r.h1Dim}</span></>}
       lede={r.lede}
-      meta={<><span className="pill acc"><span className="d" />Lansare în 10 zile lucrătoare</span><Link href="/website-4-99-lei" className="pill acc">Prima lună 4,99 lei</Link><span className="pill">Apoi {PLANS.essential.ron} lei / lună, preț final</span><span className="pill">Al tău după 12 plăți</span></>}
+      meta={r.slug === "site-ong" ? <><span className="pill acc"><span className="d" />20% reducere pentru ONG-uri</span><span className="pill">Lansare în 10 zile lucrătoare</span><span className="pill">Al tău după 12 plăți</span></> : <><span className="pill acc"><span className="d" />Lansare în 10 zile lucrătoare</span><Link href="/website-4-99-lei" className="pill acc">Prima lună 4,99 lei</Link><span className="pill">Apoi {PLANS.essential.ron} lei / lună, preț final</span><span className="pill">Al tău după 12 plăți</span></>}
       jsonLd={[serviceLd(r.metaTitle.replace(" · LUNAR", ""), r.desc, `${SITE_URL}/${r.slug}`, r.area), faqLd(r.faq)]}
     >
       <article className="article">
@@ -158,7 +158,7 @@ function RatePageView({ r }: { r: RatePage }) {
             {s.ul && <ul>{s.ul.map((t) => <li key={t}>{t}</li>)}</ul>}
           </Fragment>
         ))}
-        <div className="callout"><b>Începe cu prima lună la 4,99 lei</b><p>Comanzi online în 2 minute, completezi brief-ul în portal și lansăm în 10 zile lucrătoare. <Link className="inl" href="/website-4-99-lei">Vezi oferta</Link> sau <Link className="inl" href="/contact?subiect=nou">scrie-ne</Link> dacă ai întrebări.</p></div>
+        {r.cta ? <div className="callout"><b>{r.cta.b}</b><p>{r.cta.p} <Link className="inl" href={r.cta.href}>{r.cta.label}</Link></p></div> : <div className="callout"><b>Începe cu prima lună la 4,99 lei</b><p>Comanzi online în 2 minute, completezi brief-ul în portal și lansăm în 10 zile lucrătoare. <Link className="inl" href="/website-4-99-lei">Vezi oferta</Link> sau <Link className="inl" href="/contact?subiect=nou">scrie-ne</Link> dacă ai întrebări.</p></div>}
         {r.related && r.area && <p>Vezi și pagina despre <Link className="inl" href={`/${r.related}`}>crearea de site-uri în {r.area}</Link>.</p>}
         <Faq faq={r.faq} />
         <h2>Citește și</h2>

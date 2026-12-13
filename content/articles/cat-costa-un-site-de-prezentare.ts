@@ -185,7 +185,10 @@ Cifrele sunt orientative și depind de oferta concretă. Ideea importantă: pe t
 
 Un site de prezentare pentru o firmă mică din România costă, realist, între 3.000 și 15.000 de lei la creare, plus între 1.500 și 10.000 de lei pe an pentru a rămâne sigur, rapid și actualizat. Varianta cea mai ieftină la început nu e aproape niciodată cea mai ieftină pe trei ani.
 
-Înainte să alegi, calculează costul total pe 36 de luni, cere ofertele în scris, cu aceleași elemente incluse, și verifică cine deține site-ul la final. Dacă vrei să vezi cum arată site-ul actual al firmei tale din punct de vedere tehnic, rulează [auditul gratuit](/audit): durează un minut.`,
+Înainte să alegi, calculează costul total pe 36 de luni, cere ofertele în scris, cu aceleași elemente incluse, și verifică cine deține site-ul la final. Dacă vrei să vezi cum arată site-ul actual al firmei tale din punct de vedere tehnic, rulează [auditul gratuit](/audit): durează un minut.
+
+Toate planurile, opțiunile și costul pe 12 luni sunt pe pagina de [prețuri](/preturi).
+`,
   faq: [
     ["Cât costă un site de prezentare simplu?", "Pentru un site de 5 până la 8 pagini, ofertele din piață pornesc de la aproximativ 1.000 de lei la freelanceri și ajung la peste 2.500 de euro la agențiile care fac design de la zero. La acestea se adaugă costurile anuale de domeniu, găzduire și mentenanță."],
     ["Ce costuri are un site după lansare?", "Domeniul (în jur de 60 până la 120 de lei pe an pentru .ro), găzduirea, eventualele licențe pentru teme și pluginuri, mentenanța și modificările de conținut. Pe trei ani, acestea depășesc adesea prețul de creare."],

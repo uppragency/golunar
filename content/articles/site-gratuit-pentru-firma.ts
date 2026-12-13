@@ -43,7 +43,10 @@ Indiferent de site, două lucruri sunt gratuite și obligatorii:
 1. **Profilul de companie Google**, complet. Vezi [ghidul Google Business Profile](/resurse/google-business-profile-ghid).
 2. **Verificarea site-ului actual**, dacă ai unul. Un [audit gratuit](/audit) îți arată în 60 de secunde unde pierzi clienți.
 
-> **Pe scurt** Un site gratuit e bun pentru teste și evenimente. Pentru o firmă care vrea clienți din online, costurile ascunse (subdomeniu, reclame, timp, încredere) sunt mai mari decât un abonament lunar mic.`,
+> **Pe scurt** Un site gratuit e bun pentru teste și evenimente. Pentru o firmă care vrea clienți din online, costurile ascunse (subdomeniu, reclame, timp, încredere) sunt mai mari decât un abonament lunar mic.
+
+Pentru asociații și fundații există și [site pentru ONG](/site-ong), cu 20% reducere la abonament.
+`,
   faq: [
     ["Pot face un site gratuit pentru firma mea?", "Da, pe planurile gratuite ale builderelor ca Wix sau cu Google Sites. Site-ul va fi pe subdomeniul platformei, de obicei cu reclamele ei, iar domeniul propriu cere un plan plătit."],
     ["Ce dezavantaje are un site gratuit?", "Lipsa domeniului propriu, reclamele platformei, controlul limitat, timpul pe care îl investești tu și rezultatele mai slabe în Google."],

@@ -1,4 +1,5 @@
 import { PLANS } from "@/lib/plans";
+import { SERVICE_PAGES } from "@/lib/service-pages";
 
 /**
  * Pagini SEO pentru căutările „site în rate”, „website pe abonament” și înrudite.
@@ -21,6 +22,10 @@ export type RatePage = {
   area?: string;
   /** Pagina publică „creare site <oraș>” legată de pagina locală. */
   related?: string;
+  /** Grupul pentru „Citește și” (paginile de servicii se leagă între ele). */
+  group?: "service";
+  /** Chenarul de acțiune, dacă diferă de oferta standard. */
+  cta?: { b: string; p: string; href: string; label: string };
 };
 
 const E = PLANS.essential.ron, G = PLANS.growth.ron, P = PLANS.partner.ron;
@@ -567,6 +572,7 @@ export const RATE_PAGES: RatePage[] = [
     updated: UPDATED,
   },
   ...CITY_RATES.map(cityPage),
+  ...SERVICE_PAGES,
 ];
 
 export const ratePageBySlug = (slug: string) => RATE_PAGES.find((p) => p.slug === slug);

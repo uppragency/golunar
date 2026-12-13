@@ -217,7 +217,10 @@ Dacă discuția se reduce la culori și număr de pagini, site-ul va arăta bine
 
 Alege firma care răspunde clar și în scris la întrebările despre termen, proprietate și costul pe trei ani, nu pe cea cu prezentarea cea mai frumoasă. Un furnizor bun nu se teme de întrebări incomode, pentru că are deja răspunsurile în contract.
 
-La LUNAR, răspunsurile noastre la toate cele 15 întrebări sunt publice: [cum lucrăm](/cum-lucram), [garanțiile](/garantii) și [termenii contractului](/legal/termeni).`,
+La LUNAR, răspunsurile noastre la toate cele 15 întrebări sunt publice: [cum lucrăm](/cum-lucram), [garanțiile](/garantii) și [termenii contractului](/legal/termeni).
+
+Dacă îți trebuie și logo, vezi [creare logo și identitate vizuală](/creare-logo).
+`,
   faq: [
     ["Ce întrebări pun unei firme de web design?", "Cele mai importante: pot vedea site-uri active făcute de voi, ce se întâmplă dacă depășiți termenul, pe numele cui e domeniul, cât costă totul pe trei ani și în cât timp răspundeți după lansare."],
     ["Cum verific dacă o firmă de web design e serioasă?", "Deschide site-urile din portofoliu pe telefon, testează-le viteza în PageSpeed Insights, cere să vorbești cu un client și verifică firma pe listafirme.ro sau în registrul comerțului."],

@@ -47,7 +47,10 @@ La LUNAR, prima lună costă **4,99 lei**, apoi 269 lei pe lună, cu domeniu, ho
 2. **Cere recenzii primilor clienți.** Ai mesaje gata de copiat în [cum ceri recenzii Google](/resurse/cum-ceri-recenzii-google).
 3. **Pune linkul site-ului** peste tot: semnătura de email, WhatsApp, cărți de vizită. Ai un [generator gratuit de semnătură de email](/unelte/semnatura-email).
 
-> **Pe scurt** Un PFA are nevoie de un site mic, clar și legal: patru pagini, datele de identificare și politicile obligatorii. Nu investi mult la început; un abonament lunar sau un site simplu, legat de profilul Google, e suficient ca să începi să primești clienți.`,
+> **Pe scurt** Un PFA are nevoie de un site mic, clar și legal: patru pagini, datele de identificare și politicile obligatorii. Nu investi mult la început; un abonament lunar sau un site simplu, legat de profilul Google, e suficient ca să începi să primești clienți.
+
+Ai înființat de curând firma? Vezi ce include [site-ul pentru firmă nouă](/site-firma-noua): site, domeniu, email pe domeniu și profil Google, configurate dintr-odată.
+`,
   faq: [
     ["Un PFA are nevoie de site?", "Nu e obligatoriu, dar ajută mult. Clienții noi verifică pe Google înainte să sune, iar un site serios compensează lipsa istoricului unui PFA la început."],
     ["Ce date trebuie să afișeze un PFA pe site?", "Denumirea PFA-ului, codul de înregistrare fiscală, numărul de înregistrare la Registrul Comerțului, sediul și datele de contact, plus politica de confidențialitate și, unde e cazul, politica de cookie-uri."],

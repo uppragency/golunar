@@ -171,7 +171,10 @@ Oricare dintre ele e un motiv să ceri explicații furnizorului actual sau să c
 
 Mentenanța costă, realist, între 240 și 960 de lei pe lună pentru un site de prezentare, dacă o externalizezi complet. Mai important decât prețul e ce acoperă: actualizări testate, backup în altă locație, monitorizare, timp de răspuns garantat și modificări incluse.
 
-Nu știi în ce stare e site-ul tău acum? Rulează [auditul gratuit](/audit): îți arată viteza, problemele tehnice și securitatea conexiunii în 60 de secunde.`,
+Nu știi în ce stare e site-ul tău acum? Rulează [auditul gratuit](/audit): îți arată viteza, problemele tehnice și securitatea conexiunii în 60 de secunde.
+
+Vezi ce include [mentenanța site-ului](/mentenanta-site) și [găzduirea](/gazduire-site) în abonamentul LUNAR.
+`,
   faq: [
     ["Cât costă mentenanța unui site pe lună?", "Pentru un site de prezentare, între aproximativ 240 și 960 de lei pe lună, în funcție de ce include: actualizări, backup, monitorizare, securitate și modificări de conținut. Magazinele online costă mai mult."],
     ["Este obligatorie mentenanța pentru un site?", "Nu e obligatorie legal, dar un site neactualizat devine vulnerabil, se încarcă mai greu și poate înceta să funcționeze după schimbări ale serverului. Formularele care nu mai trimit emailuri sunt cea mai scumpă problemă, pentru că nu se observă."],
