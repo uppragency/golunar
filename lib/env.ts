@@ -6,5 +6,6 @@ export const has = {
   serviceRole: () => Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
   stripe: () => Boolean(process.env.STRIPE_SECRET_KEY),
   resend: () => Boolean(process.env.RESEND_API_KEY),
-  smartbill: () => Boolean(process.env.SMARTBILL_USER && process.env.SMARTBILL_TOKEN && process.env.SMARTBILL_CIF),
+  oblio: () => Boolean(process.env.OBLIO_EMAIL && process.env.OBLIO_SECRET && process.env.OBLIO_CIF && process.env.OBLIO_SERIES_INVOICE),
+  oblioProforma: () => Boolean(process.env.OBLIO_SERIES_PROFORMA),
 };

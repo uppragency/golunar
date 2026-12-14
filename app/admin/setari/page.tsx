@@ -20,7 +20,8 @@ export default async function SettingsPage() {
     ["Supabase service role (doar webhook Stripe, pentru plata cu cardul)", has.serviceRole(), "SUPABASE_SERVICE_ROLE_KEY"],
     ["Stripe (card, abonamente)", has.stripe(), "STRIPE_SECRET_KEY + STRIPE_WEBHOOK_SECRET"],
     ["Resend (emailuri)", has.resend(), "RESEND_API_KEY"],
-    ["SmartBill (e-Factura)", has.smartbill(), "SMARTBILL_USER, SMARTBILL_TOKEN, SMARTBILL_CIF"],
+    ["Oblio (facturi fiscale, e-Factura)", has.oblio(), `OBLIO_EMAIL, OBLIO_SECRET, OBLIO_CIF, OBLIO_SERIES_INVOICE${process.env.OBLIO_SERIES_INVOICE ? ` · seria ${process.env.OBLIO_SERIES_INVOICE}` : ""}`],
+    ["Oblio (proforme)", has.oblio() && has.oblioProforma(), `OBLIO_SERIES_PROFORMA${process.env.OBLIO_SERIES_PROFORMA ? ` · seria ${process.env.OBLIO_SERIES_PROFORMA}` : ""}`],
   ];
   return (
     <div>
