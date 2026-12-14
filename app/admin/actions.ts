@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin, VIEW_AS_COOKIE } from "@/lib/session";
 import { provision, startLaunch } from "@/lib/provision";
-import { createSmartbillInvoice } from "@/lib/smartbill";
+import { invoiceNow, issueProforma } from "@/lib/billing";
 import { syncContact } from "@/lib/contacts";
 import { sendEmail, templates } from "@/lib/email";
 import { money } from "@/lib/format";
@@ -129,20 +129,8 @@ async function markPaid(db: Awaited<ReturnType<typeof requireAdmin>>["supabase"]
   await db.from("payment_attempts").insert({ company_id: inst.company_id, installment_id: installmentId, method_label: method, succeeded: true });
   const c = inst.companies;
   const gross = Math.round(Number(inst.amount_net) * (1 + Number(inst.vat_rate) / 100) * 100) / 100;
-  let series = "LNR", number = `M-${Date.now().toString(36).toUpperCase()}`, spv = "pending";
-  try {
-    const sb = await createSmartbillInvoice({
-      client: { name: c.name, vatCode: c.cui, regCom: c.reg_com, address: c.address, email: c.billing_email, isTaxPayer: c.vat_payer },
-      currency: inst.currency, issueDate: new Date().toISOString().slice(0, 10), paid: true, paymentType: "Ordin plata",
-      lines: [{ name: `Abonament LUNAR · rata ${inst.number}/12`, quantity: 1, price: Number(inst.amount_net) }],
-    });
-    if (sb) { series = sb.series; number = sb.number; spv = "sent"; }
-  } catch (e) {
-    console.error("[smartbill]", e);
-    spv = "error";
-  }
-  await db.from("invoices").insert({ company_id: inst.company_id, installment_id: installmentId, series: series, number: number, issued_at: new Date().toISOString().slice(0, 10),
-    period_label: new Date(inst.due_date).toLocaleDateString("ro-RO", { month: "long", year: "numeric" }), total: gross, currency: inst.currency, payment_label: method, spv_status: spv });
+  // Factura fiscală în Oblio (din proformă, dacă există) + e-Factura + email. Eșecurile sunt reluate de cron.
+  await invoiceNow(installmentId);
   if (inst.number === 1) {
     await rewardReferrer(db, inst.company_id);
     const { data: site } = await db.from("websites").select("id").eq("company_id", inst.company_id).limit(1).maybeSingle();
@@ -597,4 +585,13 @@ async function rewardReferrer(db: Awaited<ReturnType<typeof requireAdmin>>["supa
   if (!nxt) return;
   await db.from("installments").update({ amount_discount: Number(nxt.amount_plan) + Number(nxt.amount_addons) }).eq("id", nxt.id);
   await db.from("referrals").update({ status: "rewarded", reward_month: String(nxt.due_date).slice(0, 7) + "-01" }).eq("id", ref.id);
+}
+
+/** Reîncearcă emiterea unui document Oblio pentru o rată (din fișa clientului). */
+export async function retryBilling(form: FormData) {
+  await requireAdmin();
+  const id = String(form.get("installment_id"));
+  if (String(form.get("kind")) === "proforma") await issueProforma(id);
+  else await invoiceNow(id);
+  revalidatePath("/admin", "layout");
 }

@@ -10,12 +10,13 @@ export const getPortalData = cache(async () => {
   if (!ctx.companyId) return { ready: false as const, ctx, company: null };
   const db = ctx.supabase;
   const id = ctx.companyId;
-  const [company, subs, items, inst, invoices, sites, metrics, requests, docs, pms, attempts, launch, own, bank, brief, retentionCfg] = await Promise.all([
+  const [company, subs, items, inst, invoices, proformas, sites, metrics, requests, docs, pms, attempts, launch, own, bank, brief, retentionCfg] = await Promise.all([
     db.from("companies").select("*").eq("id", id).single(),
     db.from("subscriptions").select("*").eq("company_id", id).order("created_at", { ascending: false }).limit(1),
     db.from("subscription_items").select("*").eq("company_id", id),
     db.from("installments").select("*").eq("company_id", id).order("number"),
     db.from("invoices").select("*").eq("company_id", id).order("issued_at", { ascending: false }),
+    db.from("proformas").select("id, installment_id, series, number, link, status").eq("company_id", id),
     db.from("websites").select("*").eq("company_id", id).order("created_at").limit(1),
     db.from("website_metrics").select("*").eq("company_id", id).order("month"),
     db.from("requests").select("*").eq("company_id", id).order("created_at", { ascending: false }),
@@ -61,7 +62,8 @@ export const getPortalData = cache(async () => {
     overdue,
     sum: (list: Installment[]) => list.reduce((a, i) => a + i.amount_net, 0),
     remainingYear,
-    invoices: invoices.data ?? [],
+    invoices: (invoices.data ?? []).filter((v) => v.status === "issued" || v.status == null),
+    proformas: proformas.data ?? [],
     site: sites.data?.[0] ?? null,
     metrics: metrics.data ?? [],
     requests: reqs,

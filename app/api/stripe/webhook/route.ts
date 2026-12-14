@@ -6,7 +6,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { stripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { provision } from "@/lib/provision";
-import { createSmartbillInvoice } from "@/lib/smartbill";
+import { invoiceNow } from "@/lib/billing";
 import { sendEmail, templates } from "@/lib/email";
 import { money } from "@/lib/format";
 import type { Cart, Currency } from "@/lib/plans";
@@ -148,24 +148,8 @@ async function onInvoicePaid(s: Stripe, db: SupabaseClient, inv: Stripe.Invoice)
   const currency = (sub.currency as Currency) || "RON";
   const total = (inv.amount_paid ?? 0) / 100;
 
-  // Fiscal invoice: SmartBill → SPV. Falls back to a pending record when SmartBill is not configured.
-  let series = "LNR", number = `S-${inv.number ?? inv.id.slice(-8)}`, spv = "pending";
-  try {
-    const sb = await createSmartbillInvoice({
-      client: { name: company.name, vatCode: company.cui, regCom: company.reg_com, address: company.address, email: company.billing_email, isTaxPayer: company.vat_payer },
-      currency, issueDate: new Date().toISOString().slice(0, 10), paid: true, paymentType: "Card",
-      lines: (inv.lines?.data ?? []).map((l) => ({ name: l.description || "Abonament LUNAR", quantity: l.quantity ?? 1, price: (l.amount ?? 0) / 100 / (l.quantity || 1) })),
-    });
-    if (sb) { series = sb.series; number = sb.number; spv = "sent"; }
-  } catch (e) {
-    console.error("[smartbill]", e);
-    spv = "error";
-  }
-  const period = new Date(inst.due_date).toLocaleDateString("ro-RO", { month: "long", year: "numeric" });
-  await db.from("invoices").upsert(
-    { company_id: sub.company_id, installment_id: inst.id, series: series, number: number, issued_at: new Date().toISOString().slice(0, 10), period_label: period, total, currency, payment_label: card, spv_status: spv },
-    { onConflict: "series,number" },
-  );
+  // Factura fiscală: Oblio (încasată cu cardul) + e-Factura + email; cronul reia eșecurile.
+  await invoiceNow(inst.id);
 
   if (company.billing_email)
     await sendEmail({ db, companyId: sub.company_id, billing: true, template: `installment_paid_${inst.number}`, to: company.billing_email, subject: `Rata ${inst.number} din 12 încasată · LUNAR`, html: templates.paymentOk(money(total, currency, 2), inst.number) });

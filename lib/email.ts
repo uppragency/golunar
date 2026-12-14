@@ -395,6 +395,34 @@ export const templates = {
       cta: "Actualizează cardul",
       ctaUrl: `${SITE_URL}/cont/metode`,
     }),
+  proforma: (name: string, doc: string, amount: string, link: string, due: string, reference: string, iban: string, number: number) =>
+    layout({
+      preheader: `Factura proformă ${doc}: ${amount}, scadentă pe ${new Date(due).toLocaleDateString("ro-RO", { day: "numeric", month: "long" })}.`,
+      eyebrow: "Proformă",
+      title: `Factura proformă ${doc}.`,
+      titleDim: `De plată: ${amount}.`,
+      body: `<p>Bună, ${esc(name)}. Îți trimitem factura proformă pentru ${number === 1 ? "prima rată" : `rata ${number} din 12`} a abonamentului LUNAR.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;font-size:14px;margin:12px 0">
+<tr><td style="padding:7px 0;color:#8C8C93">Beneficiar</td><td align="right"><b style="color:#F5F5F6">UPPRMARKETING S.R.L.</b></td></tr>
+<tr><td style="padding:7px 0;color:#8C8C93">IBAN</td><td align="right"><b style="color:#F5F5F6;font-family:${MONO}">${esc(iban)}</b></td></tr>
+<tr><td style="padding:7px 0;color:#8C8C93">Suma</td><td align="right"><b style="color:#F5F5F6">${esc(amount)}</b></td></tr>
+<tr><td style="padding:7px 0;color:#8C8C93">Scadență</td><td align="right"><b style="color:#F5F5F6">${esc(new Date(due).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }))}</b></td></tr>
+${reference ? `<tr><td style="padding:7px 0;color:#8C8C93">Detalii plată</td><td align="right"><b style="color:#FF7A45;font-family:${MONO}">${esc(reference)}</b></td></tr>` : ""}</table>
+<p>Proforma nu este factură fiscală. Factura fiscală se emite automat după ce confirmăm plata și ajunge în SPV și pe email.</p>`,
+      cta: "Descarcă proforma",
+      ctaUrl: link,
+    }),
+  invoice: (name: string, doc: string, amount: string, link: string) =>
+    layout({
+      preheader: `Factura ${doc}, ${amount}, încasată.`,
+      eyebrow: "Factură",
+      title: `Factura ${doc}.`,
+      titleDim: `${amount}, încasată.`,
+      body: `<p>Bună, ${esc(name)}. Factura fiscală pentru plata ta este emisă și transmisă în e-Factura (SPV). O găsești și în portal, la Plăți și facturi.</p>
+<p style="color:#8C8C93;font-size:12px">Emitent: UPPRMARKETING S.R.L., CIF 52762670, J2025081624004. Firmă neplătitoare de TVA.</p>`,
+      cta: "Descarcă factura",
+      ctaUrl: link,
+    }),
   paymentOk: (amount: string, number: number) =>
     layout({
       preheader: `Rata ${number} din 12 a fost încasată.`,

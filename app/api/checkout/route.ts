@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PLANS, annualTotal, cartLines } from "@/lib/plans";
 import { money } from "@/lib/format";
 import { sendEmail, templates } from "@/lib/email";
+import { runBilling } from "@/lib/billing";
 import { getRef, getSource } from "@/lib/ref";
 import { provisionBankOrder } from "@/lib/provision-bank";
 import { PAYEE } from "@/lib/bank";
@@ -88,6 +89,7 @@ export async function POST(req: Request) {
     await sendEmail({ template: "admin_order", to: process.env.ADMIN_NOTIFY_EMAIL || "hello@golunar.ro", replyTo: d.email, subject: `Comandă nouă (transfer): ${d.name}`,
       html: templates.adminNotice(annual ? "Comandă nouă cu plată anuală (transfer)" : "Comandă nouă prin transfer bancar", { Firmă: d.name, CUI: d.cui, Plan: PLANS[d.cart.plan].name + (annual ? " · anual" : ""), Lunar: money(net, d.currency), "Prima rată": amount, Reducere: discount ? `${discount.code} · ${money(firstDisc, d.currency)} × ${discount.months}` : "", Email: d.email, Telefon: d.phone, Referință: res.bank_reference }) });
     const q = new URLSearchParams({ ref: res.bank_reference, suma: amount, lunar: money(net, d.currency), plan: PLANS[d.cart.plan].name + (annual ? " · plată anuală" : ""), ...(annual ? { anual: "1" } : {}), email: d.email, cont: res.has_account ? "1" : "0", v: String(res.firstAmount), m: String(net), cur: d.currency, pc: d.cart.plan });
+    after(() => runBilling().catch((e) => reportError("billing-order", e))); // proforma pentru prima rată
     return NextResponse.json({ ok: true, redirect: `/comanda/multumim?${q}` });
   } catch (e) {
     reportError("checkout", e, { plan: d.cart.plan, billing: d.billing });

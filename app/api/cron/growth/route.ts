@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { runBilling } from "@/lib/billing";
 import { createClient as createAnon } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/env";
 import { sendEmail } from "@/lib/email";
@@ -23,5 +24,7 @@ export async function POST(req: Request) {
     const id = await sendEmail({ template: j.kind, to: j.email, subject: mail.subject, html: mail.html, headers: un.headers });
     stats[j.kind] = (stats[j.kind] ?? 0) + (id ? 1 : 0);
   }
-  return NextResponse.json({ ok: true, sent: stats });
+  // Facturare Oblio: proforme, facturi, emailuri și reluarea erorilor.
+  const billing = await runBilling().catch((e) => { reportError("cron-billing", e); return null; });
+  return NextResponse.json({ ok: true, sent: stats, billing });
 }

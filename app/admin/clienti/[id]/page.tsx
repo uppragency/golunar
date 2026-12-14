@@ -9,7 +9,7 @@ import ContactButtons from "@/components/app/ContactButtons";
 import { addNote, saveTags, deleteNote, inviteMember, markInstallmentPaid, pinNote, setSiteStatus, setViewAs, startLaunchAction, updateReferral, updateWebsite } from "@/app/admin/actions";
 import { buildTimeline } from "@/lib/timeline";
 import { getOps } from "@/lib/admin-ops";
-import { completeHandover, deleteAsset, saveBrandKit, uploadAsset } from "@/app/admin/actions";
+import { completeHandover, deleteAsset, retryBilling, saveBrandKit, uploadAsset } from "@/app/admin/actions";
 import InviteForm from "@/components/app/InviteForm";
 import type { Currency } from "@/lib/plans";
 
@@ -31,10 +31,11 @@ export default async function ClientDetail({ params }: { params: Promise<{ id: s
     db.from("referrals").select("*").eq("referrer_company_id", id).order("created_at", { ascending: false }),
     db.from("briefs").select("*").eq("company_id", id).maybeSingle(),
   ]);
-  const [{ data: notes }, { data: mails }, { data: contacts }] = await Promise.all([
+  const [{ data: notes }, { data: mails }, { data: contacts }, { data: pfs }] = await Promise.all([
     db.from("client_notes").select("*").eq("company_id", id).order("pinned", { ascending: false }).order("created_at", { ascending: false }),
     db.from("email_log").select("template, sent_at, status, to_email").eq("company_id", id).order("sent_at", { ascending: false }).limit(100),
     db.from("contact_log").select("channel, subject, author_email, created_at").eq("company_id", id).order("created_at", { ascending: false }).limit(100),
+    db.from("proformas").select("*").eq("company_id", id).order("created_at", { ascending: false }),
   ]);
   const ops = await getOps();
   const hs = ops.health.get(id);
@@ -142,8 +143,20 @@ export default async function ClientDetail({ params }: { params: Promise<{ id: s
         <div className="panel">
           <h3>Facturi</h3>
           {(inv ?? []).length ? (inv ?? []).map((v) => (
-            <div className="kv" key={v.id}><span className="mono">{v.series}-{v.number} · {date(v.issued_at, { day: "numeric", month: "short" })}</span><span>{money(+v.total, v.currency, 2)} <Pill tone={SPV_PILL[v.spv_status]?.[0]}>{SPV_PILL[v.spv_status]?.[1] ?? v.spv_status}</Pill></span></div>
+            <div className="kv" key={v.id}>
+              <span className="mono">{v.link ? <a className="inl" href={v.link} target="_blank" rel="noopener noreferrer">{v.series}-{v.number}</a> : v.series ? `${v.series}-${v.number}` : "în emitere"} · {date(v.issued_at, { day: "numeric", month: "short" })}</span>
+              <span>{money(+v.total, v.currency, 2)} {v.status === "error" ? <Pill tone="bad">Eroare Oblio</Pill> : <Pill tone={SPV_PILL[v.spv_status]?.[0]}>{SPV_PILL[v.spv_status]?.[1] ?? v.spv_status}</Pill>}</span>
+              {v.status === "error" && v.installment_id && <form action={retryBilling} className="inline-form" style={{ gridColumn: "1/-1" }}><input type="hidden" name="installment_id" value={v.installment_id} /><input type="hidden" name="kind" value="invoice" /><small className="muted">{v.error}</small><button className="btn-plain sm">Reîncearcă</button></form>}
+            </div>
           )) : <div className="empty">Nicio factură.</div>}
+          <h3 style={{ marginTop: 24 }}>Proforme</h3>
+          {(pfs ?? []).length ? (pfs ?? []).map((p) => (
+            <div className="kv" key={p.id}>
+              <span className="mono">{p.link ? <a className="inl" href={p.link} target="_blank" rel="noopener noreferrer">{p.series}-{p.number}</a> : p.series ? `${p.series}-${p.number}` : "în emitere"}{p.due_date ? ` · scadență ${date(p.due_date, { day: "numeric", month: "short" })}` : ""}</span>
+              <span>{p.total != null ? money(+p.total, p.currency, 2) : ""} <Pill tone={p.status === "error" ? "bad" : p.status === "invoiced" ? "ok" : p.status === "canceled" ? undefined : "warn"}>{({ issuing: "În emitere", issued: "Trimisă", invoiced: "Facturată", canceled: "Anulată", error: "Eroare Oblio" } as Record<string, string>)[p.status] ?? p.status}</Pill></span>
+              {p.status === "error" && <form action={retryBilling} className="inline-form" style={{ gridColumn: "1/-1" }}><input type="hidden" name="installment_id" value={p.installment_id} /><input type="hidden" name="kind" value="proforma" /><small className="muted">{p.error}</small><button className="btn-plain sm">Reîncearcă</button></form>}
+            </div>
+          )) : <div className="empty">Nicio proformă.</div>}
           <h3 style={{ marginTop: 24 }}>Acces portal</h3>
           {(invites ?? []).map((m) => <div className="kv" key={m.email}><span>{m.email} · {m.role}</span><b>{m.accepted_at ? "Activ" : "Invitat"}</b></div>)}
           {!invites?.length && <p className="muted" style={{ fontSize: 13 }}>{members?.length ?? 0} membri.</p>}
