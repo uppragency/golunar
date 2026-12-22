@@ -4,6 +4,18 @@ export type Kpi = { v: string; l: string };
 export type Bar = { l: string; v: number; note?: string };
 export type Table = { cols: string[]; rows: string[][]; foot?: string[] };
 
+export type Viz = {
+  kind: "funnel" | "donut" | "cols" | "hbars";
+  title: string;
+  sub: string;
+  unit?: string;
+  items: { l: string; v: number; d?: string }[];
+  center?: { v: string; l: string };
+  note?: string;
+  wide?: boolean;
+};
+export type Shot = { src: string; w: number; h: number; alt: string; url: string; caption: string };
+
 export type CaseStudy = {
   slug: string;
   client: string;
@@ -22,9 +34,9 @@ export type CaseStudy = {
   setup: { t: string; p: string }[];
   kpis: Kpi[];
   chart: { title: string; sub: string; unit: string; bars: Bar[]; phases?: { t: string; v: string; p: string }[] };
-  split: { title: string; sub: string; items: { l: string; v: number; p: string }[] };
-  table: { title: string; sub: string; data: Table; note: string };
-  table2?: { title: string; sub: string; data: Table; note: string };
+  viz: Viz[];
+  shots?: Shot[];
+  table?: { title: string; sub: string; data: Table; note: string };
   learned: { t: string; p: string }[];
   quote: string;
 };
@@ -86,15 +98,46 @@ export const CASES: CaseStudy[] = [
         { l: "Video", v: 2, note: "rol de notorietate" },
       ],
     },
-    split: {
-      title: "Unde au mers banii",
-      sub: "Cost total 1.542,43 lei",
-      items: [
-        { l: "Performance Max", v: 64.6, p: "178.273 afișări și 9.189 interacțiuni" },
-        { l: "Search", v: 30.9, p: "571 de clicuri de calitate" },
-        { l: "Video", v: 4.4, p: "4.164 de vizionări la 0,02 lei" },
-      ],
-    },
+    viz: [
+      { kind: "funnel", title: "De la afișare la conversie", sub: "Toate campaniile, 16–24 septembrie 2026", items: [
+        { l: "Afișări", v: 186359 },
+        { l: "Clicuri", v: 7677, d: "CTR 4,12%" },
+        { l: "Conversii reale", v: 1161, d: "15,12% din clicuri" },
+      ] },
+      { kind: "donut", title: "Unde au mers banii", sub: "Cost total 1.542,43 lei", center: { v: "1.542 lei", l: "în 9 zile" }, items: [
+        { l: "Performance Max", v: 64.6, d: "178.273 afișări, 9.189 interacțiuni" },
+        { l: "Search", v: 30.9, d: "571 de clicuri de calitate" },
+        { l: "Video", v: 4.4, d: "4.164 vizionări la 0,02 lei" },
+      ] },
+      { kind: "hbars", title: "CTR pe campanie", sub: "Search are de 10 ori CTR-ul Performance Max", unit: "%", items: [
+        { l: "Search", v: 41.5 },
+        { l: "PMax cu segment", v: 4.08 },
+        { l: "PMax fără segmente", v: 3.9 },
+        { l: "Video", v: 0.03 },
+      ] },
+      { kind: "cols", title: "Performance Max pe grupuri de elemente", sub: "Interacțiuni pe fiecare din cele 8 grupuri", items: [
+        { l: "AG 2 fără", v: 1990, d: "6,00%" },
+        { l: "AG 3 fără", v: 1421, d: "5,32%" },
+        { l: "AG 3 cu", v: 1363, d: "4,38%" },
+        { l: "AG 2 cu", v: 1109, d: "4,95%" },
+        { l: "AG 4 cu", v: 1025, d: "5,11%" },
+        { l: "AG 1 fără", v: 940, d: "4,49%" },
+        { l: "AG 4 fără", v: 812, d: "6,68%" },
+        { l: "AG 1 cu", v: 529, d: "4,51%" },
+      ], note: "Sub fiecare coloană: rata de interacțiune. AG 4 fără segmente are cea mai bună rată (6,68%), AG 2 fără segmente cele mai multe interacțiuni (1.990)." },
+      { kind: "hbars", wide: true, title: "Cuvintele cheie care au adus clicurile", sub: "Top 10 din Search. Primele 20 aduc 566 din 571 de clicuri (99%)", unit: "clicuri", items: [
+        { l: "longevity medicine", v: 158 },
+        { l: "longevity conference", v: 122 },
+        { l: "longevity science", v: 67 },
+        { l: "congres longevitate 2026", v: 65 },
+        { l: "congres longevitate", v: 53 },
+        { l: "congres international longevitate", v: 24 },
+        { l: "longevity bucuresti", v: 21 },
+        { l: "medicina anti aging", v: 11 },
+        { l: "medicina longevitatii", v: 10 },
+        { l: "longevity summit", v: 9 },
+      ], note: "Termenii în engleză domină volumul, dar cei în română costă în medie cu 31% mai puțin per click." },
+    ],
     table: {
       title: "Performanța pe campanii",
       sub: "16–24 septembrie 2026",
@@ -109,26 +152,6 @@ export const CASES: CaseStudy[] = [
         foot: ["Total", "186.359", "7.677", "4,12%", "0,20 lei", "1.542,43 lei"],
       },
       note: "Search aduce 7,4% din clicuri cu 30,9% din buget, dar cu cea mai mare intenție de căutare. Campania video are rol de notorietate, nu de trafic.",
-    },
-    table2: {
-      title: "Cuvintele cheie care au adus clicurile",
-      sub: "Top 10 din Search, din 571 de clicuri",
-      data: {
-        cols: ["Cuvânt cheie", "Clicuri"],
-        rows: [
-          ["longevity medicine", "158"],
-          ["longevity conference", "122"],
-          ["longevity science", "67"],
-          ["congres longevitate 2026", "65"],
-          ["congres longevitate", "53"],
-          ["congres international longevitate", "24"],
-          ["longevity bucuresti", "21"],
-          ["medicina anti aging", "11"],
-          ["medicina longevitatii", "10"],
-          ["longevity summit", "9"],
-        ],
-      },
-      note: "Primele 20 de cuvinte cheie aduc 566 din 571 de clicuri (99%). Termenii în engleză domină volumul, dar cei în română costă în medie cu 31% mai puțin per click.",
     },
     learned: [
       { t: "Volumul și intenția se cumpără separat", p: "Performance Max a adus 92% din clicuri la 0,13–0,15 lei. Search a costat mai mult per click, dar a avut un CTR de 41,50%, adică oameni care căutau exact evenimentul." },
@@ -197,26 +220,28 @@ export const CASES: CaseStudy[] = [
         { t: "16–19 dec", v: "x6,4", p: "Ritm maxim, plus YouTube Shorts" },
       ],
     },
-    split: {
-      title: "Pe ce ecrane s-a văzut",
-      sub: "Aproape un sfert din vizualizări au venit de pe televizor",
-      items: [
-        { l: "Telefon", v: 49.6, p: "Jumătate din public, în mișcare" },
-        { l: "Televizor (Smart TV)", v: 23.4, p: "Ecran mare, ideal pentru un documentar lung" },
-        { l: "Calculator", v: 18.1, p: "Vizionări atente, de acasă sau de la birou" },
-        { l: "Tabletă", v: 8.9, p: "Restul publicului" },
-      ],
-    },
-    table: {
-      title: "Cine s-a uitat",
-      sub: "Vizualizări pe grupe de vârstă",
-      data: {
-        cols: ["Vârstă", "Din vizualizări"],
-        rows: [["18–24", "6,6%"], ["25–34", "19,8%"], ["35–44", "21,6%"], ["45–54", "17,9%"], ["55–64", "13,8%"], ["65+", "14,4%"]],
-        foot: ["Gen", "53% femei · 41% bărbați · 6% necunoscut"],
-      },
-      note: "Cel mai mare grup: 35–44 de ani. Cel mai atent public: 45–54 de ani.",
-    },
+    viz: [
+      { kind: "funnel", title: "De la afișare la vizită", sub: "YouTube, 10–20 decembrie 2026", items: [
+        { l: "Afișări ale reclamei", v: 1610176 },
+        { l: "Vizualizări", v: 705578, d: "43,8% din afișări" },
+        { l: "Clicuri către site", v: 1655, d: "către stirijuridice.ro" },
+      ] },
+      { kind: "donut", title: "Pe ce ecrane s-a văzut", sub: "Aproape un sfert din vizualizări, pe televizor", center: { v: "705.578", l: "vizualizări" }, items: [
+        { l: "Telefon", v: 49.6, d: "Jumătate din public, în mișcare" },
+        { l: "Televizor (Smart TV)", v: 23.4, d: "Ecran mare, ideal pentru 34 de minute" },
+        { l: "Calculator", v: 18.1, d: "Vizionări atente, acasă sau la birou" },
+        { l: "Tabletă", v: 8.9, d: "Restul publicului" },
+      ] },
+      { kind: "cols", title: "Cine s-a uitat, pe vârste", sub: "Procent din vizualizări", unit: "%", items: [
+        { l: "18–24", v: 6.6 }, { l: "25–34", v: 19.8 }, { l: "35–44", v: 21.6 }, { l: "45–54", v: 17.9 }, { l: "55–64", v: 13.8 }, { l: "65+", v: 14.4 },
+      ], note: "Cel mai mare grup: 35–44 de ani. Cel mai atent public: 45–54 de ani." },
+      { kind: "donut", title: "Femei și bărbați", sub: "Împărțirea vizualizărilor pe gen", center: { v: "53%", l: "femei" }, items: [
+        { l: "Femei", v: 53 }, { l: "Bărbați", v: 41 }, { l: "Necunoscut", v: 6 },
+      ] },
+    ],
+    shots: [
+      { src: "/portfolio/stiri-juridice-site.webp", w: 1200, h: 532, alt: "Prima pagină a site-ului stirijuridice.ro", url: "stirijuridice.ro", caption: "Site-ul către care au mers cele 1.655 de clicuri din reclamă." },
+    ],
     learned: [
       { t: "Conținutul lung are public plătit", p: "Un documentar de 34 de minute a strâns peste 700.000 de vizualizări. Publicul există, trebuie doar găsit și crescut treptat." },
       { t: "Bugetul crește după ce algoritmul învață", p: "Primele 4 zile au rămas aproape constante. Impulsurile de buget au venit abia după și au dus ritmul la x7." },

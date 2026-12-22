@@ -10,6 +10,7 @@ import Reveal from "@/components/site/ga/Reveal";
 import { JsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/env";
 import { CASES, getCase } from "@/lib/case-studies";
+import Chart from "@/components/site/ga/Charts";
 
 const BASE = "/promovare-google-ads/studii-de-caz";
 const CAL = { calLink: "golunar/romovare-google-ads", ns: "romovare-google-ads", source: "google-ads-case-study" };
@@ -67,6 +68,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <div className="rv"><div className="eyebrow">Context</div><h2>Situația de la care am pornit.</h2></div>
             <div className="rv cs-prose">
               {c.context.map((p) => <p key={p}>{p}</p>)}
+              {c.shots?.map((sh) => (
+                <figure key={sh.src} className="cs-shot"><div className="ga-brw"><i /><i /><i /><span>{sh.url}</span></div><img src={sh.src} alt={sh.alt} width={sh.w} height={sh.h} loading="lazy" decoding="async" /><figcaption>{sh.caption}</figcaption></figure>
+              ))}
               <div className="cs-goal"><span className="ga-ic"><Icon name="target" /></span><div><b>Obiectivul</b><p>{c.goal}</p></div></div>
             </div>
           </div>
@@ -92,8 +96,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </section>
 
         <section className="ga-sec ga-band">
+          <div className="wrap">
+            <div className="ga-h rv"><div className="eyebrow">Grafice</div><h2>Unde s-a văzut diferența. <span className="dim">Grafic cu grafic.</span></h2></div>
+          </div>
           <div className="wrap cs-charts">
-            <div className="cs-panel rv">
+            <div className="cs-panel rv wide">
               <h3>{c.chart.title}</h3><p className="cs-sub">{c.chart.sub}</p>
               {c.chart.unit === "x" ? (
                 <div className="cs-cols">{c.chart.bars.map((b) => (
@@ -106,17 +113,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               )}
               {c.chart.phases && <div className="cs-phases">{c.chart.phases.map((p) => <div key={p.t}><span>{p.t}</span><b>{p.v} în medie</b><small>{p.p}</small></div>)}</div>}
             </div>
-            <div className="cs-panel rv">
-              <h3>{c.split.title}</h3><p className="cs-sub">{c.split.sub}</p>
-              <div className="cs-stack" aria-hidden="true">{c.split.items.map((s, i) => <i key={s.l} className={`s${i}`} style={{ width: `${s.v}%` }} />)}</div>
-              <ul className="cs-legend">{c.split.items.map((s, i) => <li key={s.l}><i className={`s${i}`} /><div><b>{fmt(s.v)}%</b> {s.l}<small>{s.p}</small></div></li>)}</ul>
-            </div>
+            {c.viz.map((v) => <Chart key={v.title} v={v} />)}
           </div>
         </section>
 
+        {c.table && (
         <section className="ga-sec">
           <div className="wrap">
-            {[c.table, c.table2].filter(Boolean).map((t) => (
+            {[c.table].filter(Boolean).map((t) => (
               <div key={t!.title} className="cs-tbl rv">
                 <div className="cs-tbl-h"><h3>{t!.title}</h3><p className="cs-sub">{t!.sub}</p></div>
                 <div className="cs-scroll"><table className={t!.data.cols.length < 3 ? "c2" : undefined}>
@@ -129,6 +133,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             ))}
           </div>
         </section>
+        )}
 
         <section className="ga-sec ga-band">
           <div className="wrap">
