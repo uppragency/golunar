@@ -2199,3 +2199,25 @@ input[type=file]::file-selector-button{height:30px;padding:0 14px;margin-right:1
 .fb-social{display:flex;gap:10px;margin-top:16px}
 .fb-cols .fb-social a{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border-radius:50%;border:1px solid var(--line2);color:var(--text)!important;transition:background .2s,border-color .2s,transform .2s}
 .fb-cols .fb-social a:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+
+/* Recenzii Google */
+.gr{background:var(--bg2);border-block:1px solid var(--line)}
+.gr-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.gr-score h2{margin:14px 0 26px}
+.gr-big{display:flex;align-items:center;gap:18px}
+.gr-big b{font-size:clamp(56px,6vw,80px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.gr-big span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.gr-stars{display:inline-flex;gap:2px}
+.gr-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.gr-write{color:var(--mute);text-decoration:underline;text-decoration-color:rgba(255,91,31,.6);text-underline-offset:4px;font-size:15px}
+.gr-write:hover{color:var(--text)}
+.gr-list{display:grid;gap:16px}
+.gr-card{margin:0;padding:32px;border:1px solid var(--line2);border-radius:26px;background:linear-gradient(160deg,rgba(255,91,31,.08),transparent 50%),var(--card)}
+.gr-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.gr-card blockquote{margin:20px 0 24px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;letter-spacing:-.01em}
+.gr-card figcaption{display:flex;align-items:center;gap:14px}
+.gr-av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:15px}
+.gr-card figcaption b{display:block;font-weight:500}
+.gr-card figcaption small{color:var(--mute);font-size:13px}
+@media (max-width:900px){.gr-in{grid-template-columns:1fr;gap:28px}}
+@media (max-width:640px){.gr-card{padding:22px}}

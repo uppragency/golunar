@@ -10,6 +10,7 @@ import Reveal from "@/components/site/ga/Reveal";
 import Sticky from "@/components/site/ga/Sticky";
 import Carousel from "@/components/site/ga/Carousel";
 import { CASES } from "@/lib/case-studies";
+import GoogleReviews from "@/components/site/ga/GoogleReviews";
 import { JsonLd } from "@/lib/seo";
 import { faqLd } from "@/lib/tool-page";
 import { SITE_URL } from "@/lib/env";
@@ -249,6 +250,8 @@ export default function GoogleAdsPage() {
             ))}</div>
           </div>
         </section>
+
+        <GoogleReviews />
 
         <section className="ga-sec ga-light">
           <div className="wrap">
