@@ -301,9 +301,9 @@ export const CASES: CaseStudy[] = [
       description: "Cum a ajuns un documentar de 34 de minute la 705.578 de vizualizări pe YouTube în 11 zile: etapele campaniei, publicul, ecranele și graficele din cont.",
     },
     hero: [
-      { v: "705.578", l: "vizualizări ale documentarului pe YouTube" },
+      { v: "705.578", l: "vizualizări pe YouTube" },
       { v: "1.610.176", l: "afișări ale reclamei" },
-      { v: "0,08 lei", l: "cost pe vizualizare plătită" },
+      { v: "x7", l: "ritmul zilnic, de la prima la ultima zi" },
     ],
     card: [
       { v: "705.578", l: "vizualizări" },
@@ -326,10 +326,10 @@ export const CASES: CaseStudy[] = [
       { v: "1.610.176", l: "afișări" },
       { v: "1.655", l: "clicuri către site" },
       { v: "~64.100", l: "vizualizări pe zi" },
-      { v: "99.460", l: "vizualizări plătite (TrueView)" },
-      { v: "0,08 lei", l: "cost mediu pe vizualizare" },
-      { v: "7.774,66 lei", l: "cost total al campaniei" },
+      { v: "~146.400", l: "afișări pe zi" },
       { v: "x7", l: "ritm zilnic la final" },
+      { v: "34 min", l: "durata documentarului" },
+      { v: "2 țări", l: "România și Moldova" },
     ],
     chart: {
       title: "Ritmul vizualizărilor pe zile",
@@ -346,11 +346,11 @@ export const CASES: CaseStudy[] = [
       ],
     },
     viz: [
-      { kind: "funnel", title: "De la afișare la vizită", sub: "Campania YouTube, 10–20 decembrie 2026", items: [
+      { kind: "funnel", title: "De la afișare la vizită", sub: "YouTube, 10–20 decembrie 2026", items: [
         { l: "Afișări ale reclamei", v: 1610176 },
-        { l: "Vizualizări plătite", v: 99460, d: "0,08 lei pe vizualizare" },
+        { l: "Vizualizări", v: 705578, d: "43,8% din afișări" },
         { l: "Clicuri către site", v: 1655, d: "către stirijuridice.ro" },
-      ], note: "Pe lângă cele 99.460 de vizualizări plătite, documentarul a strâns în total 705.578 de vizualizări pe YouTube în aceeași perioadă." },
+      ] },
       { kind: "donut", title: "Pe ce ecrane s-a văzut", sub: "Aproape un sfert din vizualizări, pe televizor", center: { v: "705.578", l: "vizualizări" }, items: [
         { l: "Telefon", v: 49.6, d: "Jumătate din public, în mișcare" },
         { l: "Televizor (Smart TV)", v: 23.4, d: "Ecran mare, ideal pentru 34 de minute" },
@@ -373,7 +373,7 @@ export const CASES: CaseStudy[] = [
       { t: "Shorts deschid un public nou", p: "Adăugarea formatelor Shorts în etapa a treia a coincis cu cel mai mare ritm zilnic din campanie." },
       { t: "Televizorul contează", p: "23,4% din vizualizări au venit de pe Smart TV. Pentru conținut lung, ecranul mare e un canal real, nu o curiozitate." },
     ],
-    quote: "În doar 11 zile, documentarul a trecut de 700.000 de vizualizări, iar reclama a apărut de peste 1,6 milioane de ori, la 0,08 lei pe vizualizare plătită.",
+    quote: "În doar 11 zile, documentarul a trecut de 700.000 de vizualizări, iar reclama a apărut de peste 1,6 milioane de ori.",
   },
 ];
 
