@@ -16,7 +16,8 @@ import { CASES } from "@/lib/case-studies";
 import CaseCard from "@/components/site/ga/CaseCard";
 import Faq from "@/components/site/ga/Faq";
 import ExitIntent from "@/components/site/ga/ExitIntent";
-import { hl } from "@/components/site/ga/hl";
+import { hl, rich } from "@/components/site/ga/hl";
+import Glossary from "@/components/site/ga/Glossary";
 import GoogleReviews from "@/components/site/ga/GoogleReviews";
 import { JsonLd } from "@/lib/seo";
 import { faqLd } from "@/lib/tool-page";
@@ -173,8 +174,8 @@ const TYPE_IC: IconName[] = ["search", "layers", "repeat", "pin", "play"];
 const REP_IC: IconName[] = ["mail", "file", "eye", "cal"];
 const BEN_IC: IconName[] = ["coin", "bolt", "target", "key", "gauge", "link"];
 const BEF_IC: IconName[] = ["gauge", "chart", "target", "phone"];
-const BLOCKED = ["instalator gratuit", "cursuri instalator", "angajări instalator", "instalator salariu", "cum repar singur robinetul", "instalator diy", "piese instalații second hand", "instalator job străinătate"];
-const WINNING = ["instalator urgent voluntari", "instalator non stop ilfov", "desfundare canalizare preț", "montaj centrală termică", "instalator autorizat chiajna", "schimbare boiler preț", "reparație țeavă spartă", "instalator sector 6"];
+const BLOCKED: [string, string][] = [["instalator gratuit", "caută gratuit, nu plătește"], ["cursuri instalator", "vrea să învețe meseria"], ["angajări instalator", "caută un job, nu un serviciu"], ["instalator salariu", "caută salariul, nu un instalator"], ["cum repar singur robinetul", "vrea să repare singur"], ["instalator diy", "face lucrarea singur"], ["piese instalații second hand", "cumpără piese, nu manoperă"], ["instalator job străinătate", "caută de lucru în afara țării"]];
+const WINNING: [string, string][] = [["instalator urgent voluntari", "urgență, în zona ta"], ["instalator non stop ilfov", "are nevoie acum"], ["desfundare canalizare preț", "compară prețuri, e gata să cheme"], ["montaj centrală termică", "lucrare mare, valoare mare"], ["instalator autorizat chiajna", "caută o firmă, în zona ta"], ["schimbare boiler preț", "a decis, alege prețul"], ["reparație țeavă spartă", "urgență clară"], ["instalator sector 6", "caută pe cineva aproape"]];
 
 export default function GoogleAdsPage() {
   const save3 = ADS.campaign * 3 - ADS.bundle;
@@ -185,6 +186,7 @@ export default function GoogleAdsPage() {
       <Reveal />
       <Magnetic />
       <ExitIntent />
+      <Glossary />
       <SubHeader />
 
       <header className="ga-hero">
@@ -240,9 +242,9 @@ export default function GoogleAdsPage() {
         </section>
 
         <section className="ga-terms" aria-label="Exemple de căutări">
-          <div className="wrap ga-terms-h rv"><h2>Asta face optimizarea săptămânală. <span className="dim">Banii pleacă de pe căutările care nu vând spre cele care vând.</span></h2><p className="ga-vis-note">Exemple de căutări pentru o firmă de instalații</p></div>
-          <div className="ga-mq"><div className="ga-mq-t">{[...BLOCKED, ...BLOCKED].map((t, i) => <span key={i} className="no"><Icon name="ban" size={15} />{t}</span>)}</div></div>
-          <div className="ga-mq rev"><div className="ga-mq-t">{[...WINNING, ...WINNING].map((t, i) => <span key={i} className="yes"><Icon name="check" size={15} />{t}</span>)}</div></div>
+          <div className="wrap ga-terms-h rv"><h2>Asta face optimizarea săptămânală. <span className="dim">Banii pleacă de pe căutările care nu vând spre cele care vând.</span></h2><p className="ga-vis-note">Exemple de căutări pentru o firmă de instalații. Treci cu mouse-ul peste una ca să vezi de ce.</p></div>
+          <div className="ga-mq"><div className="ga-mq-t">{[...BLOCKED, ...BLOCKED].map(([t, w], i) => <span key={i} className="no"><Icon name="ban" size={15} /><s>{t}</s><em className="why">{w}</em></span>)}</div></div>
+          <div className="ga-mq rev"><div className="ga-mq-t">{[...WINNING, ...WINNING].map(([t, w], i) => <span key={i} className="yes"><Icon name="check" size={15} />{t}<em className="why">{w}</em></span>)}</div></div>
         </section>
 
         <section className="ga-sec ga-cases" id="studii-de-caz">
@@ -257,7 +259,7 @@ export default function GoogleAdsPage() {
         <section className="ga-sec ga-light">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Metoda</div><h2>Cum administrăm Google Ads. <span className="dim">Patru pași, reluați în fiecare săptămână.</span></h2></div>
-            <StickySteps steps={STEPS.map(([t, sub, items], i) => ({ t, s: sub, items, icon: STEP_IC[i] }))} />
+            <StickySteps steps={STEPS.map(([t, sub, items], i) => ({ t, s: sub, items: items.map(rich), icon: STEP_IC[i] }))} />
             <Next text="Vezi cum ar arăta planul pentru afacerea ta. Discuția e gratuită." />
           </div>
         </section>
@@ -266,7 +268,7 @@ export default function GoogleAdsPage() {
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Primele 30 de zile</div><h2>Știi din prima zi ce urmează. <span className="dim">Și când.</span></h2></div>
             <ol className="ga-tl">
-              {MONTH.map(([d, t, p], i) => <li key={d} className={`rv${i === MONTH.length - 1 ? " on" : ""}`} style={{ transitionDelay: `${i * 90}ms` }}><i aria-hidden="true" /><span>{d}</span><b>{t}</b><p>{p}</p></li>)}
+              {MONTH.map(([d, t, p], i) => <li key={d} className={`rv${i === MONTH.length - 1 ? " on" : ""}`} style={{ transitionDelay: `${i * 90}ms` }}><i aria-hidden="true" /><span>{d}</span><b>{t}</b><p>{rich(p)}</p></li>)}
             </ol>
             <Next text="Poți începe chiar săptămâna aceasta." />
           </div>
@@ -276,7 +278,7 @@ export default function GoogleAdsPage() {
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Campanii</div><h2>Tipuri de campanii Google Ads. <span className="dim">La momentul potrivit, nu toate deodată.</span></h2></div>
             <div className="ga-types">
-              {TYPES.map(([t, w, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={TYPE_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><p>{p}</p></article>)}
+              {TYPES.map(([t, w, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={TYPE_IC[i]} /></span><h3>{rich(t)}</h3><p className="ga-sub">{w}</p><p>{rich(p)}</p></article>)}
             </div>
             <p className="ga-swipe" aria-hidden="true">Glisează pentru mai multe →</p>
           </div>
@@ -332,7 +334,7 @@ export default function GoogleAdsPage() {
             <div className="ga-h rv"><div className="eyebrow">Raportări</div><h2>Rapoarte Google Ads. <span className="dim">Ce am făcut și de ce, nu doar cifre.</span></h2><p className="lede">Fiecare raport se încheie cu secțiunea „Ce am făcut și de ce”: modificările din cont, motivul lor și ce urmează.</p></div>
             <div className="ga-rep-g">
               <div className="ga-rep">
-                {REPORTS.map(([t, w, items], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={REP_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><ul>{items.map((x) => <li key={x}>{x}</li>)}</ul></article>)}
+                {REPORTS.map(([t, w, items], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={REP_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><ul>{items.map((x) => <li key={x}>{rich(x)}</li>)}</ul></article>)}
               </div>
               <figure className="ga-rcard rv">
                 <div className="ga-rcard-top"><span className="pill">Raport Google Ads</span><span className="ga-csc-p">16–24 septembrie 2026</span></div>
@@ -341,7 +343,7 @@ export default function GoogleAdsPage() {
                 <p className="ga-rcard-sub">Campanii de promovare pentru pagina congresului, 9 zile</p>
                 <div className="ga-rcard-k">
                   {[["186.359", "afișări"], ["7.677", "clicuri"], ["4,12%", "CTR"], ["0,20 lei", "CPC mediu"], ["1.161", "conversii reale"], ["15,12%", "rată de conversie"], ["1,33 lei", "cost per conversie"], ["1.542 lei", "cost total"]].map(([v, l], i) => (
-                    <div key={l} className={i === 4 ? "hi" : ""}><b><CountUp value={v} /></b><span>{l}</span></div>
+                    <div key={l} className={i === 4 ? "hi" : ""}><b><CountUp value={v} /></b><span>{rich(l)}</span></div>
                   ))}
                 </div>
                 <figcaption>Cifre dintr-un raport real trimis clientului. Fiecare raport se încheie cu „Ce am făcut și de ce”.</figcaption>
@@ -354,7 +356,7 @@ export default function GoogleAdsPage() {
         <section className="ga-sec bulb bulb-tr">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Beneficii</div><h2>Ce primești, concret. <span className="dim">Din administrarea Google Ads.</span></h2></div>
-            <div className="ga-ben">{BENEFITS.map(([t, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${(i % 3) * 80}ms` }}><span className="ga-ic"><Icon name={BEN_IC[i]} /></span><h3>{t}</h3><p>{hl(p)}</p></article>)}</div>
+            <div className="ga-ben">{BENEFITS.map(([t, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${(i % 3) * 80}ms` }}><span className="ga-ic"><Icon name={BEN_IC[i]} /></span><h3>{t}</h3><p>{rich(p)}</p></article>)}</div>
             <p className="ga-swipe" aria-hidden="true">Glisează pentru mai multe →</p>
           </div>
         </section>
@@ -384,7 +386,7 @@ export default function GoogleAdsPage() {
         <section className="ga-sec ga-band">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Obiecții</div><h2>Ce ne întreabă firmele înainte să înceapă. <span className="dim">Răspunsuri directe.</span></h2></div>
-            <Carousel label="Obiecții și răspunsuri">{OBJ.map(([q, a], i) => <article key={q} className="ga-oc"><span className="ga-oc-n">{String(i + 1).padStart(2, "0")}</span><q>{q}</q><p>{a}</p></article>)}</Carousel>
+            <Carousel label="Obiecții și răspunsuri">{OBJ.map(([q, a], i) => <article key={q} className="ga-oc"><span className="ga-oc-n">{String(i + 1).padStart(2, "0")}</span><q>{q}</q><p>{rich(a)}</p></article>)}</Carousel>
             <Next text="Ai altă întrebare? Pune-o direct în discuție." />
           </div>
         </section>
@@ -415,7 +417,7 @@ export default function GoogleAdsPage() {
         <section className="ga-sec ga-band">
           <div className="wrap ga-faq">
             <div className="rv"><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări frecvente despre Google Ads.</h2></div>
-            <Faq items={FAQ} />
+            <Faq items={FAQ.map(([q, a]) => [q, rich(a)])} />
             <Next text="Nu ți-ai găsit răspunsul? Îl afli în 20 de minute." />
           </div>
         </section>

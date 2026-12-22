@@ -1,9 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 
 /** Întrebări frecvente: plusul devine minus, iar răspunsul se deschide lin. Textul rămâne în pagină pentru SEO. */
-export default function Faq({ items }: { items: [string, string][] }) {
+export default function Faq({ items }: { items: [string, ReactNode][] }) {
   const [open, setOpen] = useState<number | null>(null);
   const id = useId();
   return (

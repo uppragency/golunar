@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "./Icons";
 
-type Step = { t: string; s: string; items: string[]; icon: IconName };
+type Step = { t: string; s: string; items: React.ReactNode[]; icon: IconName };
 
 /** Metoda în 4 pași: pe desktop, partea stângă rămâne fixă și se schimbă pe măsură ce derulezi pașii. */
 export default function StickySteps({ steps }: { steps: Step[] }) {
@@ -30,7 +30,7 @@ export default function StickySteps({ steps }: { steps: Step[] }) {
             <div className="ss-h"><span className="ga-ic"><Icon name={s.icon} /></span><span className="ss-n">0{i + 1}</span></div>
             <h3>{s.t}</h3>
             <p className="ga-sub">{s.s}</p>
-            <ul>{s.items.map((x) => <li key={x}>{x}</li>)}</ul>
+            <ul>{s.items.map((x, j) => <li key={j}>{x}</li>)}</ul>
           </li>
         ))}
       </ol>

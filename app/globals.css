@@ -2394,3 +2394,25 @@ b>.cu,strong>.cu{display:inline!important;font:inherit!important;color:inherit!i
 .xi-err{margin:10px 0 0!important;color:#ff8a8a!important;font-size:14px}
 .xi-in .ty-check{margin-bottom:14px}
 @media (prefers-reduced-motion:reduce){.ga-u,.ga-per-bar i,.ga-fq-a,.ga-fq-a p{transition:none}.ga article:hover .ga-ic svg,.ga-flow li:hover .ga-ic svg{animation:none!important}}
+
+/* ===== Google Ads 22.12 (2): căutări explicate, glosar, buton plutitor pe desktop ===== */
+.ga-mq .no{text-decoration:none}
+.ga-mq .no s{text-decoration:line-through;text-decoration-color:rgba(255,90,95,.6)}
+.ga-mq span{transition:border-color .3s,background .3s}
+.ga-mq .why{font-style:normal;font-size:13px;white-space:nowrap;max-width:0;margin-left:-8px;overflow:hidden;opacity:0;transition:max-width .5s var(--ease),opacity .3s,margin .5s var(--ease)}
+.ga-mq .no .why{color:#ff9a9d}.ga-mq .yes .why{color:var(--ok)}
+.ga-mq .why::before{content:"· ";color:var(--mute)}
+.ga-mq span:hover .why{max-width:280px;margin-left:0;opacity:1}
+.ga-mq .no:hover{border-color:rgba(255,90,95,.4)}.ga-mq .yes:hover{border-color:rgba(61,214,140,.5)}
+.ga-mq span{cursor:default}
+.gl{text-decoration:underline dotted;text-decoration-color:rgba(255,122,69,.7);text-underline-offset:3px;text-decoration-thickness:1.5px;cursor:help;outline:none}
+.gl:focus-visible{border-radius:4px;box-shadow:0 0 0 2px var(--accent2)}
+.gl-tip{position:fixed;z-index:1200;width:max-content;max-width:280px;transform:translate(-50%,-100%);padding:10px 14px;border-radius:12px;background:#f5f5f6;color:#0b0b0c;font-size:13px;line-height:1.45;box-shadow:0 18px 40px rgba(0,0,0,.35);pointer-events:none;animation:gltip .18s ease}
+.gl-tip.below{transform:translate(-50%,0)}
+@keyframes gltip{from{opacity:0;margin-top:4px}}
+@media (min-width:901px){
+  .ga-sticky{display:block;position:fixed;right:24px;bottom:24px;z-index:60;transform:translateY(140%);opacity:0;transition:transform .45s var(--ease),opacity .45s;pointer-events:none}
+  .ga-sticky.on{transform:none;opacity:1;pointer-events:auto}
+  .ga-sticky .btn{box-shadow:0 18px 50px rgba(255,91,31,.35),0 10px 30px rgba(0,0,0,.45)}
+}
+.gl{display:inline!important;font:inherit;color:inherit}
