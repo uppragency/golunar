@@ -355,10 +355,17 @@ export default function GoogleAdsPage() {
               <div className="ga-rep">
                 {REPORTS.map(([t, w, items], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={REP_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><ul>{items.map((x) => <li key={x}>{x}</li>)}</ul></article>)}
               </div>
-              <figure className="ga-laptop rv">
-                <div className="ga-lap-scr"><div className="ga-lap-in"><img src="/portfolio/raport-google-ads.webp" alt="Pagina de rezultate dintr-un raport Google Ads LUNAR: afișări, clicuri, CTR, conversii și cost per conversie" width={1600} height={900} loading="lazy" decoding="async" /></div></div>
-                <div className="ga-lap-base" aria-hidden="true" />
-                <figcaption>Pagină dintr-un raport real trimis clientului: Congresul Internațional de Longevitate, 9 zile de campanie.</figcaption>
+              <figure className="ga-rcard rv">
+                <div className="ga-rcard-top"><span className="pill">Raport Google Ads</span><span className="ga-csc-p">16–24 septembrie 2026</span></div>
+                <span className="ga-csc-c">Congresul Internațional de Longevitate</span>
+                <h3>Rezultate principale</h3>
+                <p className="ga-rcard-sub">Campanii de promovare pentru pagina congresului, 9 zile</p>
+                <div className="ga-rcard-k">
+                  {[["186.359", "afișări"], ["7.677", "clicuri"], ["4,12%", "CTR"], ["0,20 lei", "CPC mediu"], ["1.161", "conversii reale"], ["15,12%", "rată de conversie"], ["1,33 lei", "cost per conversie"], ["1.542 lei", "cost total"]].map(([v, l], i) => (
+                    <div key={l} className={i === 4 ? "hi" : ""}><b><CountUp value={v} /></b><span>{l}</span></div>
+                  ))}
+                </div>
+                <figcaption>Cifre dintr-un raport real trimis clientului. Fiecare raport se încheie cu „Ce am făcut și de ce”.</figcaption>
               </figure>
             </div>
             <Next text="Îți arătăm un raport complet în discuție." />
