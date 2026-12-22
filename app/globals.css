@@ -2185,3 +2185,6 @@ input[type=file]::file-selector-button{height:30px;padding:0 14px;margin-right:1
 @media (max-width:1000px){.ads-band-in{grid-template-columns:1fr auto}.ads-band-t{grid-column:1/-1}}
 @media (max-width:640px){.ads-band{margin-top:-40px}.ads-band-in{grid-template-columns:1fr;gap:20px;padding:30px 22px;border-radius:26px}.ads-band-k{max-width:none}.ads-band-cta{justify-self:stretch}}
 @media (prefers-reduced-motion:reduce){.ads-band-in::before,.ads-band-in::after{animation:none}}
+.ga-cs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ga-cs .ga-csc{padding:28px}.ga-cs .ga-csc h3{font-size:clamp(20px,1.7vw,24px)}.ga-cs .ga-csc-k b{font-size:clamp(18px,1.6vw,22px)}
+@media (max-width:1100px){.ga-cs{grid-template-columns:1fr}}

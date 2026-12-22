@@ -41,7 +41,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const c = getCase(slug);
   if (!c) notFound();
-  const other = CASES.find((x) => x.slug !== c.slug)!;
+  const other = CASES[(CASES.findIndex((x) => x.slug === c.slug) + 1) % CASES.length];
   const max = Math.max(...c.chart.bars.map((b) => b.v));
   const url = `${SITE_URL}${BASE}/${c.slug}`;
   const ld = [

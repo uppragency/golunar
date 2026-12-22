@@ -237,7 +237,7 @@ export default function GoogleAdsPage() {
 
         <section className="ga-sec ga-cases" id="studii-de-caz">
           <div className="wrap">
-            <div className="ga-h rv"><div className="eyebrow">Studii de caz</div><h2>Studii de caz Google Ads: campanii reale, cifre din cont. <span className="dim">Două exemple recente.</span></h2></div>
+            <div className="ga-h rv"><div className="eyebrow">Studii de caz</div><h2>Studii de caz Google Ads: campanii reale, cifre din cont. <span className="dim">Trei exemple recente.</span></h2></div>
             <div className="ga-cs">{CASES.map((c, i) => (
               <Link key={c.slug} href={`/promovare-google-ads/studii-de-caz/${c.slug}`} className="ga-csc rv" style={{ transitionDelay: `${i * 100}ms` }}>
                 <div className="ga-csc-top"><span className="pill">{c.type}</span><span className="ga-csc-p">{c.period}</span></div>
@@ -418,8 +418,8 @@ export default function GoogleAdsPage() {
             <div className="ga-seo-g">
               <article className="rv"><h3>Ce înseamnă administrarea Google Ads</h3><p>Administrarea Google Ads înseamnă munca continuă din contul de reclame: alegerea cuvintelor cheie, scrierea anunțurilor, măsurarea conversiilor, blocarea căutărilor irelevante și mutarea bugetului pe campaniile care aduc cereri. La LUNAR o facem săptămânal, cu un preț fix pe lună și fără procent din bugetul de reclame.</p></article>
               <article className="rv"><h3>Cât costă promovarea pe Google</h3><p>Costul are două părți: bugetul de reclame, plătit direct la Google, și administrarea. La noi administrarea costă {lei(ADS.campaign)} pe lună pentru o campanie sau {lei(ADS.bundle)} pe lună pentru până la {ADS.campaignsInBundle} campanii, cu configurarea tehnică inclusă. Pentru o estimare a bugetului folosește <Link href="/unelte/calculator-google-ads">calculatorul Google Ads</Link>.</p></article>
-              <article className="rv"><h3>Agenție, freelancer sau singur</h3><p>Poți rula singur o campanie Search simplă, iar <Link href="/resurse/google-ads-pentru-firme-mici">ghidul nostru Google Ads pentru firme mici</Link> îți arată pașii. O agenție aduce verificare zilnică, măsurare corectă și experiență din mai multe domenii, ca în <Link href={`${PATH}/studii-de-caz/${CASES[0].slug}`}>studiul de caz cu 1.161 de conversii în 9 zile</Link>.</p></article>
-              <article className="rv"><h3>Ce urmărim: cereri, nu clicuri</h3><p>Raportăm costul pe cerere, apelurile, formularele și comenzile, nu doar afișări și clicuri. Dacă pagina pe care ajung oamenii pierde cereri, o vezi în <Link href="/audit">auditul gratuit al site-ului</Link>. Campaniile video și YouTube intră tot aici, ca în <Link href={`${PATH}/studii-de-caz/${CASES[1].slug}`}>studiul de caz cu 705.578 de vizualizări</Link>.</p></article>
+              <article className="rv"><h3>Agenție, freelancer sau singur</h3><p>Poți rula singur o campanie Search simplă, iar <Link href="/resurse/google-ads-pentru-firme-mici">ghidul nostru Google Ads pentru firme mici</Link> îți arată pașii. O agenție aduce verificare zilnică, măsurare corectă și experiență din mai multe domenii, ca în <Link href={`${PATH}/studii-de-caz/congres-longevitate`}>studiul de caz cu 1.161 de conversii în 9 zile</Link> sau în cel pentru <Link href={`${PATH}/studii-de-caz/as-dental-implanturi`}>o clinică dentară cu 286 de cereri într-un an</Link>.</p></article>
+              <article className="rv"><h3>Ce urmărim: cereri, nu clicuri</h3><p>Raportăm costul pe cerere, apelurile, formularele și comenzile, nu doar afișări și clicuri. Dacă pagina pe care ajung oamenii pierde cereri, o vezi în <Link href="/audit">auditul gratuit al site-ului</Link>. Campaniile video și YouTube intră tot aici, ca în <Link href={`${PATH}/studii-de-caz/documentar-stiri-juridice`}>studiul de caz cu 705.578 de vizualizări</Link>.</p></article>
             </div>
           </div>
         </section>

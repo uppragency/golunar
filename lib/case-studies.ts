@@ -46,6 +46,122 @@ export type CaseStudy = {
 
 export const CASES: CaseStudy[] = [
   {
+    slug: "as-dental-implanturi",
+    client: "AS Dental by Dr. Silviu Alexandroaie",
+    project: "Clinică dentară din Slobozia",
+    type: "Performance Max + Search",
+    channel: "Google Ads",
+    clientUrl: "https://asdental.ro",
+    keywords: ["studiu de caz Google Ads clinică dentară", "reclame implanturi dentare", "Google Ads stomatologie", "Performance Max clinică", "cost per pacient Google Ads"],
+    period: "8 ianuarie – 22 decembrie 2026",
+    days: 349,
+    title: "286 de cereri de la pacienți într-un an, la 193 lei cererea.",
+    dim: "AS Dental, clinică din Slobozia.",
+    lede: "O clinică dentară dintr-un oraș mic, cu servicii scumpe (implanturi All-on, ortodonție) și pacienți din tot județul. Am construit câte o campanie pentru fiecare serviciu, am măsurat apelurile și formularele și am mutat bugetul spre ce aduce cereri.",
+    meta: {
+      title: "Studiu de caz Google Ads clinică dentară: 286 cereri | LUNAR",
+      description: "Cum a adus Google Ads 286 de cereri (106 apeluri și 180 de formulare) pentru o clinică dentară din Slobozia, la 193 lei cererea: campanii, buget și grafice.",
+    },
+    hero: [
+      { v: "286", l: "cereri: 106 apeluri și 180 de formulare" },
+      { v: "193 lei", l: "cost mediu pe cerere" },
+      { v: "7,82%", l: "rată de interacțiune" },
+    ],
+    card: [
+      { v: "286", l: "cereri" },
+      { v: "193 lei", l: "per cerere" },
+      { v: "1 an", l: "de campanii" },
+    ],
+    context: [
+      "AS Dental este clinica Dr. Silviu Alexandroaie din Slobozia, specializată în implanturi dentare, reabilitări orale complexe (All-on, dinți ficși în 24 de ore) și ortodonție.",
+      "Slobozia e un oraș mic, iar tratamentele scumpe se aleg cu grijă: pacienții caută prețuri, compară clinici și vin și din județele vecine. Reclamele trebuiau să aducă apeluri și programări, nu doar vizite pe site.",
+    ],
+    goal: "Cât mai multe cereri reale (apeluri și formulare de programare) pentru implanturi și ortodonție, la un cost pe cerere sustenabil pentru clinică.",
+    setup: [
+      { t: "O campanie pe fiecare serviciu", p: "Campanii Search separate pentru implanturi, ortodonție, estetică și stomatologie generală, fiecare cu anunțuri și pagini dedicate." },
+      { t: "Performance Max pentru cereri", p: "O campanie Performance Max pe implanturi, optimizată direct pe apeluri și formulare, pe tot traficul Google." },
+      { t: "Protecția numelui clinicii", p: "O campanie pe căutările cu numele AS Dental, ca pacienții care caută clinica să nu ajungă la concurenți." },
+      { t: "Apeluri și formulare măsurate", p: "Fiecare apel și fiecare formular de programare se înregistrează ca cerere, iar licitarea automată învață din ele." },
+    ],
+    kpis: [
+      { v: "422.103", l: "afișări" },
+      { v: "18.915", l: "clicuri" },
+      { v: "7,82%", l: "rată de interacțiune" },
+      { v: "106", l: "apeluri" },
+      { v: "180", l: "formulare de programare" },
+      { v: "286", l: "cereri în total" },
+      { v: "192,91 lei", l: "cost pe cerere" },
+      { v: "55.171,92 lei", l: "cost total" },
+    ],
+    chart: {
+      title: "Cereri pe campanie",
+      sub: "Apeluri și formulare, 8 ianuarie – 22 decembrie 2026",
+      unit: "cereri",
+      bars: [
+        { l: "Performance Max · Implanturi", v: 150.76, note: "147 lei pe cerere" },
+        { l: "Search · Implanturi dentare", v: 52.9, note: "311 lei pe cerere" },
+        { l: "Search · Ortodonție", v: 39.73, note: "183 lei pe cerere" },
+        { l: "Search · Numele clinicii", v: 23.11, note: "148 lei pe cerere, CTR 30,23%" },
+        { l: "Search · Estetică", v: 18.5, note: "291 lei pe cerere" },
+        { l: "Search · Stomatologie generală", v: 1, note: "campanie pornită recent" },
+      ],
+    },
+    viz: [
+      { kind: "funnel", title: "De la afișare la cerere", sub: "Toate campaniile, 2026", items: [
+        { l: "Afișări", v: 422103 },
+        { l: "Clicuri", v: 18915, d: "rată de interacțiune 7,82%" },
+        { l: "Cereri de la pacienți", v: 286, d: "106 apeluri și 180 de formulare" },
+      ] },
+      { kind: "donut", title: "Cum au venit cererile", sub: "286 de cereri în total", center: { v: "286", l: "cereri" }, items: [
+        { l: "Formulare de programare", v: 62.9, d: "180 de formulare completate" },
+        { l: "Apeluri", v: 37.1, d: "106 apeluri din reclame" },
+      ] },
+      { kind: "cols", title: "Costul pe cerere în primele 5 luni", sub: "Performance Max · Implanturi, cost pe cerere în lei", unit: "lei", items: [
+        { l: "Ian.", v: 234 }, { l: "Feb.", v: 150 }, { l: "Mar.", v: 118 }, { l: "Apr.", v: 100 }, { l: "Mai", v: 95 },
+      ], note: "Pe măsură ce algoritmul a învățat din apeluri și formulare, costul pe cerere a scăzut de la 234 la 95 de lei, iar cererile lunare au crescut de la 2 la 22." },
+      { kind: "donut", title: "Unde au mers banii", sub: "Cost total 55.171,92 lei", center: { v: "55.172", l: "lei în 2026" }, items: [
+        { l: "Performance Max · Implanturi", v: 40.2, d: "22.177,59 lei" },
+        { l: "Search · Implanturi", v: 29.8, d: "16.451,96 lei" },
+        { l: "Search · Ortodonție", v: 13.2, d: "7.261,79 lei" },
+        { l: "Celelalte campanii", v: 16.8, d: "estetică, numele clinicii, stomatologie generală, YouTube" },
+      ] },
+      { kind: "hbars", wide: true, title: "Cost pe cerere, pe campanie", sub: "Lei pe apel sau formular", unit: "lei", items: [
+        { l: "Performance Max · Implanturi", v: 147.11 },
+        { l: "Search · Numele clinicii", v: 147.58 },
+        { l: "Search · Ortodonție", v: 182.8 },
+        { l: "Search · Estetică", v: 290.89 },
+        { l: "Search · Implanturi dentare", v: 310.98 },
+      ], note: "Search pe implanturi are cel mai mare cost pe cerere, dar prinde oamenii care caută activ tratamentul, cu cea mai mare valoare pentru clinică." },
+    ],
+    shots: [
+      { src: "/portfolio/as-dental-hero.webp", w: 1200, h: 760, alt: "Site-ul asdental.ro, realizat de LUNAR", url: "asdental.ro", caption: "Pagina pe care ajung pacienții din reclame, construită de LUNAR cu buton de apel și formular de programare." },
+    ],
+    table: {
+      title: "Performanța pe campanii",
+      sub: "8 ianuarie – 22 decembrie 2026",
+      data: {
+        cols: ["Campanie", "Afișări", "Clicuri", "Apeluri", "Formulare", "Cereri", "Cost/cerere", "Cost"],
+        rows: [
+          ["Performance Max · Implanturi", "204.063", "9.634", "59,76", "91", "150,76", "147,11 lei", "22.177,59 lei"],
+          ["Search · Implanturi dentare", "152.359", "4.301", "15,4", "37,5", "52,9", "310,98 lei", "16.451,96 lei"],
+          ["Search · Ortodonție", "20.965", "1.889", "18,73", "21", "39,73", "182,80 lei", "7.261,79 lei"],
+          ["Search · Estetică", "20.643", "1.706", "7", "11,5", "18,5", "290,89 lei", "5.381,40 lei"],
+          ["Search · Numele clinicii", "4.300", "1.300", "4,11", "19", "23,11", "147,58 lei", "3.410,95 lei"],
+          ["Search · Stomatologie generală", "582", "78", "1", "0", "1", "383,46 lei", "383,46 lei"],
+        ],
+        foot: ["Total", "422.103", "18.915", "106", "180", "286", "192,91 lei", "55.171,92 lei"],
+      },
+      note: "Valorile cu zecimale vin din atribuirea Google Ads, care împarte o cerere între mai multe campanii când pacientul a interacționat cu mai multe reclame.",
+    },
+    learned: [
+      { t: "Performance Max a adus jumătate din cereri", p: "Campania Performance Max pe implanturi a adus 151 din cele 286 de cereri, la 147 de lei cererea, cel mai mic cost din cont." },
+      { t: "Algoritmul are nevoie de date corecte", p: "Cu apelurile și formularele măsurate de la început, costul pe cerere a scăzut de la 234 la 95 de lei în primele 5 luni." },
+      { t: "Numele clinicii merită protejat", p: "Campania pe căutările cu numele clinicii a avut un CTR de 30,23%, ca pacienții care caută AS Dental să nu ajungă la alte clinici." },
+      { t: "Fiecare serviciu, campania lui", p: "Ortodonția a adus cereri la 183 de lei, implanturile prin Search la 311 lei. Separate, bugetul se mută pe ce merge, nu se pierde într-o singură campanie." },
+    ],
+    quote: "286 de pacienți au sunat sau au cerut o programare din reclame, pentru o clinică dintr-un oraș mic, cu tratamente scumpe.",
+  },
+  {
     slug: "congres-longevitate",
     client: "Fundația Dan Voiculescu pentru Dezvoltarea României",
     project: "Congresul Internațional de Longevitate",
@@ -185,9 +301,9 @@ export const CASES: CaseStudy[] = [
       description: "Cum a ajuns un documentar de 34 de minute la 705.578 de vizualizări pe YouTube în 11 zile: etapele campaniei, publicul, ecranele și graficele din cont.",
     },
     hero: [
-      { v: "705.578", l: "vizualizări pe YouTube" },
+      { v: "705.578", l: "vizualizări ale documentarului pe YouTube" },
       { v: "1.610.176", l: "afișări ale reclamei" },
-      { v: "x7", l: "ritmul zilnic, de la prima la ultima zi" },
+      { v: "0,08 lei", l: "cost pe vizualizare plătită" },
     ],
     card: [
       { v: "705.578", l: "vizualizări" },
@@ -210,10 +326,10 @@ export const CASES: CaseStudy[] = [
       { v: "1.610.176", l: "afișări" },
       { v: "1.655", l: "clicuri către site" },
       { v: "~64.100", l: "vizualizări pe zi" },
-      { v: "~146.400", l: "afișări pe zi" },
+      { v: "99.460", l: "vizualizări plătite (TrueView)" },
+      { v: "0,08 lei", l: "cost mediu pe vizualizare" },
+      { v: "7.774,66 lei", l: "cost total al campaniei" },
       { v: "x7", l: "ritm zilnic la final" },
-      { v: "34 min", l: "durata documentarului" },
-      { v: "2 țări", l: "România și Moldova" },
     ],
     chart: {
       title: "Ritmul vizualizărilor pe zile",
@@ -230,11 +346,11 @@ export const CASES: CaseStudy[] = [
       ],
     },
     viz: [
-      { kind: "funnel", title: "De la afișare la vizită", sub: "YouTube, 10–20 decembrie 2026", items: [
+      { kind: "funnel", title: "De la afișare la vizită", sub: "Campania YouTube, 10–20 decembrie 2026", items: [
         { l: "Afișări ale reclamei", v: 1610176 },
-        { l: "Vizualizări", v: 705578, d: "43,8% din afișări" },
+        { l: "Vizualizări plătite", v: 99460, d: "0,08 lei pe vizualizare" },
         { l: "Clicuri către site", v: 1655, d: "către stirijuridice.ro" },
-      ] },
+      ], note: "Pe lângă cele 99.460 de vizualizări plătite, documentarul a strâns în total 705.578 de vizualizări pe YouTube în aceeași perioadă." },
       { kind: "donut", title: "Pe ce ecrane s-a văzut", sub: "Aproape un sfert din vizualizări, pe televizor", center: { v: "705.578", l: "vizualizări" }, items: [
         { l: "Telefon", v: 49.6, d: "Jumătate din public, în mișcare" },
         { l: "Televizor (Smart TV)", v: 23.4, d: "Ecran mare, ideal pentru 34 de minute" },
@@ -257,7 +373,7 @@ export const CASES: CaseStudy[] = [
       { t: "Shorts deschid un public nou", p: "Adăugarea formatelor Shorts în etapa a treia a coincis cu cel mai mare ritm zilnic din campanie." },
       { t: "Televizorul contează", p: "23,4% din vizualizări au venit de pe Smart TV. Pentru conținut lung, ecranul mare e un canal real, nu o curiozitate." },
     ],
-    quote: "În doar 11 zile, documentarul a trecut de 700.000 de vizualizări, iar reclama a apărut de peste 1,6 milioane de ori.",
+    quote: "În doar 11 zile, documentarul a trecut de 700.000 de vizualizări, iar reclama a apărut de peste 1,6 milioane de ori, la 0,08 lei pe vizualizare plătită.",
   },
 ];
 
