@@ -107,7 +107,7 @@ export default function BookingWidget({ service = "google-ads", compact = false 
     try {
       const r = await fetch("/api/programare", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ service, start: slot, name: f.get("name"), email: f.get("email"), phone: f.get("phone"), company: f.get("company"), website: f.get("website") || "", goal, budget, notes: f.get("notes"), marketing: f.get("marketing") === "on", hp: f.get("hp") }),
+        body: JSON.stringify({ service, start: slot, name: f.get("name"), email: f.get("email"), phone: f.get("phone"), company: f.get("company"), website: f.get("website") || "", goal, budget, hp: f.get("hp") }),
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) {
@@ -155,9 +155,7 @@ export default function BookingWidget({ service = "google-ads", compact = false 
           {svc.ask === "website" && field("website", "Site-ul actual", { maxLength: 300, placeholder: "exemplu.ro" })}
           <fieldset><legend>Ce vrei să obții?</legend><div className="bk-chips">{svc.goals.map((g) => <button type="button" key={g} className={goal === g ? "on" : ""} aria-pressed={goal === g} onClick={() => setGoal(goal === g ? "" : g)}>{g}</button>)}</div></fieldset>
           {svc.ask === "budget" && <fieldset><legend>Buget lunar de reclame, aproximativ</legend><div className="bk-chips">{BUDGETS.map((b) => <button type="button" key={b} className={budget === b ? "on" : ""} aria-pressed={budget === b} onClick={() => setBudget(budget === b ? "" : b)}>{b}</button>)}</div></fieldset>}
-          <label>Site-ul sau detalii utile (opțional)<textarea name="notes" rows={3} maxLength={2000} placeholder="Site-ul tău, ce servicii vrei să promovezi, zona în care lucrezi" /></label>
           <input name="hp" tabIndex={-1} autoComplete="off" className="bk-hp" aria-hidden="true" />
-          <label className="bk-check"><input type="checkbox" name="marketing" /><span>Vreau să primesc pe email ofertele cu reducere și ghidurile LUNAR. Mă pot dezabona oricând.</span></label>
           {err && <p className="bk-err" role="alert">{err}</p>}
           <button className="btn btn-accent bk-submit" disabled={sending}>{sending ? "Se salvează…" : "Confirmă programarea"}</button>
           <p className="bk-legal">Primești confirmarea și memento-urile pe email. Datele sunt folosite conform <a href="/legal/confidentialitate" target="_blank">politicii de confidențialitate</a>.</p>
