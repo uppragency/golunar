@@ -32,8 +32,8 @@ const links = (items: [string, string][]) =>
 
 const priceTable = () =>
   `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border:1px solid #3A2418;border-radius:18px;background:#1A1310">
-<tr><td style="padding:18px 20px;border-bottom:1px solid #2A1F19"><p style="margin:0;font-size:13px;color:#FF7A45">Recomandat</p><p style="margin:4px 0 0;font-size:16px;color:#F5F5F6;font-weight:600">Abonament Google Ads · 1.280 lei pe lună</p><p style="margin:4px 0 0;font-size:14px;color:#C4C4CA">Până la 3 campanii, configurarea tehnică inclusă (economisești 499 lei), verificare zilnică în primele 14 zile, raport săptămânal și lunar.</p></td></tr>
-<tr><td style="padding:18px 20px;border-bottom:1px solid #2A1F19"><p style="margin:0;font-size:16px;color:#F5F5F6;font-weight:600">Campanie separată · 499 lei pe lună</p><p style="margin:4px 0 0;font-size:14px;color:#C4C4CA">O campanie de orice tip, plus configurarea analitică și tehnică o singură dată: 499 lei.</p></td></tr>
+<tr><td style="padding:18px 20px;border-bottom:1px solid #2A1F19"><p style="margin:0;font-size:13px;color:#FF7A45">Recomandat</p><p style="margin:4px 0 0;font-size:16px;color:#F5F5F6;font-weight:600">Abonament Google Ads · 1.280 lei pe lună</p><p style="margin:4px 0 0;font-size:14px;color:#C4C4CA">Până la 3 campanii, configurarea tehnică inclusă (economisești 399 lei), verificare zilnică în primele 14 zile, raport săptămânal și lunar.</p></td></tr>
+<tr><td style="padding:18px 20px;border-bottom:1px solid #2A1F19"><p style="margin:0;font-size:16px;color:#F5F5F6;font-weight:600">Campanie separată · 499 lei pe lună</p><p style="margin:4px 0 0;font-size:14px;color:#C4C4CA">O campanie de orice tip, plus configurarea analitică și tehnică o singură dată: 399 lei.</p></td></tr>
 <tr><td style="padding:14px 20px"><p style="margin:0;font-size:13px;color:#8C8C93">Perioadă minimă 3 luni, apoi renunți lunar. Bugetul de reclame îl plătești direct la Google, fără procent pentru noi. Clienții cu website LUNAR au 10% reducere. Prețuri finale, fără TVA adăugat.</p></td></tr></table>`;
 
 const contactBlock = (campaign: string) => {

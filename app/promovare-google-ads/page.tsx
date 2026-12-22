@@ -21,7 +21,7 @@ import { ORG_ID } from "@/lib/seo";
 
 const PATH = "/promovare-google-ads";
 /** Prețuri finale (LUNAR nu este plătitoare de TVA). Bugetul de reclame se plătește direct la Google. */
-const ADS = { bundle: 1280, campaign: 499, setup: 499, minMonths: 3, lunarOff: 0.1, campaignsInBundle: 3 };
+const ADS = { bundle: 1280, campaign: 499, setup: 399, minMonths: 3, lunarOff: 0.1, campaignsInBundle: 3 };
 const lei = (n: number) => `${n.toLocaleString("ro-RO", { maximumFractionDigits: 2 })} lei`;
 const DESC = `Administrare Google Ads pentru firme: campanii live în 5 zile, optimizare săptămânală și rapoarte clare. Preț fix de la ${lei(ADS.campaign)}/lună, fără procent din buget.`;
 
