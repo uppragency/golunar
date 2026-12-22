@@ -117,7 +117,8 @@ export default function BookingWidget({ service = "google-ads", compact = false 
         return;
       }
       const first = String(f.get("name") || "").trim().split(/\s+/)[0];
-      router.push(`/programare/confirmat?s=${encodeURIComponent(j.start)}&v=${service}&n=${encodeURIComponent(first)}`);
+      const gi = svc.goals.indexOf(goal);
+      router.push(`/programare/confirmat?s=${encodeURIComponent(j.start)}&v=${service}&n=${encodeURIComponent(first)}${gi >= 0 ? `&g=${gi}` : ""}`);
     } catch {
       setErr("Conexiunea a eșuat. Încearcă din nou.");
       setSending(false);

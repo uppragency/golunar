@@ -2306,3 +2306,91 @@ b>.cu,strong>.cu{display:inline!important;font:inherit!important;color:inherit!i
 .ga .bulb-bc::before{left:50%;bottom:-300px;margin-left:-260px;animation:none}
 @media (max-width:640px){.ga .bulb::before{width:340px;height:340px}.ga .bulb-bc::before{margin-left:-170px;bottom:-200px}}
 @media (prefers-reduced-motion:reduce){.ga .bulb::before{animation:none}}
+
+/* ===== Google Ads: idei de design aprobate 22.12 ===== */
+/* 1. Prețuri pe fundal deschis */
+.ga-prices .ga-plan{color:var(--ink)}
+.ga-prices .ga-plan.hot{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--gab),rgba(255,91,31,.18),#FF5B1F,rgba(255,122,69,.25),rgba(255,91,31,.18)) border-box;box-shadow:0 30px 80px rgba(255,91,31,.14)}
+.ga-prices .ga-price span,.ga-prices .ga-notes{color:var(--inkmute)}
+.ga-prices .ga-plan li{color:#3a3a40}.ga-prices .ga-plan li strong{color:var(--ink)}
+.ga-prices .ga-ic{background:rgba(255,91,31,.1);border-color:rgba(255,91,31,.25);color:var(--accent)}
+.ga-prices .ga-sub{color:var(--accent)}
+.ga-light .btn-ghost{color:var(--ink);border-color:rgba(0,0,0,.14)}.ga-light .btn-ghost .ic{background:var(--ink);color:#fff}
+.ga-light .btn-ghost:hover{border-color:rgba(0,0,0,.3)}
+.ga-prices .pill.acc{background:rgba(255,91,31,.1);color:var(--accent)}
+/* 2. Cost pe campanie la abonament */
+.ga-per{margin:16px 0 0;padding:14px 16px;border-radius:16px;background:rgba(255,91,31,.06);border:1px solid rgba(255,91,31,.18)}
+.ga-per p{margin:0 0 10px;font-size:14px;color:#3a3a40}.ga-per p b{color:var(--accent);font-weight:600;font-size:16px}.ga-per s{color:var(--inkmute)}
+.ga-per-bar{position:relative;height:10px;border-radius:999px;background:rgba(0,0,0,.08)}
+.ga-per-bar i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,#FF7A45,#FF5B1F);transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease) .2s}
+.ga-per-bar em{position:absolute;right:0;top:-24px;font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+.ga-per.in .ga-per-bar i,html:not(.rv-on) .ga-per-bar i{transform:scaleX(1)}
+/* 3. Subliniere portocalie pe cifrele cheie */
+.ga-u{background-image:linear-gradient(90deg,#FF5B1F,#FF9A6B);background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;padding-bottom:1px;transition:background-size .9s var(--ease) .25s}
+.ga-u.in,html:not(.rv-on) .ga-u{background-size:100% 2px}
+.ga-next p>span{display:block}
+/* 4. Textură fină pe fundalurile închise (overlay: invizibilă pe alb) */
+@media (hover:hover) and (min-width:900px){
+  .ga::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.55;mix-blend-mode:overlay;transform:translateZ(0);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+}
+.csm-in.ga::after{content:none}
+/* 5. Întrebări frecvente: plus în minus, deschidere lină */
+.ga-fq-i{border-bottom:1px solid var(--line)}
+.ga-fq-i h3{margin:0;font:inherit}
+.ga-fq-i button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:18px;line-height:1.4;color:var(--text)}
+.ga-fq-i button:focus-visible{outline:2px solid var(--accent2);outline-offset:4px;border-radius:6px}
+.ga-fq-i button:hover span{color:#fff}
+.ga-fq-i i{position:relative;flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,91,31,.35);transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.ga-fq-i i::before,.ga-fq-i i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--accent2);transition:transform .4s var(--ease),background .3s}
+.ga-fq-i i::after{transform:rotate(90deg)}
+.ga-fq-i.on i{background:var(--accent);border-color:var(--accent);transform:rotate(180deg)}
+.ga-fq-i.on i::before,.ga-fq-i.on i::after{background:#fff}.ga-fq-i.on i::after{transform:rotate(0deg)}
+.ga-fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.ga-fq-a>div{overflow:hidden}
+.ga-fq-a p{margin:0;color:var(--mute);padding:0 0 22px;max-width:68ch;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .45s var(--ease)}
+.ga-fq-i.on .ga-fq-a{grid-template-rows:1fr}.ga-fq-i.on .ga-fq-a p{opacity:1;transform:none;transition-delay:.08s}
+/* 6. Pagina de mulțumire */
+.ty-sh{margin:56px 0 18px}.ty-sh h2{font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.02em;margin:8px 0 0}
+.ty-tl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ty-tl b{font-size:18px}
+.ty-rec .ga-csc{max-width:560px}
+.ty-next{margin-top:28px}
+@media (max-width:900px){.ty-tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ty-tl{grid-template-columns:1fr}.ty-tl::before{display:none}}
+/* 7. Studiul de caz peste pagină */
+.csm{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:28px;background:rgba(5,5,6,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:bkfade .2s ease}
+.csm-in{position:relative;width:min(1180px,100%);height:calc(100dvh - 56px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line2);border-radius:28px;background:var(--bg);box-shadow:0 40px 140px rgba(0,0,0,.65);animation:bkup .32s var(--ease);outline:none;scrollbar-width:thin;scrollbar-color:#3F3F46 transparent}
+.csm-in::-webkit-scrollbar{width:6px}.csm-in::-webkit-scrollbar-thumb{background:#3F3F46;border-radius:999px}
+.csm-in .ga-hero{padding-top:64px}.csm-in .ga-sec{padding:80px 0}
+.csm-x{position:sticky;top:16px;float:right;margin:16px 16px -60px 0;z-index:5;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(24,24,27,.85);backdrop-filter:blur(10px);color:var(--text);cursor:pointer;transition:background .2s,transform .2s}
+.csm-x:hover{background:#27272a;transform:rotate(90deg)}
+@media (max-width:760px){.csm{padding:0;place-items:end stretch}.csm-in{height:94dvh;border-radius:24px 24px 0 0}.csm-in .ga-hero{padding-top:56px}.csm-in .ga-sec{padding:60px 0}}
+/* 8. Iconițe animate la hover */
+.ga-ic svg{transition:transform .45s var(--ease)}
+.ga article:hover .ga-ic svg,.ga-flow li:hover .ga-ic svg{animation:gaic .7s var(--ease)}
+.ga article:hover .ga-ic .i-rocket,.ga-flow li:hover .ga-ic .i-rocket{animation:garocket .8s var(--ease)}
+.ga article:hover .ga-ic .i-phone{animation:garing .6s ease}
+.ga article:hover .ga-ic .i-chart,.ga article:hover .ga-ic .i-pulse,.ga-flow li:hover .ga-ic .i-chart,.ga-flow li:hover .ga-ic .i-pulse{animation:gadraw .9s var(--ease)}
+.ga article:hover .ga-ic .i-search,.ga-flow li:hover .ga-ic .i-search{animation:gasearch .8s var(--ease)}
+.ga article:hover .ga-ic .i-coin,.ga article:hover .ga-ic .i-target{animation:gaflip .8s var(--ease)}
+.i-chart path,.i-pulse{stroke-dasharray:60;stroke-dashoffset:0}
+@keyframes gaic{0%{transform:none}40%{transform:translateY(-3px) scale(1.12) rotate(-6deg)}100%{transform:none}}
+@keyframes garocket{0%{transform:none}45%{transform:translate(4px,-4px) rotate(8deg)}55%{transform:translate(-2px,2px);opacity:.4}100%{transform:none;opacity:1}}
+@keyframes garing{0%,100%{transform:none}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@keyframes gadraw{0%{stroke-dashoffset:60}100%{stroke-dashoffset:0}}
+@keyframes gasearch{0%{transform:none}30%{transform:translate(-2px,-2px)}60%{transform:translate(2px,1px)}100%{transform:none}}
+@keyframes gaflip{0%{transform:none}50%{transform:rotateY(180deg) scale(1.08)}100%{transform:rotateY(360deg)}}
+/* 9. Popup de ieșire */
+.xi{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(5,5,6,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:bkfade .2s ease}
+.xi-in{position:relative;width:min(520px,100%);padding:40px 36px 30px;border:1px solid var(--line2);border-radius:26px;background:radial-gradient(420px 220px at 90% 0%,rgba(255,91,31,.18),transparent 70%),#18181B;box-shadow:0 40px 120px rgba(0,0,0,.6);animation:bkup .3s var(--ease)}
+.xi-in h2{margin:10px 0 10px;font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.15}.xi-in h2 .dim{display:block;color:var(--mute)}
+.xi-in>p{margin:0 0 20px;color:var(--mute)}
+.xi-f{display:flex;gap:8px}
+.xi-f input[type=email]{flex:1;min-width:0;height:52px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:#0f0f11;color:var(--text);font:inherit;outline:none}
+.xi-f input[type=email]:focus{border-color:var(--accent2)}
+.xi-f .btn{flex:none}
+.xi-in small{display:block;margin-top:12px;color:var(--mute);font-size:12px}
+.xi-err{margin:10px 0 0!important;color:#ff8a8a!important;font-size:14px}
+.xi-in .ty-check{margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){.ga-u,.ga-per-bar i,.ga-fq-a,.ga-fq-a p{transition:none}.ga article:hover .ga-ic svg,.ga-flow li:hover .ga-ic svg{animation:none!important}}

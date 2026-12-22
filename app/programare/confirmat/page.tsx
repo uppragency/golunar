@@ -7,10 +7,31 @@ import { DURATION_MIN, SERVICES, fmtDayYear, fmtTime, googleCalUrl, type Service
 import { MEET_URL, WHATSAPP, waUrl } from "@/lib/booking-contact";
 import TrackBooking from "./TrackBooking";
 import CopyLink from "./CopyLink";
+import Reveal from "@/components/site/ga/Reveal";
+import CaseCard from "@/components/site/ga/CaseCard";
+import { getCase } from "@/lib/case-studies";
+
+/** Agenda celor 20 de minute, pe serviciu. */
+const AGENDA: Record<Service, [string, string, string][]> = {
+  "google-ads": [
+    ["Minutele 1–5", "Afacerea ta", "Ce vinzi, unde lucrezi, cine sunt clienții și de unde vin azi cererile."],
+    ["Minutele 5–12", "Piața în Google", "Ce caută oamenii în domeniul tău, ce face concurența și cât costă un click."],
+    ["Minutele 12–17", "Planul", "Ce campanii au sens, bugetul recomandat și costul estimat pe cerere."],
+    ["Minutele 17–20", "Pașii următori", "Prețul, ce se întâmplă în primele 30 de zile și răspunsurile la întrebările tale."],
+  ],
+  website: [
+    ["Minutele 1–5", "Afacerea ta", "Ce vinzi, cui și ce rol trebuie să aibă site-ul."],
+    ["Minutele 5–12", "Site-ul", "Ce ai acum sau ce îți dorești, ce funcționează și ce pierde cereri."],
+    ["Minutele 12–17", "Planul", "Paginile, funcțiile și abonamentul potrivit."],
+    ["Minutele 17–20", "Pașii următori", "Termenul de lansare, prețul și răspunsurile la întrebările tale."],
+  ],
+};
+/** Studiul de caz recomandat după obiectivul ales în formular (indexul din SERVICES.goals). */
+const CASE_BY_GOAL = ["as-dental-implanturi", "congres-longevitate", "congres-longevitate", "as-dental-implanturi", "as-dental-implanturi"];
 
 export const metadata: Metadata = { title: "Programare confirmată", robots: { index: false, follow: false } };
 
-export default async function Confirmed({ searchParams }: { searchParams: Promise<{ s?: string; v?: string; n?: string }> }) {
+export default async function Confirmed({ searchParams }: { searchParams: Promise<{ s?: string; v?: string; n?: string; g?: string }> }) {
   const q = await searchParams;
   const start = new Date(q.s ?? "");
   const ok = !isNaN(start.getTime());
@@ -20,10 +41,13 @@ export default async function Confirmed({ searchParams }: { searchParams: Promis
   const name = (q.n ?? "").replace(/[^\p{L}\s-]/gu, "").slice(0, 40);
   const title = `LUNAR · ${svc.title}`;
   const gcal = ok ? googleCalUrl({ start, end, title, details: `Link Google Meet: ${MEET_URL}`, location: MEET_URL }) : "";
+  const gi = Number.parseInt(q.g ?? "", 10);
+  const rec = getCase(CASE_BY_GOAL[gi >= 0 && gi < CASE_BY_GOAL.length ? gi : 0])!;
   const icsUrl = ok ? `/api/programare/ics?s=${encodeURIComponent(start.toISOString())}&v=${service}` : "";
 
   return (
     <div className="ga ty">
+      <Reveal />
       <SubHeader />
       <main>
         <section className="ga-hero ty-hero">
@@ -54,15 +78,29 @@ export default async function Confirmed({ searchParams }: { searchParams: Promis
             ) : (
               <p className="lede">Ți-am trimis pe email ora și linkul de Google Meet.</p>
             )}
+            <div className="ty-agenda">
+              <div className="ty-sh"><div className="eyebrow">Agenda</div><h2>Ce urmează în cele {DURATION_MIN} de minute.</h2></div>
+              <ol className="ga-tl ty-tl">
+                {AGENDA[service].map(([d, t, p], i) => <li key={d} className={`rv${i === AGENDA[service].length - 1 ? " on" : ""}`} style={{ transitionDelay: `${i * 90}ms` }}><i aria-hidden="true" /><span>{d}</span><b>{t}</b><p>{p}</p></li>)}
+              </ol>
+            </div>
             <div className="ty-next">
               <article><b>1</b><h3>Confirmarea pe email</h3><p>Ți-am trimis ora, linkul de Meet și invitația de calendar. Verifică și folderul Promoții sau Spam.</p></article>
               <article><b>2</b><h3>Memento-uri</h3><p>Primești un email cu o zi, cu 2 ore și cu 10 minute înainte de discuție.</p></article>
-              <article><b>3</b><h3>Ce să pregătești</h3><p>Site-ul, serviciile pe care vrei să le promovezi, zona în care lucrezi și bugetul aproximativ.</p></article>
+              <article><b>3</b><h3>Ce să pregătești</h3><p>{service === "website" ? "Site-ul actual, dacă ai, câteva site-uri care îți plac și ce vrei să vândă site-ul." : "Site-ul, serviciile pe care vrei să le promovezi, zona în care lucrezi și bugetul aproximativ."}</p></article>
             </div>
             <p className="ty-help">Vrei altă oră sau ai o întrebare? Scrie-ne la <a href="mailto:hello@golunar.ro">hello@golunar.ro</a> sau pe <a href={waUrl("Bună! Am programat o discuție și vreau să schimb ora.")} target="_blank" rel="noopener">WhatsApp, {WHATSAPP}</a>.</p>
-            <div className="ty-more">
-              <Link href="/promovare-google-ads/studii-de-caz/congres-longevitate">Până atunci, vezi un studiu de caz: 1.161 de conversii în 9 zile <Arrow /></Link>
-            </div>
+            {service === "google-ads" && (
+              <div className="ty-rec">
+                <div className="ty-sh"><div className="eyebrow">Până atunci</div><h2>Un studiu de caz potrivit pentru tine. <span className="dim">Cifre reale, din cont.</span></h2></div>
+                <CaseCard c={rec} className="rv" />
+              </div>
+            )}
+            {service === "website" && (
+              <div className="ty-more">
+                <Link href="/">Până atunci, vezi abonamentele de website <Arrow /></Link>
+              </div>
+            )}
           </div>
         </section>
       </main>

@@ -13,6 +13,10 @@ import CountUp from "@/components/site/ga/CountUp";
 import StickySteps from "@/components/site/ga/StickySteps";
 import Magnetic from "@/components/site/ga/Magnetic";
 import { CASES } from "@/lib/case-studies";
+import CaseCard from "@/components/site/ga/CaseCard";
+import Faq from "@/components/site/ga/Faq";
+import ExitIntent from "@/components/site/ga/ExitIntent";
+import { hl } from "@/components/site/ga/hl";
 import GoogleReviews from "@/components/site/ga/GoogleReviews";
 import { JsonLd } from "@/lib/seo";
 import { faqLd } from "@/lib/tool-page";
@@ -154,30 +158,8 @@ const Book = ({ ghost, children = "Programează discuția gratuită" }: { ghost?
   <BookButton source="google-ads-lp" className={`btn ${ghost ? "btn-ghost" : "btn-accent"}`}><span className="ic"><Arrow /></span>{children}</BookButton>
 );
 const Next = ({ text }: { text: string }) => (
-  <div className="ga-next rv"><p><Icon name="cal" size={18} />{text}</p><Book /></div>
+  <div className="ga-next rv"><p><Icon name="cal" size={18} /><span>{hl(text)}</span></p><Book /></div>
 );
-
-/** Grafic mic (linie sau bare) pentru cardurile cu studii de caz. */
-const Spark = ({ d }: { d: (typeof CASES)[number]["spark"] }) => {
-  const max = Math.max(...d.v), min = d.kind === "line" ? Math.min(...d.v) * 0.85 : 0;
-  const W = 300, H = 64;
-  const pts = d.v.map((v, i) => [(i / (d.v.length - 1)) * W, H - 6 - ((v - min) / (max - min)) * (H - 14)]);
-  return (
-    <figure className="ga-spk" aria-label={d.label}>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
-        {d.kind === "line" ? (
-          <>
-            <path className="ga-spk-a" d={`M0 ${H} L${pts.map((p) => p.join(" ")).join(" L")} L${W} ${H} Z`} />
-            <path className="ga-spk-l" d={`M${pts.map((p) => p.join(" ")).join(" L")}`} />
-          </>
-        ) : (
-          d.v.map((v, i) => { const bw = W / d.v.length; const h = Math.max(3, (v / max) * (H - 8)); return <rect key={i} x={i * bw + bw * 0.18} y={H - h} width={bw * 0.64} height={h} rx="3" className={v === max ? "hi" : ""} />; })
-        )}
-      </svg>
-      <figcaption>{d.label}</figcaption>
-    </figure>
-  );
-};
 
 const Cta = ({ ghost }: { ghost?: boolean }) => (
   <div className="ga-ctas">
@@ -196,11 +178,13 @@ const WINNING = ["instalator urgent voluntari", "instalator non stop ilfov", "de
 
 export default function GoogleAdsPage() {
   const save3 = ADS.campaign * 3 - ADS.bundle;
+  const perCamp = Math.round(ADS.bundle / ADS.campaignsInBundle);
   return (
     <div id="top" className="ga">
       <JsonLd data={[crumbs, offers, caseList, faqLd(FAQ)]} />
       <Reveal />
       <Magnetic />
+      <ExitIntent />
       <SubHeader />
 
       <header className="ga-hero">
@@ -209,7 +193,7 @@ export default function GoogleAdsPage() {
           <div className="ga-hero-t">
             <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">LUNAR</Link> <span aria-hidden="true">/</span> <span aria-current="page">Google Ads</span></nav>
             <h1><span className="eyebrow">Promovare și administrare Google Ads</span>Fiecare leu din Google Ads, urmărit până la client.</h1>
-            <p className="lede">Analizăm piața, lansăm campaniile în 5 zile lucrătoare și le ajustăm în fiecare săptămână după cererile și apelurile reale, nu după clicuri.</p>
+            <p className="lede">{hl("Analizăm piața, lansăm campaniile în 5 zile lucrătoare și le ajustăm în fiecare săptămână după cererile și apelurile reale, nu după clicuri.")}</p>
             <Cta ghost />
             <div className="ga-trust"><span><Icon name="key" size={16} />Contul e al tău</span><span><Icon name="coin" size={16} />Fără procent din buget</span><span><Icon name="file" size={16} />Raport în fiecare săptămână</span></div>
           </div>
@@ -264,16 +248,7 @@ export default function GoogleAdsPage() {
         <section className="ga-sec ga-cases" id="studii-de-caz">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Studii de caz</div><h2>Studii de caz Google Ads. <span className="dim">Campanii reale, cifre din cont.</span></h2></div>
-            <div className="ga-cs">{CASES.map((c, i) => (
-              <Link key={c.slug} href={`/promovare-google-ads/studii-de-caz/${c.slug}`} className="ga-csc rv" style={{ transitionDelay: `${i * 100}ms` }}>
-                <div className="ga-csc-top"><span className="pill">{c.type}</span><span className="ga-csc-p">{c.period}</span></div>
-                <span className="ga-csc-c">{c.project}</span>
-                <h3>{c.title}</h3>
-                <Spark d={c.spark} />
-                <div className="ga-csc-k">{c.card.map((k) => <div key={k.l}><b><CountUp value={k.v} /></b><span>{k.l}</span></div>)}</div>
-                <span className="ga-csc-cta">Citește studiul de caz <span className="ic"><Arrow /></span></span>
-              </Link>
-            ))}</div>
+            <div className="ga-cs">{CASES.map((c, i) => <CaseCard key={c.slug} c={c} className="rv" style={{ transitionDelay: `${i * 100}ms` }} />)}</div>
           </div>
         </section>
 
@@ -307,7 +282,7 @@ export default function GoogleAdsPage() {
           </div>
         </section>
 
-        <section className="ga-sec ga-glowsec" id="preturi">
+        <section className="ga-sec ga-light ga-prices" id="preturi">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Prețuri</div><h2>Prețuri Google Ads. <span className="dim">Fix pe lună, fără procent din buget.</span></h2></div>
             <div className="ga-plans">
@@ -329,6 +304,10 @@ export default function GoogleAdsPage() {
                 <h3>Abonament Google Ads</h3>
                 <p className="ga-sub">Pentru un cont complet</p>
                 <div className="ga-price"><b>{lei(ADS.bundle)}</b><span>pe lună, până la {ADS.campaignsInBundle} campanii</span></div>
+                <div className="ga-per rv" aria-label={`${lei(perCamp)} pe campanie, față de ${lei(ADS.campaign)} separat`}>
+                  <p><b>{lei(perCamp)}</b> pe campanie, față de <s>{lei(ADS.campaign)}</s> separat</p>
+                  <div className="ga-per-bar" aria-hidden="true"><i style={{ width: `${(perCamp / ADS.campaign) * 100}%` }} /><em>−{lei(ADS.campaign - perCamp)}</em></div>
+                </div>
                 <ul>
                   <li>Până la {ADS.campaignsInBundle} campanii: Search, Performance Max, remarketing și altele</li>
                   <li><span><strong>Configurarea tehnică inclusă</strong> (economisești {lei(ADS.setup)})</span></li>
@@ -340,8 +319,8 @@ export default function GoogleAdsPage() {
               </article>
             </div>
             <ul className="ga-notes rv">
-              <li><Icon name="cal" size={16} />Perioadă minimă de {ADS.minMonths} luni, ca să avem date reale pentru optimizare. Apoi renunți lunar.</li>
-              <li><Icon name="coin" size={16} />Bugetul de reclame se plătește direct la Google, cu cardul firmei. Nu luăm procent din el.</li>
+              <li><Icon name="cal" size={16} /><span>{hl(`Perioadă minimă de ${ADS.minMonths} luni, ca să avem date reale pentru optimizare. Apoi renunți lunar.`)}</span></li>
+              <li><Icon name="coin" size={16} /><span>Bugetul de reclame se plătește direct la Google, cu cardul firmei. <span className="ga-u">Nu luăm procent din el.</span></span></li>
               <li><Icon name="link" size={16} />Clienții cu website LUNAR au {Math.round(ADS.lunarOff * 100)}% reducere: {lei(ADS.bundle * (1 - ADS.lunarOff))} pe lună la abonament.</li>
               <li><Icon name="file" size={16} />Prețuri finale, fără TVA adăugat. Factură pe firmă pentru fiecare plată.</li>
             </ul>
@@ -375,7 +354,7 @@ export default function GoogleAdsPage() {
         <section className="ga-sec bulb bulb-tr">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Beneficii</div><h2>Ce primești, concret. <span className="dim">Din administrarea Google Ads.</span></h2></div>
-            <div className="ga-ben">{BENEFITS.map(([t, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${(i % 3) * 80}ms` }}><span className="ga-ic"><Icon name={BEN_IC[i]} /></span><h3>{t}</h3><p>{p}</p></article>)}</div>
+            <div className="ga-ben">{BENEFITS.map(([t, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${(i % 3) * 80}ms` }}><span className="ga-ic"><Icon name={BEN_IC[i]} /></span><h3>{t}</h3><p>{hl(p)}</p></article>)}</div>
             <p className="ga-swipe" aria-hidden="true">Glisează pentru mai multe →</p>
           </div>
         </section>
@@ -436,7 +415,7 @@ export default function GoogleAdsPage() {
         <section className="ga-sec ga-band">
           <div className="wrap ga-faq">
             <div className="rv"><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări frecvente despre Google Ads.</h2></div>
-            <div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+            <Faq items={FAQ} />
             <Next text="Nu ți-ai găsit răspunsul? Îl afli în 20 de minute." />
           </div>
         </section>

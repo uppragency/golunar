@@ -153,3 +153,19 @@ export function adminBooking(j: Omit<BookingJob, "id" | "kind" | "send_at">) {
     cta: "Deschide în admin", ctaUrl: `${SITE_URL}/admin/lead-uri/google-ads`, foot: "Notificare internă LUNAR.",
   });
 }
+
+/** Email unic cu prețurile Google Ads, cerut din popup-ul de ieșire de pe pagina Google Ads. Fără follow-up. */
+export function pricesEmail(): { subject: string; html: string } {
+  return {
+    subject: "Prețurile LUNAR pentru Google Ads",
+    html: layout({
+      preheader: "Abonament de la 1.280 lei pe lună sau o campanie la 499 lei pe lună, fără procent din buget.",
+      eyebrow: "Prețuri Google Ads", title: "Prețurile pentru Google Ads.", titleDim: "Fix pe lună, fără procent din buget.",
+      body: p("Bună,") + p("Mai jos ai prețurile pentru administrarea Google Ads, așa cum le-ai cerut pe golunar.ro.") + priceTable() +
+        p("Nu știi ce variantă ți se potrivește? Într-o discuție gratuită de 20 de minute îți spunem ce campanii au sens și cât costă o cerere în domeniul tău.") +
+        contactBlock("exit-preturi"),
+      cta: "Programează discuția gratuită", ctaUrl: `${ADS_URL("exit-preturi")}#programare`,
+      foot: "Primești acest email pentru că ai cerut prețurile pe golunar.ro. Nu îți trimitem alte emailuri pe baza acestei cereri.",
+    }),
+  };
+}

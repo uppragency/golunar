@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /** Apariție la scroll: elementele `.rv` primesc clasa `in` când intră în ecran. Fără JS, totul rămâne vizibil. */
 export default function Reveal() {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".rv"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".rv, .ga-u"));
     if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       els.forEach((e) => e.classList.add("in"));
       return;
