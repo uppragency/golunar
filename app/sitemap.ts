@@ -18,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u("/unelte", "2026-12-11", "monthly", 0.6),
     ...TOOLS.filter((t) => t.href !== "/audit").map((t) => u(t.href, "2026-12-13", "monthly", 0.7)),
     u("/promovare-google-ads", "2026-12-22", "monthly", 0.9),
+    u("/promovare-google-ads/studii-de-caz/congres-longevitate", "2026-12-22", "monthly", 0.7),
+    u("/promovare-google-ads/studii-de-caz/documentar-stiri-juridice", "2026-12-22", "monthly", 0.7),
     u("/preturi", "2026-12-13", "monthly", 0.9),
     u("/cum-lucram", SITE_UPDATED, "monthly", 0.7),
     u("/garantii", SITE_UPDATED, "monthly", 0.7),

@@ -8,6 +8,8 @@ import { Arrow } from "@/components/site/visuals";
 import { Icon, type IconName } from "@/components/site/ga/Icons";
 import Reveal from "@/components/site/ga/Reveal";
 import Sticky from "@/components/site/ga/Sticky";
+import Carousel from "@/components/site/ga/Carousel";
+import { CASES } from "@/lib/case-studies";
 import { JsonLd } from "@/lib/seo";
 import { faqLd } from "@/lib/tool-page";
 import { SITE_URL } from "@/lib/env";
@@ -219,6 +221,21 @@ export default function GoogleAdsPage() {
           <div className="ga-mq rev"><div className="ga-mq-t">{[...WINNING, ...WINNING].map((t, i) => <span key={i} className="yes"><Icon name="check" size={15} />{t}</span>)}</div></div>
         </section>
 
+        <section className="ga-sec ga-cases" id="studii-de-caz">
+          <div className="wrap">
+            <div className="ga-h rv"><div className="eyebrow">Studii de caz</div><h2>Campanii reale, cifre din cont. <span className="dim">Două exemple recente.</span></h2></div>
+            <div className="ga-cs">{CASES.map((c, i) => (
+              <Link key={c.slug} href={`/promovare-google-ads/studii-de-caz/${c.slug}`} className="ga-csc rv" style={{ transitionDelay: `${i * 100}ms` }}>
+                <div className="ga-csc-top"><span className="pill">{c.type}</span><span className="ga-csc-p">{c.period}</span></div>
+                <span className="ga-csc-c">{c.project}</span>
+                <h3>{c.title}</h3>
+                <div className="ga-csc-k">{c.card.map((k) => <div key={k.l}><b>{k.v}</b><span>{k.l}</span></div>)}</div>
+                <span className="ga-csc-cta">Citește studiul de caz <span className="ic"><Arrow /></span></span>
+              </Link>
+            ))}</div>
+          </div>
+        </section>
+
         <section className="ga-sec ga-light">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Metoda</div><h2>Analiză, implementare, campanii, analiză. <span className="dim">Și din nou, în fiecare săptămână.</span></h2></div>
@@ -345,7 +362,7 @@ export default function GoogleAdsPage() {
         <section className="ga-sec ga-band">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Obiecții</div><h2>Ce ne întreabă firmele înainte să înceapă. <span className="dim">Răspunsuri directe.</span></h2></div>
-            <div className="ga-obj">{OBJ.map(([q, a], i) => <article key={q} className="rv" style={{ transitionDelay: `${(i % 2) * 80}ms` }}><q>{q}</q><p>{a}</p></article>)}</div>
+            <Carousel label="Obiecții și răspunsuri">{OBJ.map(([q, a], i) => <article key={q} className="ga-oc"><span className="ga-oc-n">{String(i + 1).padStart(2, "0")}</span><q>{q}</q><p>{a}</p></article>)}</Carousel>
             <Next text="Ai altă întrebare? Pune-o direct în discuție." />
           </div>
         </section>
@@ -361,14 +378,6 @@ export default function GoogleAdsPage() {
           </div>
         </section>
 
-        <section className="ga-sec ga-band">
-          <div className="wrap ga-faq">
-            <div className="rv"><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări despre Google Ads.</h2></div>
-            <div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-            <Next text="Nu ți-ai găsit răspunsul? Îl afli în 20 de minute." />
-          </div>
-        </section>
-
         <section className="ga-cal" id="programare">
           <div className="wrap">
             <div className="ga-cal-t rv">
@@ -380,6 +389,15 @@ export default function GoogleAdsPage() {
             <CalEmbed calLink="golunar/romovare-google-ads" ns="romovare-google-ads" source="google-ads-lp" />
           </div>
         </section>
+
+        <section className="ga-sec ga-band">
+          <div className="wrap ga-faq">
+            <div className="rv"><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări despre Google Ads.</h2></div>
+            <div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+            <Next text="Nu ți-ai găsit răspunsul? Îl afli în 20 de minute." />
+          </div>
+        </section>
+
       </main>
 
       <Sticky><Book /></Sticky>
