@@ -148,10 +148,12 @@ export default function BookingWidget({ service = "google-ads", compact = false 
             {field("name", "Nume și prenume *", { required: true, maxLength: 120, autoComplete: "name", placeholder: "Nume Prenume" })}
             {field("email", "Email *", { type: "email", required: true, maxLength: 200, autoComplete: "email", placeholder: "nume@firma.ro" })}
           </div>
-          <div className="bk-row2">
-            {field("phone", "Telefon (WhatsApp) *", { type: "tel", required: true, maxLength: 40, autoComplete: "tel", placeholder: "07xx xxx xxx" })}
-            {field("company", "Firma", { maxLength: 160, autoComplete: "organization", placeholder: "Denumirea firmei" })}
-          </div>
+          {svc.ask === "budget" ? field("phone", "Telefon (WhatsApp) *", { type: "tel", required: true, maxLength: 40, autoComplete: "tel", placeholder: "07xx xxx xxx" }) : (
+            <div className="bk-row2">
+              {field("phone", "Telefon (WhatsApp) *", { type: "tel", required: true, maxLength: 40, autoComplete: "tel", placeholder: "07xx xxx xxx" })}
+              {field("company", "Firma", { maxLength: 160, autoComplete: "organization", placeholder: "Denumirea firmei" })}
+            </div>
+          )}
           {svc.ask === "website" && field("website", "Site-ul actual", { maxLength: 300, placeholder: "exemplu.ro" })}
           <fieldset><legend>Ce vrei să obții?</legend><div className="bk-chips">{svc.goals.map((g) => <button type="button" key={g} className={goal === g ? "on" : ""} aria-pressed={goal === g} onClick={() => setGoal(goal === g ? "" : g)}>{g}</button>)}</div></fieldset>
           {svc.ask === "budget" && <fieldset><legend>Buget lunar de reclame, aproximativ</legend><div className="bk-chips">{BUDGETS.map((b) => <button type="button" key={b} className={budget === b ? "on" : ""} aria-pressed={budget === b} onClick={() => setBudget(budget === b ? "" : b)}>{b}</button>)}</div></fieldset>}
