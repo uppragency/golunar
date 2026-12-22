@@ -80,6 +80,11 @@ export default function SiteFooter({ onLead }: { onLead?: () => void }) {
               <Link href="/" className="logo logo-mark" aria-label="LUNAR, pagina principală"><i /></Link>
               <p>Website-ul tău, mai bun lună de lună. Al tău după 12 plăți.</p>
               <a className="fb-mail" href="mailto:hello@golunar.ro">hello@golunar.ro</a>
+              <div className="fb-social">
+                <a href="https://www.instagram.com/golunar.ro" target="_blank" rel="noopener" aria-label="LUNAR pe Instagram">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+                </a>
+              </div>
             </div>
             <div>
               <h6>Explorează</h6>

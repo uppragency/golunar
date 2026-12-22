@@ -2196,3 +2196,6 @@ input[type=file]::file-selector-button{height:30px;padding:0 14px;margin-right:1
 .bk-slots-l::-webkit-scrollbar-thumb:hover,.bk-modal-in::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 .bk-slots-l::-webkit-scrollbar-button,.bk-modal-in::-webkit-scrollbar-button{display:none;height:0}
 .bk-slots-l{padding-right:8px}
+.fb-social{display:flex;gap:10px;margin-top:16px}
+.fb-cols .fb-social a{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border-radius:50%;border:1px solid var(--line2);color:var(--text)!important;transition:background .2s,border-color .2s,transform .2s}
+.fb-cols .fb-social a:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
