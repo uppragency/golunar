@@ -3,6 +3,25 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BUDGETS, DURATION_MIN, SERVICES, TZ, addDays, localDay, type Service } from "@/lib/booking";
+import { checks, type Check } from "@/lib/validate";
+
+type FKey = "name" | "email" | "phone" | "company" | "website";
+const CHECK: Record<FKey, (v: string) => Check> = {
+  name: checks.contact,
+  email: checks.email,
+  phone: (v) => (!v.trim() ? { ok: false, msg: "Lasă-ne un număr de telefon." } : checks.phone(v)),
+  company: (v) => (!v.trim() ? null : checks.name(v)),
+  website: checks.domain,
+};
+
+function Mark({ c }: { c: Check }) {
+  if (!c) return null;
+  return c.ok ? (
+    <span className="vmark ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5" /></svg></span>
+  ) : (
+    <span className="vmark bad" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 5l6 6M11 5l-6 6" /></svg></span>
+  );
+}
 
 type Days = Record<string, string[]>;
 const WD = ["Lu", "Ma", "Mi", "Jo", "Vi", "Sâ", "Du"];
@@ -35,6 +54,21 @@ export default function BookingWidget({ service = "google-ads", compact = false 
   const [err, setErr] = useState("");
   const [goal, setGoal] = useState("");
   const [budget, setBudget] = useState("");
+  const [v, setV] = useState<Record<FKey, string>>({ name: "", email: "", phone: "", company: "", website: "" });
+  const [touched, setTouched] = useState<Partial<Record<FKey, boolean>>>({});
+  const st = (k: FKey) => { const c = CHECK[k](v[k]); if (!c) return null; return c.ok || touched[k] ? c : null; };
+  const field = (k: FKey, label: string, props: React.InputHTMLAttributes<HTMLInputElement>) => {
+    const c = st(k);
+    return (
+      <label>{label}
+        <span className="vwrap">
+          <input name={k} value={v[k]} onChange={(e) => setV((x) => ({ ...x, [k]: e.target.value }))} onBlur={() => setTouched((t) => ({ ...t, [k]: true }))} aria-invalid={c?.ok === false} {...props} />
+          <Mark c={c} />
+        </span>
+        {c && !c.ok && <span className="bk-vmsg" role="alert">{c.msg}</span>}
+      </label>
+    );
+  };
 
   const load = () => {
     setLoadErr("");
@@ -67,6 +101,8 @@ export default function BookingWidget({ service = "google-ads", compact = false 
     e.preventDefault();
     if (!slot) return;
     const f = new FormData(e.currentTarget);
+    const bad = (Object.keys(CHECK) as FKey[]).filter((k) => CHECK[k](v[k])?.ok === false);
+    if (bad.length) { setTouched((t) => ({ ...t, ...Object.fromEntries(bad.map((k) => [k, true])) })); setErr("Verifică câmpurile marcate cu roșu."); return; }
     setSending(true); setErr("");
     try {
       const r = await fetch("/api/programare", {
@@ -109,14 +145,14 @@ export default function BookingWidget({ service = "google-ads", compact = false 
         <form className="bk-form" onSubmit={submit}>
           <button type="button" className="bk-back" onClick={() => setStep(1)}>{I.back}Schimbă ora</button>
           <div className="bk-row2">
-            <label>Nume și prenume *<input name="name" required minLength={2} maxLength={120} autoComplete="name" /></label>
-            <label>Email *<input name="email" type="email" required maxLength={200} autoComplete="email" /></label>
+            {field("name", "Nume și prenume *", { required: true, maxLength: 120, autoComplete: "name", placeholder: "Nume Prenume" })}
+            {field("email", "Email *", { type: "email", required: true, maxLength: 200, autoComplete: "email", placeholder: "nume@firma.ro" })}
           </div>
           <div className="bk-row2">
-            <label>Telefon (WhatsApp) *<input name="phone" type="tel" required minLength={9} maxLength={40} autoComplete="tel" placeholder="07xx xxx xxx" /></label>
-            <label>Firma<input name="company" maxLength={160} autoComplete="organization" /></label>
+            {field("phone", "Telefon (WhatsApp) *", { type: "tel", required: true, maxLength: 40, autoComplete: "tel", placeholder: "07xx xxx xxx" })}
+            {field("company", "Firma", { maxLength: 160, autoComplete: "organization", placeholder: "Denumirea firmei" })}
           </div>
-          {svc.ask === "website" && <label>Site-ul actual<input name="website" maxLength={300} placeholder="exemplu.ro" /></label>}
+          {svc.ask === "website" && field("website", "Site-ul actual", { maxLength: 300, placeholder: "exemplu.ro" })}
           <fieldset><legend>Ce vrei să obții?</legend><div className="bk-chips">{svc.goals.map((g) => <button type="button" key={g} className={goal === g ? "on" : ""} aria-pressed={goal === g} onClick={() => setGoal(goal === g ? "" : g)}>{g}</button>)}</div></fieldset>
           {svc.ask === "budget" && <fieldset><legend>Buget lunar de reclame, aproximativ</legend><div className="bk-chips">{BUDGETS.map((b) => <button type="button" key={b} className={budget === b ? "on" : ""} aria-pressed={budget === b} onClick={() => setBudget(budget === b ? "" : b)}>{b}</button>)}</div></fieldset>}
           <label>Site-ul sau detalii utile (opțional)<textarea name="notes" rows={3} maxLength={2000} placeholder="Site-ul tău, ce servicii vrei să promovezi, zona în care lucrezi" /></label>

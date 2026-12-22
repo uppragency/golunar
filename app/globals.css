@@ -2154,3 +2154,7 @@ input[type=file]::file-selector-button{height:30px;padding:0 14px;margin-right:1
 .mail-s{border-color:rgba(255,91,31,.35);background:rgba(255,91,31,.06)}.mail-s b{color:var(--accent2)}
 .mail-x{opacity:.55}.mail-bad{border-color:rgba(255,90,95,.5)}.mail-bad b{color:var(--bad)}
 .bkr-act{display:flex;flex-wrap:wrap;gap:6px}.bkr-act form{margin:0}
+.bk-form .vwrap input{padding-right:44px}
+.bk-vmsg{font-size:12px;color:#FF6B70;font-weight:400}
+.bk-form .vwrap input[aria-invalid="true"]{border-color:#E5484D!important;box-shadow:0 0 0 3px rgba(229,72,77,.15)!important}
+.bk-row2{align-items:start}.bk-form label{align-content:start}
