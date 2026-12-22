@@ -3,9 +3,11 @@ import Link from "next/link";
 import SubHeader from "@/components/site/SubHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import CalEmbed from "@/components/site/CalEmbed";
+import CalButton from "@/components/site/CalButton";
 import { Arrow } from "@/components/site/visuals";
 import { Icon, type IconName } from "@/components/site/ga/Icons";
 import Reveal from "@/components/site/ga/Reveal";
+import Sticky from "@/components/site/ga/Sticky";
 import { JsonLd } from "@/lib/seo";
 import { faqLd } from "@/lib/tool-page";
 import { SITE_URL } from "@/lib/env";
@@ -126,9 +128,17 @@ const offers = {
 };
 const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "LUNAR", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Google Ads", item: `${SITE_URL}${PATH}` }] };
 
+const CAL = { calLink: "golunar/romovare-google-ads", ns: "romovare-google-ads", source: "google-ads-lp" };
+const Book = ({ ghost, children = "Programează discuția gratuită" }: { ghost?: boolean; children?: string }) => (
+  <CalButton {...CAL} className={`btn ${ghost ? "btn-ghost" : "btn-accent"}`}><span className="ic"><Arrow /></span>{children}</CalButton>
+);
+const Next = ({ text }: { text: string }) => (
+  <div className="ga-next rv"><p><Icon name="cal" size={18} />{text}</p><Book /></div>
+);
+
 const Cta = ({ ghost }: { ghost?: boolean }) => (
   <div className="ga-ctas">
-    <a href="#programare" className="btn btn-accent"><span className="ic"><Arrow /></span>Programează o discuție</a>
+    <Book />
     {ghost && <a href="#preturi" className="btn btn-ghost"><span className="ic"><Arrow /></span>Vezi prețurile</a>}
   </div>
 );
@@ -199,6 +209,7 @@ export default function GoogleAdsPage() {
             <div className="ga-np">
               {NOPROMISE.map(([p, a], i) => <article key={p} className="rv" style={{ transitionDelay: `${i * 80}ms` }}><span className="ga-ic ban"><Icon name="ban" /></span><q>{p.replace(/[„”]/g, "")}</q><p><Icon name="check" size={16} />{a}</p></article>)}
             </div>
+            <Next text="Vrei să știi ce poți aștepta realist în domeniul tău? Îți spunem în 20 de minute." />
           </div>
         </section>
 
@@ -216,6 +227,7 @@ export default function GoogleAdsPage() {
                 <article key={t} className="rv" style={{ transitionDelay: `${i * 90}ms` }}><div className="ga-st-h"><span className="ga-ic"><Icon name={STEP_IC[i]} /></span><span className="ga-n">0{i + 1}</span></div><h3>{t}</h3><p className="ga-sub">{s}</p><ul>{items.map((x) => <li key={x}>{x}</li>)}</ul></article>
               ))}
             </div>
+            <Next text="Vezi cum ar arăta planul pentru afacerea ta. Discuția e gratuită." />
           </div>
         </section>
 
@@ -225,6 +237,7 @@ export default function GoogleAdsPage() {
             <ol className="ga-tl">
               {MONTH.map(([d, t, p], i) => <li key={d} className={`rv${i === MONTH.length - 1 ? " on" : ""}`} style={{ transitionDelay: `${i * 90}ms` }}><i aria-hidden="true" /><span>{d}</span><b>{t}</b><p>{p}</p></li>)}
             </ol>
+            <Next text="Poți începe chiar săptămâna aceasta." />
           </div>
         </section>
 
@@ -252,7 +265,7 @@ export default function GoogleAdsPage() {
                   <li>Raport săptămânal și lunar</li>
                   <li>Configurare analitică și setări tehnice: {lei(ADS.setup)}, o singură dată</li>
                 </ul>
-                <a href="#programare" className="btn btn-ghost"><span className="ic"><Arrow /></span>Discutăm campania</a>
+                <Book ghost>Discutăm campania</Book>
               </article>
               <article className="ga-plan hot rv" style={{ transitionDelay: "100ms" }}>
                 <span className="pill acc"><span className="d" />Recomandat</span>
@@ -266,7 +279,7 @@ export default function GoogleAdsPage() {
                   <li>Raport săptămânal, lunar, dashboard live și revizuire trimestrială</li>
                   <li>Cu {lei(save3)} pe lună mai puțin decât 3 campanii separate</li>
                 </ul>
-                <a href="#programare" className="btn btn-accent"><span className="ic"><Arrow /></span>Programează o discuție</a>
+                <Book />
               </article>
             </div>
             <ul className="ga-notes rv">
@@ -296,6 +309,7 @@ export default function GoogleAdsPage() {
                 <div className="ga-did"><b>Ce am făcut și de ce</b><ul><li>Am blocat 27 de căutări fără intenție de cumpărare („gratuit”, „cursuri”, „angajări”).</li><li>Am mutat 20% din buget pe grupul cu cel mai mic cost pe cerere.</li><li>Am pornit un test cu două titluri noi pentru anunțul principal.</li></ul></div>
               </figure>
             </div>
+            <Next text="Îți arătăm un raport complet în discuție." />
           </div>
         </section>
 
@@ -313,6 +327,7 @@ export default function GoogleAdsPage() {
               <article className="y rv"><h3><span className="ga-ic ok"><Icon name="check" /></span>Merge bine dacă</h3><ul>{FIT.map((x) => <li key={x}>{x}</li>)}</ul></article>
               <article className="n rv" style={{ transitionDelay: "100ms" }}><h3><span className="ga-ic ban"><Icon name="x" /></span>Nu e momentul dacă</h3><ul>{NOFIT.map((x) => <li key={x}>{x}</li>)}</ul></article>
             </div>
+            <Next text="Nu ești sigur dacă ți se potrivește? Îți spunem direct, fără obligații." />
           </div>
         </section>
 
@@ -320,7 +335,7 @@ export default function GoogleAdsPage() {
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Înainte de reclame</div><h2>Reclamele aduc oameni. <span className="dim">Site-ul îi transformă în clienți.</span></h2></div>
             <div className="ga-before">
-              <div className="ga-phone rv" aria-hidden="true"><div className="ga-phone-s"><img src="/portfolio/as-dental-thumb.webp" alt="" width={800} height={500} loading="lazy" /><div className="ga-phone-cta"><span>Sună acum</span><span>WhatsApp</span></div></div></div>
+              <div className="ga-phone rv" aria-hidden="true"><div className="ga-phone-s"><img src="/portfolio/as-dental-mobile.webp" alt="" width={542} height={1149} loading="lazy" decoding="async" /></div></div>
               <div className="ga-ben ga-ben2">{BEFORE.map(([t, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 80}ms` }}><span className="ga-ic"><Icon name={BEF_IC[i]} /></span><h3>{t}</h3><p>{p}</p></article>)}</div>
             </div>
             <p className="ga-more rv">Nu știi cum stă site-ul tău? <Link className="inl" href="/audit">Fă auditul gratuit</Link> sau vezi cum arată un <Link className="inl" href="/">website LUNAR</Link>, construit pentru cereri.</p>
@@ -331,6 +346,7 @@ export default function GoogleAdsPage() {
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Obiecții</div><h2>Ce ne întreabă firmele înainte să înceapă. <span className="dim">Răspunsuri directe.</span></h2></div>
             <div className="ga-obj">{OBJ.map(([q, a], i) => <article key={q} className="rv" style={{ transitionDelay: `${(i % 2) * 80}ms` }}><q>{q}</q><p>{a}</p></article>)}</div>
+            <Next text="Ai altă întrebare? Pune-o direct în discuție." />
           </div>
         </section>
 
@@ -349,6 +365,7 @@ export default function GoogleAdsPage() {
           <div className="wrap ga-faq">
             <div className="rv"><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări despre Google Ads.</h2></div>
             <div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+            <Next text="Nu ți-ai găsit răspunsul? Îl afli în 20 de minute." />
           </div>
         </section>
 
@@ -365,6 +382,7 @@ export default function GoogleAdsPage() {
         </section>
       </main>
 
+      <Sticky><Book /></Sticky>
       <SiteFooter />
     </div>
   );
