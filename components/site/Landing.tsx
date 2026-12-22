@@ -371,7 +371,21 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="sec faq-wrap" id="intrebari" style={{ paddingTop: 40 }}>
+      <section className="ads-band" aria-labelledby="ads-band-h">
+        <div className="wrap ads-band-in">
+          <div className="ads-band-t">
+            <div className="eyebrow">Nou · Promovare Google Ads</div>
+            <h2 id="ads-band-h">Ai site-ul. <span className="dim">Acum adu-i clienți din Google.</span></h2>
+            <p>Campanii live în 5 zile lucrătoare, optimizate săptămânal după cereri reale. De la 499 lei pe lună, fără procent din buget. Clienții LUNAR au 10% reducere.</p>
+          </div>
+          <div className="ads-band-k" aria-label="Studiu de caz">
+            <b>1.161</b><span>conversii în 9 zile, la 1,33 lei conversia</span>
+          </div>
+          <Link href="/promovare-google-ads" className="btn btn-accent ads-band-cta"><span className="ic"><Arrow /></span>Vezi promovarea Google Ads</Link>
+        </div>
+      </section>
+
+      <section className="sec faq-wrap" id="intrebari" style={{ paddingTop: 96 }}>
         <div className="wrap">
           <div className="sec-head"><div><div className="eyebrow">Întrebări</div><h2 style={{ marginTop: 20 }}>Răspunsuri clare. <span className="dim">Înainte să semnezi.</span></h2></div></div>
           <div className="faq">

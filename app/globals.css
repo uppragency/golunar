@@ -2165,3 +2165,17 @@ input[type=file]::file-selector-button{height:30px;padding:0 14px;margin-right:1
   .ga-stack figure{position:static;width:100%;transform:none!important}
   .bk-form{padding:15px 0 24px}
 }
+
+/* Homepage: bandă Google Ads */
+.ads-band{position:relative;overflow:hidden;margin-top:56px;padding:44px 0;background:radial-gradient(700px 300px at 85% 50%,rgba(255,91,31,.22),transparent 70%),#0B0B0C;color:#F5F5F6}
+.ads-band-in{display:grid;grid-template-columns:minmax(0,1.6fr) auto auto;gap:28px 40px;align-items:center}
+.ads-band h2{margin:14px 0 10px;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:500}
+.ads-band h2 .dim{color:#8C8C93}
+.ads-band p{margin:0;color:#A1A1AA;font-size:15px;line-height:1.55;max-width:60ch}
+.ads-band .eyebrow{color:#8C8C93}
+.ads-band-k{padding:16px 20px;border:1px solid rgba(255,91,31,.35);border-radius:18px;background:rgba(255,91,31,.07);max-width:220px}
+.ads-band-k b{display:block;font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.ads-band-k span{display:block;margin-top:6px;color:#A1A1AA;font-size:13px;line-height:1.4}
+.ads-band-cta{white-space:nowrap}
+@media (max-width:1000px){.ads-band-in{grid-template-columns:1fr auto}.ads-band-t{grid-column:1/-1}}
+@media (max-width:640px){.ads-band{padding:36px 0;margin-top:40px}.ads-band-in{grid-template-columns:1fr;gap:20px}.ads-band-k{max-width:none}.ads-band-cta{justify-self:stretch}}

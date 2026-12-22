@@ -83,7 +83,7 @@ export default function SiteFooter({ onLead }: { onLead?: () => void }) {
             </div>
             <div>
               <h6>Explorează</h6>
-              <Link href="/#proces">Proces</Link><Link href="/portofoliu">Portofoliu</Link><Link href="/intrebari-frecvente">Întrebări frecvente</Link>
+              <Link href="/#proces">Proces</Link><Link href="/portofoliu">Portofoliu</Link><Link href="/promovare-google-ads">Promovare Google Ads</Link><Link href="/intrebari-frecvente">Întrebări frecvente</Link>
               <Link href="/cum-lucram">Cum lucrăm</Link><Link href="/garantii">Garanții</Link><Link href="/migrare-website">Migrare gratuită</Link><Link href="/contact">Contact</Link>
             </div>
             <div>
