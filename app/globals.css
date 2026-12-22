@@ -2188,3 +2188,11 @@ input[type=file]::file-selector-button{height:30px;padding:0 14px;margin-right:1
 .ga-cs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ga-cs .ga-csc{padding:28px}.ga-cs .ga-csc h3{font-size:clamp(20px,1.7vw,24px)}.ga-cs .ga-csc-k b{font-size:clamp(18px,1.6vw,22px)}
 @media (max-width:1100px){.ga-cs{grid-template-columns:1fr}}
+/* Bară de derulare în stilul site-ului (sloturi și popup) */
+.bk-slots-l,.bk-modal-in{scrollbar-width:thin;scrollbar-color:#3F3F46 transparent}
+.bk-slots-l::-webkit-scrollbar,.bk-modal-in::-webkit-scrollbar{width:6px}
+.bk-slots-l::-webkit-scrollbar-track,.bk-modal-in::-webkit-scrollbar-track{background:transparent;margin:6px 0}
+.bk-slots-l::-webkit-scrollbar-thumb,.bk-modal-in::-webkit-scrollbar-thumb{background:#3F3F46;border-radius:999px}
+.bk-slots-l::-webkit-scrollbar-thumb:hover,.bk-modal-in::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.bk-slots-l::-webkit-scrollbar-button,.bk-modal-in::-webkit-scrollbar-button{display:none;height:0}
+.bk-slots-l{padding-right:8px}
