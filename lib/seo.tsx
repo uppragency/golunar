@@ -19,7 +19,7 @@ export const organizationLd = {
   address: { "@type": "PostalAddress", streetAddress: "Str. Sergent Ilie Petre Nr. 84", addressLocality: "Chiajna", addressRegion: "Ilfov", addressCountry: "RO" },
   foundingDate: "2025",
   slogan: "Website-ul tău, live în 10 zile. O echipă care îl face mai bun în fiecare lună.",
-  knowsAbout: ["Web design", "Dezvoltare website", "Magazine online", "SEO", "Vizibilitate în AI", "Google Business Profile", "Optimizarea conversiilor"],
+  knowsAbout: ["Web design", "Dezvoltare website", "Magazine online", "SEO", "Vizibilitate în AI", "Google Business Profile", "Optimizarea conversiilor", "Google Ads", "Publicitate pe YouTube", "Măsurarea conversiilor"],
   url: SITE_URL,
   logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 },
   email: "hello@golunar.ro",

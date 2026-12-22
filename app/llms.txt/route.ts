@@ -44,6 +44,8 @@ ${addons}
 
 - [Pagina principală și abonamente](${SITE_URL}/)
 - [Promovare prin Google Ads: 1.280 lei pe lună, până la 3 campanii; 499 lei pe campanie; perioadă minimă 3 luni](${SITE_URL}/promovare-google-ads)
+- [Studiu de caz Google Ads: 1.161 conversii în 9 zile pentru Congresul Internațional de Longevitate, 1,33 lei per conversie](${SITE_URL}/promovare-google-ads/studii-de-caz/congres-longevitate)
+- [Studiu de caz YouTube Ads: 705.578 vizualizări în 11 zile pentru un documentar Știri Juridice](${SITE_URL}/promovare-google-ads/studii-de-caz/documentar-stiri-juridice)
 - [Prețuri: planuri, cost pe 12 luni, opțiuni](${SITE_URL}/preturi)
 - [Website la 4,99 lei în prima lună](${SITE_URL}/website-4-99-lei)
 - [Cum lucrăm, zi cu zi](${SITE_URL}/cum-lucram)

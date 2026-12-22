@@ -27,6 +27,8 @@ export type CaseStudy = {
   dim: string;
   lede: string;
   meta: { title: string; description: string };
+  channel: string;
+  keywords: string[];
   hero: Kpi[];
   card: Kpi[];
   context: string[];
@@ -47,14 +49,16 @@ export const CASES: CaseStudy[] = [
     client: "Fundația Dan Voiculescu pentru Dezvoltarea României",
     project: "Congresul Internațional de Longevitate",
     type: "Search + Performance Max + Video",
+    channel: "Google Ads",
+    keywords: ["studiu de caz Google Ads", "Performance Max", "campanie Search", "promovare eveniment Google Ads", "cost per conversie"],
     period: "16–24 septembrie 2026",
     days: 9,
     title: "1.161 de conversii în 9 zile, la 1,33 lei conversia.",
     dim: "Congresul Internațional de Longevitate.",
     lede: "Un eveniment cu dată fixă, un public de nișă și doar 9 zile de promovare. Am combinat Search pentru intenția clară cu Performance Max pentru volum și am lăsat bugetul să lucreze pe conversii, nu pe clicuri.",
     meta: {
-      title: "Studiu de caz Google Ads: 1.161 conversii în 9 zile · Congres Longevitate · LUNAR",
-      description: "Cum a adus Google Ads 1.161 de conversii reale în 9 zile pentru Congresul Internațional de Longevitate, la 1,33 lei per conversie. Campanii, cuvinte cheie, buget și ce am învățat.",
+      title: "Studiu de caz Google Ads: 1.161 conversii în 9 zile | LUNAR",
+      description: "Cum am obținut 1.161 de conversii în 9 zile pentru Congresul Internațional de Longevitate, la 1,33 lei per conversie: campanii, cuvinte cheie și buget.",
     },
     hero: [
       { v: "1.161", l: "conversii reale" },
@@ -166,14 +170,16 @@ export const CASES: CaseStudy[] = [
     client: "Știri Juridice",
     project: "Documentar de investigație, 34 de minute",
     type: "YouTube (video + Shorts)",
+    channel: "YouTube Ads",
+    keywords: ["studiu de caz YouTube Ads", "promovare documentar YouTube", "campanie YouTube", "vizualizări YouTube", "YouTube Shorts reclame"],
     period: "10–20 decembrie 2026",
     days: 11,
     title: "705.578 de vizualizări în 11 zile pentru un documentar de 34 de minute.",
     dim: "Știri Juridice pe YouTube.",
     lede: "Un documentar lung, un subiect juridic și un public care nu stă în mod obișnuit 34 de minute pe un video. Am construit campania YouTube în trei etape și am crescut ritmul zilnic de 7 ori până la final.",
     meta: {
-      title: "Studiu de caz YouTube Ads: 705.578 vizualizări în 11 zile · Știri Juridice · LUNAR",
-      description: "Cum a ajuns un documentar de 34 de minute la 705.578 de vizualizări pe YouTube în 11 zile, cu 1,6 milioane de afișări în România și Republica Moldova. Etape, public, ecrane.",
+      title: "Studiu de caz YouTube Ads: 705.578 vizualizări | LUNAR",
+      description: "Cum a ajuns un documentar de 34 de minute la 705.578 de vizualizări pe YouTube în 11 zile: etapele campaniei, publicul, ecranele și graficele din cont.",
     },
     hero: [
       { v: "705.578", l: "vizualizări pe YouTube" },

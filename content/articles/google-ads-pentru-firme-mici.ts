@@ -195,7 +195,7 @@ Google Ads funcționează pentru firme mici când trei lucruri sunt făcute core
 
 Înainte să pornești reclamele, verifică pagina pe care vor ajunge clienții: [auditul gratuit](/audit) îți arată în 60 de secunde viteza pe mobil și problemele tehnice.
 
-Calculează ce aduce bugetul tău cu [calculatorul Google Ads](/unelte/calculator-google-ads).
+Calculează ce aduce bugetul tău cu [calculatorul Google Ads](/unelte/calculator-google-ads). Dacă preferi să se ocupe altcineva de cont, vezi cum lucrăm la [administrarea Google Ads](/promovare-google-ads) și [studiul de caz cu 1.161 de conversii în 9 zile](/promovare-google-ads/studii-de-caz/congres-longevitate).
 `,
   faq: [
     ["Care este bugetul minim pentru Google Ads?", "Google nu impune un minim, dar pentru date utile agențiile recomandă frecvent, pentru firme mici, aproximativ 1.500 până la 3.000 de lei pe lună pentru click-uri. Calculează pornind de la costul pe click din domeniul tău și de la rata de conversie a site-ului."],

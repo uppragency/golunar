@@ -13,18 +13,20 @@ import { CASES } from "@/lib/case-studies";
 import { JsonLd } from "@/lib/seo";
 import { faqLd } from "@/lib/tool-page";
 import { SITE_URL } from "@/lib/env";
+import { ORG_ID } from "@/lib/seo";
 
 const PATH = "/promovare-google-ads";
 /** Prețuri finale (LUNAR nu este plătitoare de TVA). Bugetul de reclame se plătește direct la Google. */
 const ADS = { bundle: 1280, campaign: 499, setup: 499, minMonths: 3, lunarOff: 0.1, campaignsInBundle: 3 };
 const lei = (n: number) => `${n.toLocaleString("ro-RO", { maximumFractionDigits: 2 })} lei`;
-const DESC = `Promovare website prin Google Ads: analizăm piața, lansăm campaniile în 5 zile lucrătoare și le ajustăm săptămânal după cereri și apeluri reale. Abonament ${lei(ADS.bundle)} pe lună, până la 3 campanii.`;
+const DESC = `Administrare Google Ads pentru firme: campanii live în 5 zile, optimizare săptămânală și rapoarte clare. Preț fix de la ${lei(ADS.campaign)}/lună, fără procent din buget.`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Promovare Google Ads pentru firme · urmărit până la client · LUNAR" },
+  title: { absolute: `Promovare Google Ads pentru firme, de la ${ADS.campaign} lei/lună | LUNAR` },
   description: DESC,
   alternates: { canonical: PATH },
-  openGraph: { title: "Promovare website prin Google Ads · LUNAR", description: DESC, url: PATH, type: "website" },
+  openGraph: { title: "Promovare Google Ads pentru firme · fiecare leu urmărit până la client", description: DESC, url: PATH, type: "website", locale: "ro_RO", siteName: "LUNAR" },
+  twitter: { card: "summary_large_image", title: "Promovare Google Ads pentru firme · LUNAR", description: DESC },
 };
 
 const STEPS: [string, string, string[]][] = [
@@ -110,23 +112,37 @@ const FAQ: [string, string][] = [
   ["Garantați un număr de clienți?", "Nu, și nici nu te poate garanta altcineva cinstit. Garantăm procesul: analiză, implementare în 5 zile lucrătoare, verificări zilnice la început și raport săptămânal."],
   ["Am reducere dacă am site făcut de LUNAR?", `Da, ${Math.round(ADS.lunarOff * 100)}% la abonamentul de Google Ads sau la campaniile separate, cât timp abonamentul pentru website e activ.`],
   ["Lucrați și cu site-uri făcute de altcineva?", "Da. Dacă site-ul are probleme care scad cererile, ți le spunem în analiză și îți propunem cum le rezolvi."],
+  ["Ce face concret o agenție de Google Ads?", "Analizează piața și cuvintele cheie, configurează măsurarea conversiilor, construiește campaniile și anunțurile, verifică zilnic căutările reale, blochează termenii care consumă bani fără clienți și mută bugetul pe ce aduce cereri. La LUNAR primești și rapoarte săptămânale și lunare cu ce s-a schimbat în cont și de ce."],
+  ["Cât costă un click în Google Ads?", "Depinde de domeniu, zonă și concurență. În studiul nostru de caz pentru Congresul Internațional de Longevitate, costul mediu a fost de 0,20 lei pe click, iar în Search de 0,83 lei. În domenii competitive, cum sunt serviciile medicale sau juridice, un click poate costa mult mai mult. Îți spunem estimarea pentru domeniul tău în analiză."],
+  ["Lucrați cu firme din toată țara?", "Da. Lucrăm online cu firme din toată România, iar campaniile pot fi setate pe un oraș, un județ, toată țara sau și în străinătate. Discuțiile au loc pe Google Meet."],
   ["Cum începem?", "Programezi o discuție de pe această pagină. Discutăm afacerea, bugetul și obiectivele, apoi primești propunerea de campanii."],
 ];
 
 const offers = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Promovare website prin Google Ads",
+  "@id": `${SITE_URL}${PATH}#service`,
+  name: "Promovare și administrare Google Ads",
+  alternateName: ["Agenție Google Ads", "Administrare campanii Google Ads", "Promovare website prin Google Ads"],
   serviceType: "Administrare campanii Google Ads",
+  category: "Publicitate online",
   description: DESC,
   url: `${SITE_URL}${PATH}`,
-  provider: { "@id": `${SITE_URL}/#org` },
+  image: `${SITE_URL}${PATH}/opengraph-image`,
+  provider: { "@id": ORG_ID },
+  availableChannel: { "@type": "ServiceChannel", serviceUrl: `${SITE_URL}${PATH}#programare`, availableLanguage: "ro" },
   areaServed: { "@type": "Country", name: "România" },
   offers: [
     { "@type": "Offer", name: "Abonament Google Ads, până la 3 campanii", price: ADS.bundle, priceCurrency: "RON", priceSpecification: { "@type": "UnitPriceSpecification", price: ADS.bundle, priceCurrency: "RON", unitText: "lună" } },
     { "@type": "Offer", name: "Campanie Google Ads", price: ADS.campaign, priceCurrency: "RON", priceSpecification: { "@type": "UnitPriceSpecification", price: ADS.campaign, priceCurrency: "RON", unitText: "lună" } },
     { "@type": "Offer", name: "Configurare analitică și setări tehnice", price: ADS.setup, priceCurrency: "RON" },
   ],
+};
+const caseList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Studii de caz Google Ads LUNAR",
+  itemListElement: CASES.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.title, url: `${SITE_URL}${PATH}/studii-de-caz/${c.slug}` })),
 };
 const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "LUNAR", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Google Ads", item: `${SITE_URL}${PATH}` }] };
 
@@ -158,7 +174,7 @@ export default function GoogleAdsPage() {
   const save3 = ADS.campaign * 3 - ADS.bundle;
   return (
     <div id="top" className="ga">
-      <JsonLd data={[crumbs, offers, faqLd(FAQ)]} />
+      <JsonLd data={[crumbs, offers, caseList, faqLd(FAQ)]} />
       <Reveal />
       <SubHeader />
 
@@ -167,8 +183,7 @@ export default function GoogleAdsPage() {
         <div className="wrap ga-hero-in">
           <div className="ga-hero-t">
             <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">LUNAR</Link> <span aria-hidden="true">/</span> <span aria-current="page">Google Ads</span></nav>
-            <div className="eyebrow">Promovare website prin Google Ads</div>
-            <h1>Fiecare leu din Google Ads, urmărit până la client.</h1>
+            <h1><span className="eyebrow">Promovare și administrare Google Ads</span>Fiecare leu din Google Ads, urmărit până la client.</h1>
             <p className="lede">Analizăm piața, lansăm campaniile în 5 zile lucrătoare și le ajustăm în fiecare săptămână după cererile și apelurile reale, nu după clicuri.</p>
             <Cta ghost />
             <div className="ga-trust"><span><Icon name="key" size={16} />Contul e al tău</span><span><Icon name="coin" size={16} />Fără procent din buget</span><span><Icon name="file" size={16} />Raport în fiecare săptămână</span></div>
@@ -223,7 +238,7 @@ export default function GoogleAdsPage() {
 
         <section className="ga-sec ga-cases" id="studii-de-caz">
           <div className="wrap">
-            <div className="ga-h rv"><div className="eyebrow">Studii de caz</div><h2>Campanii reale, cifre din cont. <span className="dim">Două exemple recente.</span></h2></div>
+            <div className="ga-h rv"><div className="eyebrow">Studii de caz</div><h2>Studii de caz Google Ads: campanii reale, cifre din cont. <span className="dim">Două exemple recente.</span></h2></div>
             <div className="ga-cs">{CASES.map((c, i) => (
               <Link key={c.slug} href={`/promovare-google-ads/studii-de-caz/${c.slug}`} className="ga-csc rv" style={{ transitionDelay: `${i * 100}ms` }}>
                 <div className="ga-csc-top"><span className="pill">{c.type}</span><span className="ga-csc-p">{c.period}</span></div>
@@ -238,7 +253,7 @@ export default function GoogleAdsPage() {
 
         <section className="ga-sec ga-light">
           <div className="wrap">
-            <div className="ga-h rv"><div className="eyebrow">Metoda</div><h2>Analiză, implementare, campanii, analiză. <span className="dim">Și din nou, în fiecare săptămână.</span></h2></div>
+            <div className="ga-h rv"><div className="eyebrow">Metoda</div><h2>Cum administrăm Google Ads: analiză, implementare, campanii, analiză. <span className="dim">Și din nou, în fiecare săptămână.</span></h2></div>
             <div className="ga-steps">
               {STEPS.map(([t, s, items], i) => (
                 <article key={t} className="rv" style={{ transitionDelay: `${i * 90}ms` }}><div className="ga-st-h"><span className="ga-ic"><Icon name={STEP_IC[i]} /></span><span className="ga-n">0{i + 1}</span></div><h3>{t}</h3><p className="ga-sub">{s}</p><ul>{items.map((x) => <li key={x}>{x}</li>)}</ul></article>
@@ -260,7 +275,7 @@ export default function GoogleAdsPage() {
 
         <section className="ga-sec ga-band">
           <div className="wrap">
-            <div className="ga-h rv"><div className="eyebrow">Campanii</div><h2>Tipul de campanie potrivit, la momentul potrivit. <span className="dim">Nu toate deodată.</span></h2></div>
+            <div className="ga-h rv"><div className="eyebrow">Campanii</div><h2>Tipuri de campanii Google Ads, la momentul potrivit. <span className="dim">Nu toate deodată.</span></h2></div>
             <div className="ga-types">
               {TYPES.map(([t, w, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={TYPE_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><p>{p}</p></article>)}
             </div>
@@ -269,7 +284,7 @@ export default function GoogleAdsPage() {
 
         <section className="ga-sec ga-glowsec" id="preturi">
           <div className="wrap">
-            <div className="ga-h rv"><div className="eyebrow">Prețuri</div><h2>Preț fix pe lună. <span className="dim">Fără procent din bugetul de reclame.</span></h2></div>
+            <div className="ga-h rv"><div className="eyebrow">Prețuri</div><h2>Prețuri Google Ads: fix pe lună. <span className="dim">Fără procent din bugetul de reclame.</span></h2></div>
             <div className="ga-plans">
               <article className="ga-plan rv">
                 <span className="ga-ic"><Icon name="target" /></span>
@@ -310,7 +325,7 @@ export default function GoogleAdsPage() {
 
         <section className="ga-sec ga-band">
           <div className="wrap">
-            <div className="ga-h rv"><div className="eyebrow">Raportări</div><h2>Rapoarte care spun ce am făcut. <span className="dim">Nu doar cifre.</span></h2><p className="lede">Fiecare raport se încheie cu secțiunea „Ce am făcut și de ce”: modificările din cont, motivul lor și ce urmează.</p></div>
+            <div className="ga-h rv"><div className="eyebrow">Raportări</div><h2>Rapoarte Google Ads care spun ce am făcut. <span className="dim">Nu doar cifre.</span></h2><p className="lede">Fiecare raport se încheie cu secțiunea „Ce am făcut și de ce”: modificările din cont, motivul lor și ce urmează.</p></div>
             <div className="ga-rep-g">
               <div className="ga-rep">
                 {REPORTS.map(([t, w, items], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={REP_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><ul>{items.map((x) => <li key={x}>{x}</li>)}</ul></article>)}
@@ -332,7 +347,7 @@ export default function GoogleAdsPage() {
 
         <section className="ga-sec">
           <div className="wrap">
-            <div className="ga-h rv"><div className="eyebrow">Beneficii</div><h2>Ce primești, concret.</h2></div>
+            <div className="ga-h rv"><div className="eyebrow">Beneficii</div><h2>Ce primești, concret, de la administrarea Google Ads.</h2></div>
             <div className="ga-ben">{BENEFITS.map(([t, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${(i % 3) * 80}ms` }}><span className="ga-ic"><Icon name={BEN_IC[i]} /></span><h3>{t}</h3><p>{p}</p></article>)}</div>
           </div>
         </section>
@@ -392,9 +407,21 @@ export default function GoogleAdsPage() {
 
         <section className="ga-sec ga-band">
           <div className="wrap ga-faq">
-            <div className="rv"><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări despre Google Ads.</h2></div>
+            <div className="rv"><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări frecvente despre Google Ads.</h2></div>
             <div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
             <Next text="Nu ți-ai găsit răspunsul? Îl afli în 20 de minute." />
+          </div>
+        </section>
+
+        <section className="ga-sec ga-seo" aria-labelledby="ga-seo-h">
+          <div className="wrap">
+            <div className="ga-h rv"><div className="eyebrow">Pe scurt</div><h2 id="ga-seo-h">Administrare Google Ads pentru firme din România.</h2></div>
+            <div className="ga-seo-g">
+              <article className="rv"><h3>Ce înseamnă administrarea Google Ads</h3><p>Administrarea Google Ads înseamnă munca continuă din contul de reclame: alegerea cuvintelor cheie, scrierea anunțurilor, măsurarea conversiilor, blocarea căutărilor irelevante și mutarea bugetului pe campaniile care aduc cereri. La LUNAR o facem săptămânal, cu un preț fix pe lună și fără procent din bugetul de reclame.</p></article>
+              <article className="rv"><h3>Cât costă promovarea pe Google</h3><p>Costul are două părți: bugetul de reclame, plătit direct la Google, și administrarea. La noi administrarea costă {lei(ADS.campaign)} pe lună pentru o campanie sau {lei(ADS.bundle)} pe lună pentru până la {ADS.campaignsInBundle} campanii, cu configurarea tehnică inclusă. Pentru o estimare a bugetului folosește <Link href="/unelte/calculator-google-ads">calculatorul Google Ads</Link>.</p></article>
+              <article className="rv"><h3>Agenție, freelancer sau singur</h3><p>Poți rula singur o campanie Search simplă, iar <Link href="/resurse/google-ads-pentru-firme-mici">ghidul nostru Google Ads pentru firme mici</Link> îți arată pașii. O agenție aduce verificare zilnică, măsurare corectă și experiență din mai multe domenii, ca în <Link href={`${PATH}/studii-de-caz/${CASES[0].slug}`}>studiul de caz cu 1.161 de conversii în 9 zile</Link>.</p></article>
+              <article className="rv"><h3>Ce urmărim: cereri, nu clicuri</h3><p>Raportăm costul pe cerere, apelurile, formularele și comenzile, nu doar afișări și clicuri. Dacă pagina pe care ajung oamenii pierde cereri, o vezi în <Link href="/audit">auditul gratuit al site-ului</Link>. Campaniile video și YouTube intră tot aici, ca în <Link href={`${PATH}/studii-de-caz/${CASES[1].slug}`}>studiul de caz cu 705.578 de vizualizări</Link>.</p></article>
+            </div>
           </div>
         </section>
 
