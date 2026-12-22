@@ -53,7 +53,7 @@ export default function CalEmbed({ calLink, ns, source }: { calLink: string; ns:
     api("inline", {
       elementOrSelector: `#cal-${ns}`,
       calLink,
-      config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark" },
+      config: { layout: "month_view", theme: "dark" },
     });
     api("ui", {
       theme: "dark",
