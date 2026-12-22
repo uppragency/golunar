@@ -7,7 +7,6 @@ export type Review = { author: string; company?: string; badge?: string; service
 export const REVIEWS: Review[] = [
   {
     author: "Catalina Dumitrascu",
-    badge: "Local Guide",
     service: "Google Ads",
     rating: 5,
     date: "2026-12-22",

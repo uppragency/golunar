@@ -84,6 +84,9 @@ export default function SiteFooter({ onLead }: { onLead?: () => void }) {
                 <a href="https://www.instagram.com/golunar.ro" target="_blank" rel="noopener" aria-label="LUNAR pe Instagram">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
                 </a>
+                <a href="https://www.facebook.com/golunar.ro" target="_blank" rel="noopener" aria-label="LUNAR pe Facebook">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z" /></svg>
+                </a>
               </div>
             </div>
             <div>

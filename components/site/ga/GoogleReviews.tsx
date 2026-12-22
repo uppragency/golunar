@@ -15,7 +15,7 @@ export default function GoogleReviews() {
         <div className="gr-score rv">
           <div className="eyebrow">Recenzii Google</div>
           <h2 id="gr-h">Ce spun clienții. <span className="dim">Direct pe Google.</span></h2>
-          <div className="gr-big"><b>{r.value.toFixed(1).replace(".", ",")}</b><div><Stars n={Math.round(r.value)} /><span>{r.count === 1 ? "1 recenzie" : `${r.count} recenzii`} pe profilul Google al LUNAR</span></div></div>
+          <div className="gr-big"><b>{r.value.toFixed(1).replace(".", ",")}</b><div><Stars n={Math.round(r.value)} /><span>recenzii pe profilul Google al LUNAR</span></div></div>
           <div className="gr-act">
             <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className="btn btn-ghost"><span className="ic"><Arrow /></span>Vezi pe Google</a>
             <a href={GOOGLE_WRITE_REVIEW_URL} target="_blank" rel="noopener" className="gr-write">Ai lucrat cu noi? Lasă o recenzie</a>
