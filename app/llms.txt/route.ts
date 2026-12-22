@@ -43,6 +43,7 @@ ${addons}
 ## Pagini principale
 
 - [Pagina principală și abonamente](${SITE_URL}/)
+- [Promovare prin Google Ads: 1.280 lei pe lună, până la 3 campanii; 499 lei pe campanie; perioadă minimă 3 luni](${SITE_URL}/promovare-google-ads)
 - [Prețuri: planuri, cost pe 12 luni, opțiuni](${SITE_URL}/preturi)
 - [Website la 4,99 lei în prima lună](${SITE_URL}/website-4-99-lei)
 - [Cum lucrăm, zi cu zi](${SITE_URL}/cum-lucram)
