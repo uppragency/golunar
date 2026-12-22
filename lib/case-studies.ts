@@ -28,6 +28,7 @@ export type CaseStudy = {
   lede: string;
   meta: { title: string; description: string };
   channel: string;
+  clientUrl: string;
   keywords: string[];
   hero: Kpi[];
   card: Kpi[];
@@ -50,6 +51,7 @@ export const CASES: CaseStudy[] = [
     project: "Congresul Internațional de Longevitate",
     type: "Search + Performance Max + Video",
     channel: "Google Ads",
+    clientUrl: "https://fundatiadanvoiculescu.ro",
     keywords: ["studiu de caz Google Ads", "Performance Max", "campanie Search", "promovare eveniment Google Ads", "cost per conversie"],
     period: "16–24 septembrie 2026",
     days: 9,
@@ -171,6 +173,7 @@ export const CASES: CaseStudy[] = [
     project: "Documentar de investigație, 34 de minute",
     type: "YouTube (video + Shorts)",
     channel: "YouTube Ads",
+    clientUrl: "https://stirijuridice.ro",
     keywords: ["studiu de caz YouTube Ads", "promovare documentar YouTube", "campanie YouTube", "vizualizări YouTube", "YouTube Shorts reclame"],
     period: "10–20 decembrie 2026",
     days: 11,

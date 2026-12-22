@@ -62,8 +62,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       publisher: { "@id": ORG_ID },
       mainEntityOfPage: url,
       isPartOf: { "@id": `${SITE_URL}/promovare-google-ads#service` },
-      about: c.slug === "congres-longevitate" ? { "@type": "Event", name: c.project, organizer: { "@type": "Organization", name: c.client } } : { "@type": "CreativeWork", name: c.project, publisher: { "@type": "Organization", name: c.client } },
-      mentions: { "@type": "Organization", name: c.client },
+      about: [{ "@type": "Thing", name: c.channel }, { "@type": "Thing", name: c.project }],
+      mentions: { "@type": "Organization", name: c.client, url: c.clientUrl },
     },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "LUNAR", item: SITE_URL },
