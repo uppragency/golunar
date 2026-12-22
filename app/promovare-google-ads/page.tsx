@@ -3,7 +3,6 @@ import Link from "next/link";
 import SubHeader from "@/components/site/SubHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import CalEmbed from "@/components/site/CalEmbed";
-import AdsCalculator from "@/components/site/tools/AdsCalculator";
 import { Arrow } from "@/components/site/visuals";
 import { JsonLd } from "@/lib/seo";
 import { faqLd } from "@/lib/tool-page";
@@ -83,7 +82,7 @@ const OBJ: [string, string][] = [
   ["Agenția ia comision din buget.", "Noi nu. Plătești bugetul direct la Google, cu cardul firmei, iar nouă un preț fix pe lună."],
   ["Nu știu ce face agenția în cont.", "Ai acces complet la cont, raport săptămânal cu modificările făcute și istoricul din Google Ads, unde se vede fiecare schimbare."],
   ["Mă leagă cu un contract lung.", `Perioada minimă e de ${ADS.minMonths} luni, cât îi trebuie unui cont să strângă date reale. După aceea renunți lunar.`],
-  ["Am buget mic.", "Cu un buget mic pornim cu o singură campanie Search, pe căutările cu intenția cea mai clară. Calculatorul de mai sus îți arată ce poți aștepta."],
+  ["Am buget mic.", "Cu un buget mic pornim cu o singură campanie Search, pe căutările cu intenția cea mai clară. În discuție îți spunem ce poți aștepta de la bugetul tău."],
   ["Concurența are buget mai mare.", "Bugetul mare nu câștigă automat. Câștigă relevanța: anunțuri mai bune, pagină mai bună și căutări alese atent, unde concurența risipește bani."],
   ["Clicurile sunt false sau de la concurență.", "Google filtrează clicurile invalide și le rambursează. Noi urmărim zonele, orele și căutările suspecte și le excludem."],
   ["Pot să-l fac singur.", "Poți. Diferența o fac orele de verificare zilnică, măsurarea corectă și experiența cu conturi din domenii diferite. Fără ele, învățarea se plătește din bugetul de reclame."],
@@ -264,26 +263,23 @@ export default function GoogleAdsPage() {
 
         <section className="ga-sec ga-band">
           <div className="wrap">
-            <div className="ga-h"><div className="eyebrow">Calculator</div><h2>Ce poate aduce bugetul tău. <span className="dim">Estimare în lei, înainte de discuție.</span></h2></div>
-            <AdsCalculator />
+            <div className="ga-h"><div className="eyebrow">Obiecții</div><h2>Ce ne întreabă firmele înainte să înceapă. <span className="dim">Răspunsuri directe.</span></h2></div>
+            <div className="ga-obj">{OBJ.map(([q, a]) => <article key={q}><q>{q}</q><p>{a}</p></article>)}</div>
           </div>
         </section>
 
-        <section className="ga-sec wrap">
-          <div className="ga-h"><div className="eyebrow">Obiecții</div><h2>Ce ne întreabă firmele înainte să înceapă. <span className="dim">Răspunsuri directe.</span></h2></div>
-          <div className="ga-obj">{OBJ.map(([q, a]) => <article key={q}><q>{q}</q><p>{a}</p></article>)}</div>
-        </section>
-
-        <section className="ga-sec ga-band">
+        <section className="ga-sec">
           <div className="wrap ga-combo">
             <div><div className="eyebrow">Website + Google Ads</div><h2>Site și reclame, de la aceeași echipă. <span className="dim">Cu {Math.round(ADS.lunarOff * 100)}% reducere la Google Ads.</span></h2></div>
             <div><p className="lede">Când site-ul și campaniile sunt făcute de aceeași echipă, nu mai există „problema e la ei”. Dacă pagina pierde cereri, o reparăm direct, din îmbunătățirile lunare incluse în abonamentul de website.</p><Link href="/" className="btn btn-ghost"><span className="ic"><Arrow /></span>Vezi abonamentele de website</Link></div>
           </div>
         </section>
 
-        <section className="ga-sec wrap ga-faq">
-          <div><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări despre Google Ads.</h2></div>
-          <div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        <section className="ga-sec ga-band">
+          <div className="wrap ga-faq">
+            <div><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări despre Google Ads.</h2></div>
+            <div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+          </div>
         </section>
 
         <section className="ga-cal" id="programare">
