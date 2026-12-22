@@ -2298,3 +2298,11 @@ b>.cu,strong>.cu{display:inline!important;font:inherit!important;color:inherit!i
 .ga-rcard figcaption{margin-top:6px;color:var(--mute2);font-size:13px}
 @media (max-width:1100px){.ga-rcard{position:static}}
 @media (max-width:640px){.ga-rcard{padding:22px}.ga-rcard-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Lumini portocalii difuze pe secțiuni */
+.ga .bulb{position:relative;overflow:hidden;isolation:isolate}
+.ga .bulb::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,91,31,.32),rgba(255,91,31,0) 65%);filter:blur(50px);pointer-events:none;animation:adsblob 14s ease-in-out infinite alternate}
+.ga .bulb-tr::before{right:-160px;top:-200px}
+.ga .bulb-bl::before{left:-180px;bottom:-220px}
+.ga .bulb-bc::before{left:50%;bottom:-300px;margin-left:-260px;animation:none}
+@media (max-width:640px){.ga .bulb::before{width:340px;height:340px}.ga .bulb-bc::before{margin-left:-170px;bottom:-200px}}
+@media (prefers-reduced-motion:reduce){.ga .bulb::before{animation:none}}

@@ -372,7 +372,7 @@ export default function GoogleAdsPage() {
           </div>
         </section>
 
-        <section className="ga-sec">
+        <section className="ga-sec bulb bulb-tr">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Beneficii</div><h2>Ce primești, concret. <span className="dim">Din administrarea Google Ads.</span></h2></div>
             <div className="ga-ben">{BENEFITS.map(([t, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${(i % 3) * 80}ms` }}><span className="ga-ic"><Icon name={BEN_IC[i]} /></span><h3>{t}</h3><p>{p}</p></article>)}</div>
@@ -391,7 +391,7 @@ export default function GoogleAdsPage() {
           </div>
         </section>
 
-        <section className="ga-sec">
+        <section className="ga-sec bulb bulb-bl">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Înainte de reclame</div><h2>Reclamele aduc oameni. <span className="dim">Site-ul îi transformă în clienți.</span></h2></div>
             <div className="ga-before">
@@ -441,7 +441,7 @@ export default function GoogleAdsPage() {
           </div>
         </section>
 
-        <section className="ga-sec ga-seo" aria-labelledby="ga-seo-h">
+        <section className="ga-sec ga-seo bulb bulb-bc" aria-labelledby="ga-seo-h">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Pe scurt</div><h2 id="ga-seo-h">Administrare Google Ads pentru firme din România.</h2></div>
             <div className="ga-seo-g">
