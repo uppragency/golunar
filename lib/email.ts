@@ -18,10 +18,16 @@ type Send = {
   db?: SupabaseClient | null;
   replyTo?: string;
   headers?: Record<string, string>;
+  scheduledAt?: string;
+  attachments?: { filename: string; content: string; contentType?: string }[];
 };
 
+/** Adresa care primește toate notificările interne (lead-uri, comenzi, cereri) și copia lor. */
+export const ADMIN_TO = process.env.ADMIN_NOTIFY_EMAIL || "hello@golunar.ro";
+const ADMIN_CC = (process.env.ADMIN_NOTIFY_CC ?? "andrei@golunar.ro").split(",").map((x) => x.trim()).filter(Boolean);
+
 /** Sends via Resend and logs to email_log. Never throws: email must not break payments. */
-export async function sendEmail({ template, to, subject, html, billing, companyId, db, replyTo, headers }: Send) {
+export async function sendEmail({ template, to, subject, html, billing, companyId, db, replyTo, headers, scheduledAt, attachments }: Send) {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.warn(`[email] RESEND_API_KEY missing, skipped ${template} → ${to}`);
@@ -35,7 +41,10 @@ export async function sendEmail({ template, to, subject, html, billing, companyI
       subject,
       html,
       replyTo: replyTo || "hello@golunar.ro",
+      ...(to.toLowerCase() === ADMIN_TO.toLowerCase() && ADMIN_CC.length ? { cc: ADMIN_CC } : {}),
       ...(headers ? { headers } : {}),
+      ...(scheduledAt ? { scheduledAt } : {}),
+      ...(attachments?.length ? { attachments } : {}),
     });
     if (error) throw new Error(error.message);
     await db?.from("email_log").insert({ company_id: companyId ?? null, template, to_email: to, resend_id: data?.id ?? null, status: "sent" });

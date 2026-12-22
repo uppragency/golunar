@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SubHeader from "@/components/site/SubHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import CalEmbed from "@/components/site/CalEmbed";
-import CalButton from "@/components/site/CalButton";
+import BookingWidget from "@/components/site/booking/BookingWidget";
+import BookButton from "@/components/site/booking/BookButton";
 import { Arrow } from "@/components/site/visuals";
 import { Icon, type IconName } from "@/components/site/ga/Icons";
 import Reveal from "@/components/site/ga/Reveal";
@@ -146,9 +146,8 @@ const caseList = {
 };
 const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "LUNAR", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Google Ads", item: `${SITE_URL}${PATH}` }] };
 
-const CAL = { calLink: "golunar/romovare-google-ads", ns: "romovare-google-ads", source: "google-ads-lp" };
 const Book = ({ ghost, children = "Programează discuția gratuită" }: { ghost?: boolean; children?: string }) => (
-  <CalButton {...CAL} className={`btn ${ghost ? "btn-ghost" : "btn-accent"}`}><span className="ic"><Arrow /></span>{children}</CalButton>
+  <BookButton source="google-ads-lp" className={`btn ${ghost ? "btn-ghost" : "btn-accent"}`}><span className="ic"><Arrow /></span>{children}</BookButton>
 );
 const Next = ({ text }: { text: string }) => (
   <div className="ga-next rv"><p><Icon name="cal" size={18} />{text}</p><Book /></div>
@@ -401,7 +400,7 @@ export default function GoogleAdsPage() {
               <p>Alegi ora care îți convine și primești invitația cu linkul de întâlnire pe email.</p>
               <ul><li>Afacerea ta, bugetul și obiectivele</li><li>Ce campanii au sens și cât costă o cerere în domeniul tău</li><li>Ce urmează în primele 30 de zile</li></ul>
             </div>
-            <CalEmbed calLink="golunar/romovare-google-ads" ns="romovare-google-ads" source="google-ads-lp" />
+            <div className="cal-box bk-inline"><BookingWidget service="google-ads" /></div>
           </div>
         </section>
 

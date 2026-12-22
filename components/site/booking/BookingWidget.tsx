@@ -1,0 +1,163 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { BUDGETS, DURATION_MIN, SERVICES, TZ, addDays, localDay, type Service } from "@/lib/booking";
+
+type Days = Record<string, string[]>;
+const WD = ["Lu", "Ma", "Mi", "Jo", "Vi", "Sâ", "Du"];
+const MONTHS = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
+const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("ro-RO", { timeZone: TZ, ...o }).format(new Date(iso));
+const time = (iso: string) => fmt(iso, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const dayLong = (day: string) => fmt(`${day}T12:00:00Z`, { weekday: "long", day: "numeric", month: "long" });
+const dayShort = (day: string) => fmt(`${day}T12:00:00Z`, { weekday: "short", day: "numeric" });
+
+const I = {
+  clock: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>,
+  video: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="13" height="12" rx="2" /><path d="M16 10l5-3v10l-5-3" /></svg>,
+  globe: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>,
+  cal: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>,
+  prev: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>,
+  next: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>,
+  back: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>,
+};
+
+export default function BookingWidget({ service = "google-ads", compact = false }: { service?: Service; compact?: boolean }) {
+  const svc = SERVICES[service];
+  const router = useRouter();
+  const [days, setDays] = useState<Days | null>(null);
+  const [loadErr, setLoadErr] = useState("");
+  const [day, setDay] = useState<string | null>(null);
+  const [slot, setSlot] = useState<string | null>(null);
+  const [step, setStep] = useState<1 | 2>(1);
+  const [month, setMonth] = useState<string>(() => localDay(new Date()).slice(0, 7));
+  const [sending, setSending] = useState(false);
+  const [err, setErr] = useState("");
+  const [goal, setGoal] = useState("");
+  const [budget, setBudget] = useState("");
+
+  const load = () => {
+    setLoadErr("");
+    fetch("/api/programare/sloturi", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j: { days?: Days; error?: string }) => {
+        if (!j.days) throw new Error(j.error);
+        setDays(j.days);
+        const first = Object.keys(j.days)[0];
+        if (first) { setDay((d) => d ?? first); setMonth(first.slice(0, 7)); }
+      })
+      .catch(() => setLoadErr("Nu am putut încărca orele libere."));
+  };
+  useEffect(load, []);
+
+  const grid = useMemo(() => {
+    const [y, m] = month.split("-").map(Number);
+    const first = `${month}-01`;
+    const lead = (new Date(`${first}T12:00:00Z`).getUTCDay() + 6) % 7;
+    const count = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    return [...Array(lead).fill(null), ...Array.from({ length: count }, (_, i) => addDays(first, i))] as (string | null)[];
+  }, [month]);
+  const keys = Object.keys(days ?? {});
+  const minMonth = localDay(new Date()).slice(0, 7);
+  const maxMonth = (keys[keys.length - 1] ?? minMonth).slice(0, 7);
+  const shift = (n: number) => { const [y, m] = month.split("-").map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); setMonth(d.toISOString().slice(0, 7)); };
+  const today = localDay(new Date());
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!slot) return;
+    const f = new FormData(e.currentTarget);
+    setSending(true); setErr("");
+    try {
+      const r = await fetch("/api/programare", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ service, start: slot, name: f.get("name"), email: f.get("email"), phone: f.get("phone"), company: f.get("company"), website: f.get("website") || "", goal, budget, notes: f.get("notes"), marketing: f.get("marketing") === "on", hp: f.get("hp") }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        setErr(j.error || "Nu am putut salva programarea.");
+        if (j.taken) { setStep(1); setSlot(null); load(); }
+        setSending(false);
+        return;
+      }
+      const first = String(f.get("name") || "").trim().split(/\s+/)[0];
+      router.push(`/programare/confirmat?s=${encodeURIComponent(j.start)}&v=${service}&n=${encodeURIComponent(first)}`);
+    } catch {
+      setErr("Conexiunea a eșuat. Încearcă din nou.");
+      setSending(false);
+    }
+  }
+
+  const info = (
+    <aside className="bk-info">
+      <div className="bk-brand"><img src="/logo-mark.svg" alt="" width={26} height={26} /><span>LUNAR</span></div>
+      <h3>{svc.title}</h3>
+      <ul>
+        <li>{I.clock}{DURATION_MIN} de minute</li>
+        <li>{I.video}Google Meet</li>
+        <li>{I.globe}Ora României</li>
+        {slot && <li className="bk-picked">{I.cal}<span><b>{dayLong(localDay(new Date(slot)))}</b>ora {time(slot)}–{time(new Date(new Date(slot).getTime() + DURATION_MIN * 60000).toISOString())}</span></li>}
+      </ul>
+      {!compact && step === 1 && <p className="bk-note">Gratuit și fără obligații. Îți spunem ce campanii au sens și cât costă o cerere în domeniul tău.</p>}
+    </aside>
+  );
+
+  if (step === 2 && slot) {
+    return (
+      <div className={`bk bk-s2${compact ? " bk-compact" : ""}`}>
+        {info}
+        <form className="bk-form" onSubmit={submit}>
+          <button type="button" className="bk-back" onClick={() => setStep(1)}>{I.back}Schimbă ora</button>
+          <div className="bk-row2">
+            <label>Nume și prenume *<input name="name" required minLength={2} maxLength={120} autoComplete="name" /></label>
+            <label>Email *<input name="email" type="email" required maxLength={200} autoComplete="email" /></label>
+          </div>
+          <div className="bk-row2">
+            <label>Telefon (WhatsApp) *<input name="phone" type="tel" required minLength={9} maxLength={40} autoComplete="tel" placeholder="07xx xxx xxx" /></label>
+            <label>Firma<input name="company" maxLength={160} autoComplete="organization" /></label>
+          </div>
+          {svc.ask === "website" && <label>Site-ul actual<input name="website" maxLength={300} placeholder="exemplu.ro" /></label>}
+          <fieldset><legend>Ce vrei să obții?</legend><div className="bk-chips">{svc.goals.map((g) => <button type="button" key={g} className={goal === g ? "on" : ""} aria-pressed={goal === g} onClick={() => setGoal(goal === g ? "" : g)}>{g}</button>)}</div></fieldset>
+          {svc.ask === "budget" && <fieldset><legend>Buget lunar de reclame, aproximativ</legend><div className="bk-chips">{BUDGETS.map((b) => <button type="button" key={b} className={budget === b ? "on" : ""} aria-pressed={budget === b} onClick={() => setBudget(budget === b ? "" : b)}>{b}</button>)}</div></fieldset>}
+          <label>Site-ul sau detalii utile (opțional)<textarea name="notes" rows={3} maxLength={2000} placeholder="Site-ul tău, ce servicii vrei să promovezi, zona în care lucrezi" /></label>
+          <input name="hp" tabIndex={-1} autoComplete="off" className="bk-hp" aria-hidden="true" />
+          <label className="bk-check"><input type="checkbox" name="marketing" /><span>Vreau să primesc pe email ofertele cu reducere și ghidurile LUNAR. Mă pot dezabona oricând.</span></label>
+          {err && <p className="bk-err" role="alert">{err}</p>}
+          <button className="btn btn-accent bk-submit" disabled={sending}>{sending ? "Se salvează…" : "Confirmă programarea"}</button>
+          <p className="bk-legal">Primești confirmarea și memento-urile pe email. Datele sunt folosite conform <a href="/legal/confidentialitate" target="_blank">politicii de confidențialitate</a>.</p>
+        </form>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`bk${compact ? " bk-compact" : ""}`}>
+      {info}
+      <div className="bk-cal">
+        <div className="bk-cal-h">
+          <b>{MONTHS[Number(month.slice(5)) - 1]} <span>{month.slice(0, 4)}</span></b>
+          <div><button type="button" onClick={() => shift(-1)} disabled={month <= minMonth} aria-label="Luna anterioară">{I.prev}</button><button type="button" onClick={() => shift(1)} disabled={month >= maxMonth} aria-label="Luna următoare">{I.next}</button></div>
+        </div>
+        <div className="bk-grid" role="grid">
+          {WD.map((w) => <span key={w} className="bk-wd">{w}</span>)}
+          {grid.map((d, i) => {
+            if (!d) return <span key={`e${i}`} />;
+            const open = Boolean(days?.[d]);
+            return <button type="button" key={d} disabled={!open} className={`${open ? "open" : ""}${day === d ? " on" : ""}${d === today ? " today" : ""}`} onClick={() => { setDay(d); setSlot(null); }} aria-label={dayLong(d)}>{Number(d.slice(8))}</button>;
+          })}
+        </div>
+        {!days && !loadErr && <p className="bk-muted">Se încarcă orele libere…</p>}
+        {loadErr && <p className="bk-err">{loadErr} <button type="button" onClick={load}>Reîncearcă</button></p>}
+      </div>
+      <div className="bk-slots">
+        <div className="bk-slots-h"><b>{day ? dayShort(day) : "Alege o zi"}</b><span>24h</span></div>
+        <div className="bk-slots-l">
+          {day && (days?.[day] ?? []).map((s) => (
+            <button type="button" key={s} className={slot === s ? "on" : ""} onClick={() => { setSlot(s); setStep(2); }}>{time(s)}</button>
+          ))}
+          {days && day && !(days[day] ?? []).length && <p className="bk-muted">Nicio oră liberă în această zi.</p>}
+        </div>
+      </div>
+    </div>
+  );
+}

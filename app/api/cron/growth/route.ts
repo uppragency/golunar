@@ -6,6 +6,7 @@ import { sendEmail } from "@/lib/email";
 import { renderGrowth, type GrowthJob } from "@/lib/growth-emails";
 import { unsubLinks } from "@/lib/unsub";
 import { reportError, rpcRetry } from "@/lib/report";
+import { flushBookingEmails } from "@/lib/booking-run";
 
 export const maxDuration = 60;
 
@@ -26,5 +27,7 @@ export async function POST(req: Request) {
   }
   // Facturare Oblio: proforme, facturi, emailuri și reluarea erorilor.
   const billing = await runBilling().catch((e) => { reportError("cron-billing", e); return null; });
-  return NextResponse.json({ ok: true, sent: stats, billing });
+  // Programări: memento-uri și follow-up după discuție.
+  const bookings = await flushBookingEmails().catch((e) => { reportError("cron-bookings", e); return null; });
+  return NextResponse.json({ ok: true, sent: stats, billing, bookings });
 }

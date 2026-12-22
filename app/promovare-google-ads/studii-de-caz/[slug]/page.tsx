@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SubHeader from "@/components/site/SubHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import CalButton from "@/components/site/CalButton";
+import BookButton from "@/components/site/booking/BookButton";
 import { Arrow } from "@/components/site/visuals";
 import { Icon } from "@/components/site/ga/Icons";
 import Reveal from "@/components/site/ga/Reveal";
@@ -15,7 +15,6 @@ import Chart from "@/components/site/ga/Charts";
 
 const BASE = "/promovare-google-ads/studii-de-caz";
 const PUBLISHED = "2026-12-22";
-const CAL = { calLink: "golunar/romovare-google-ads", ns: "romovare-google-ads", source: "google-ads-case-study" };
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -178,7 +177,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <section className="ga-sec ga-glowsec">
           <div className="wrap cs-end">
             <blockquote className="rv">„{c.quote}”<cite>Concluzia raportului trimis clientului</cite></blockquote>
-            <div className="ga-next rv"><p><Icon name="cal" size={18} />Vrei un plan similar pentru afacerea ta? Îți spunem în 20 de minute ce are sens.</p><CalButton {...CAL} className="btn btn-accent"><span className="ic"><Arrow /></span>Programează discuția gratuită</CalButton></div>
+            <div className="ga-next rv"><p><Icon name="cal" size={18} />Vrei un plan similar pentru afacerea ta? Îți spunem în 20 de minute ce are sens.</p><BookButton source="google-ads-case-study" className="btn btn-accent"><span className="ic"><Arrow /></span>Programează discuția gratuită</BookButton></div>
             <Link href={`${BASE}/${other.slug}`} className="cs-other rv">
               <span className="eyebrow">Următorul studiu de caz</span>
               <b>{other.title}</b>
