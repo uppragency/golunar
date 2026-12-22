@@ -7,6 +7,7 @@ import BookButton from "@/components/site/booking/BookButton";
 import { Arrow } from "@/components/site/visuals";
 import { Icon } from "@/components/site/ga/Icons";
 import Reveal from "@/components/site/ga/Reveal";
+import CountUp from "@/components/site/ga/CountUp";
 import { JsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/env";
 import { ORG_ID } from "@/lib/seo";
@@ -91,7 +92,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <div><dt>Perioadă</dt><dd>{c.period} · {c.days} zile</dd></div>
               <div><dt>Canal</dt><dd>{c.type}</dd></div>
             </dl>
-            <div className="cs-hk">{c.hero.map((k) => <div key={k.l} className="rv"><b>{k.v}</b><span>{k.l}</span></div>)}</div>
+            <div className="cs-hk">{c.hero.map((k) => <div key={k.l} className="rv"><b><CountUp value={k.v} /></b><span>{k.l}</span></div>)}</div>
           </div>
         </header>
 

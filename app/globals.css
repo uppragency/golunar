@@ -2221,3 +2221,66 @@ input[type=file]::file-selector-button{height:30px;padding:0 14px;margin-right:1
 .gr-card figcaption small{color:var(--mute);font-size:13px}
 @media (max-width:900px){.gr-in{grid-template-columns:1fr;gap:28px}}
 @media (max-width:640px){.gr-card{padding:22px}}
+
+/* ===== Google Ads: rafinări de design (22.12) ===== */
+/* Titluri: cuvântul cheie mare, restul pe rândul gri, mai mic */
+.ga h2 .dim{display:block;font-size:.6em;line-height:1.2;margin-top:12px;letter-spacing:-.015em}
+.ga .ga-h{gap:12px}
+/* Cifre animate */
+.cu{font-variant-numeric:tabular-nums}
+/* Grafic mic în cardurile de studii de caz */
+.ga-spk{margin:6px 0 0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+.ga-spk svg{display:block;width:100%;height:64px;overflow:visible}
+.ga-spk rect{fill:#3F3F46;transition:fill .3s}
+.ga-spk rect.hi,.ga-csc:hover .ga-spk rect{fill:var(--accent)}
+.ga-spk-l{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ga-spk-a{fill:rgba(255,91,31,.14)}
+.ga-spk figcaption{margin-top:8px;font-size:12px;color:var(--mute2)}
+/* Metoda: pași lipiți pe ecran */
+.ss{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.ss-pin{position:sticky;top:110px;display:grid;grid-template-columns:auto 1fr;gap:10px 28px;padding:36px;border-radius:28px;background:#0B0B0C;color:#F5F5F6;overflow:hidden;min-height:340px}
+.ss-pin::after{content:"";position:absolute;right:-120px;bottom:-160px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,91,31,.45),transparent 65%);filter:blur(30px);pointer-events:none}
+.ss-num{grid-row:1/3;display:flex;flex-direction:column}
+.ss-num span{font-size:clamp(90px,10vw,150px);line-height:.85;font-weight:500;letter-spacing:-.05em;color:var(--accent);animation:ssin .5s var(--ease)}
+.ss-num small{color:#8C8C93;font-size:14px;margin-top:10px}
+.ss-cur{display:grid;gap:10px;align-content:start;position:relative;z-index:1}
+.ss-cur .ga-ic{margin:0}
+.ss-cur b{font-size:28px;font-weight:500;letter-spacing:-.02em;animation:ssin .5s var(--ease)}
+.ss-cur em{font-style:normal;color:#A1A1AA}
+.ss-bar{grid-column:2;align-self:end;width:4px;height:120px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;justify-self:start}
+.ss-bar i{display:block;width:100%;background:var(--accent);border-radius:4px;transition:height .5s var(--ease)}
+@keyframes ssin{from{opacity:0;transform:translateY(14px)}}
+.ss-list{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.ss-list>li{min-height:52vh;display:flex;flex-direction:column;justify-content:center;padding:34px;border-radius:26px;background:#fff;border:1px solid rgba(0,0,0,.06);opacity:.4;transform:scale(.97);transition:opacity .4s,transform .4s var(--ease),box-shadow .4s}
+.ss-list>li.on{opacity:1;transform:none;box-shadow:0 24px 60px rgba(0,0,0,.08);border-color:rgba(255,91,31,.35)}
+.ss-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.ss-h .ga-ic{margin:0}
+.ss-n{color:#c4c4ca;font-size:28px;font-weight:500}
+.ss-list h3{margin:0 0 6px;font-size:26px;font-weight:500;color:var(--ink)}
+.ss-list .ga-sub{color:var(--accent);margin:0 0 16px}
+.ss-list ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#3a3a40}
+.ss-list ul li{position:relative;padding-left:26px}
+.ss-list ul li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+@media (max-width:980px){.ss{grid-template-columns:1fr}.ss-pin{display:none}.ss-list>li{min-height:0;opacity:1;transform:none}}
+/* Raport real în laptop */
+.ga-laptop{margin:0;position:sticky;top:110px}
+.ga-lap-scr{padding:12px 12px 18px;border-radius:18px 18px 6px 6px;background:linear-gradient(#2a2a30,#17171a);border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ga-lap-in{border-radius:8px;overflow:hidden;background:#fff;aspect-ratio:16/9}
+.ga-lap-in img{display:block;width:100%;height:100%;object-fit:cover}
+.ga-lap-base{height:14px;margin:0 -5%;border-radius:0 0 18px 18px;background:linear-gradient(#3a3a40,#1d1d21);position:relative}
+.ga-lap-base::after{content:"";position:absolute;left:42%;right:42%;top:0;height:5px;border-radius:0 0 8px 8px;background:#121214}
+.ga-laptop figcaption{margin-top:16px;color:var(--mute2);font-size:13px;text-align:center}
+@media (max-width:1100px){.ga-laptop{position:static;margin-top:8px}}
+/* Butoane: săgeată animată și apropiere de cursor */
+.ga .btn{transition:transform .25s var(--ease),background .2s,border-color .2s,box-shadow .2s}
+.ga .btn .ic svg{transition:transform .3s var(--ease)}
+.ga .btn:hover .ic svg{transform:translateX(3px) rotate(-35deg)}
+/* Mobil: carusele pentru Tipuri de campanii și Beneficii */
+@media (max-width:640px){
+  .ga .ga-types,.ga .ga-ben:not(.ga-ben2){display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:4px 20px 12px;scroll-padding-inline:20px}
+  .ga .ga-types::-webkit-scrollbar,.ga .ga-ben:not(.ga-ben2)::-webkit-scrollbar{display:none}
+  .ga .ga-types>*,.ga .ga-ben:not(.ga-ben2)>*{flex:0 0 84%;scroll-snap-align:start}
+  .ga-swipe{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--mute2);font-size:12px}
+}
+.ga-swipe{display:none}
+b>.cu,strong>.cu{display:inline!important;font:inherit!important;color:inherit!important;margin:0!important;letter-spacing:inherit}
+@media (max-width:640px){.ga .ga-swipe{display:flex}}

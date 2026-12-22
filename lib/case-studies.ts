@@ -32,6 +32,8 @@ export type CaseStudy = {
   keywords: string[];
   hero: Kpi[];
   card: Kpi[];
+  /** Grafic mic pentru cardul de pe pagina Google Ads. */
+  spark: { v: number[]; label: string; kind: "line" | "bars"; good: "up" | "down" };
   context: string[];
   goal: string;
   setup: { t: string; p: string }[];
@@ -67,6 +69,7 @@ export const CASES: CaseStudy[] = [
       { v: "1.610.176", l: "afișări ale reclamei" },
       { v: "x7", l: "ritmul zilnic, de la prima la ultima zi" },
     ],
+    spark: { v: [1, 1.2, 1.3, 1.3, 3.4, 2.6, 6.6, 5.1, 6.8, 7], label: "Vizualizări pe zi, de la x1 la x7", kind: "bars", good: "up" },
     card: [
       { v: "705.578", l: "vizualizări" },
       { v: "1,6 mil.", l: "afișări" },
@@ -159,6 +162,7 @@ export const CASES: CaseStudy[] = [
       { v: "1,33 lei", l: "cost per conversie" },
       { v: "15,12%", l: "rată de conversie" },
     ],
+    spark: { v: [3627, 3477, 571, 2], label: "Clicuri pe campanie: PMax, PMax, Search, Video", kind: "bars", good: "up" },
     card: [
       { v: "1.161", l: "conversii" },
       { v: "1,33 lei", l: "per conversie" },
@@ -281,6 +285,7 @@ export const CASES: CaseStudy[] = [
       { v: "193 lei", l: "cost mediu pe cerere" },
       { v: "7,82%", l: "rată de interacțiune" },
     ],
+    spark: { v: [234, 150, 118, 100, 95], label: "Cost pe cerere, ianuarie–mai: de la 234 la 95 lei", kind: "line", good: "down" },
     card: [
       { v: "286", l: "cereri" },
       { v: "193 lei", l: "per cerere" },
