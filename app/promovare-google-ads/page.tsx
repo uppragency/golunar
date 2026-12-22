@@ -4,6 +4,8 @@ import SubHeader from "@/components/site/SubHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import CalEmbed from "@/components/site/CalEmbed";
 import { Arrow } from "@/components/site/visuals";
+import { Icon, type IconName } from "@/components/site/ga/Icons";
+import Reveal from "@/components/site/ga/Reveal";
 import { JsonLd } from "@/lib/seo";
 import { faqLd } from "@/lib/tool-page";
 import { SITE_URL } from "@/lib/env";
@@ -131,160 +133,228 @@ const Cta = ({ ghost }: { ghost?: boolean }) => (
   </div>
 );
 
+const STEP_IC: IconName[] = ["search", "rocket", "pulse", "chart"];
+const TYPE_IC: IconName[] = ["search", "layers", "repeat", "pin", "play"];
+const REP_IC: IconName[] = ["mail", "file", "eye", "cal"];
+const BEN_IC: IconName[] = ["coin", "bolt", "target", "key", "gauge", "link"];
+const BEF_IC: IconName[] = ["gauge", "chart", "target", "phone"];
+const BLOCKED = ["instalator gratuit", "cursuri instalator", "angajări instalator", "instalator salariu", "cum repar singur robinetul", "instalator diy", "piese instalații second hand", "instalator job străinătate"];
+const WINNING = ["instalator urgent voluntari", "instalator non stop ilfov", "desfundare canalizare preț", "montaj centrală termică", "instalator autorizat chiajna", "schimbare boiler preț", "reparație țeavă spartă", "instalator sector 6"];
+const WEEKS = [64, 58, 51, 47, 43, 41, 39, 38];
+
 export default function GoogleAdsPage() {
   const save3 = ADS.campaign * 3 - ADS.bundle;
   return (
     <div id="top" className="ga">
       <JsonLd data={[crumbs, offers, faqLd(FAQ)]} />
+      <Reveal />
       <SubHeader />
 
-      <header className="ga-hero dots">
+      <header className="ga-hero">
+        <div className="ga-glow" aria-hidden="true" />
+        <div className="wrap ga-hero-in">
+          <div className="ga-hero-t">
+            <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">LUNAR</Link> <span aria-hidden="true">/</span> <span aria-current="page">Google Ads</span></nav>
+            <div className="eyebrow">Promovare website prin Google Ads</div>
+            <h1>Fiecare leu din Google Ads, urmărit până la client.</h1>
+            <p className="lede">Analizăm piața, lansăm campaniile în 5 zile lucrătoare și le ajustăm în fiecare săptămână după cererile și apelurile reale, nu după clicuri.</p>
+            <Cta ghost />
+            <div className="ga-trust"><span><Icon name="key" size={16} />Contul e al tău</span><span><Icon name="coin" size={16} />Fără procent din buget</span><span><Icon name="file" size={16} />Raport în fiecare săptămână</span></div>
+          </div>
+          <div className="ga-vis" aria-label="Exemplu ilustrativ: anunț și rezultate">
+            <div className="ga-serp">
+              <div className="ga-serp-bar"><Icon name="search" size={16} /><span>instalator urgent voluntari</span></div>
+              <div className="ga-ad">
+                <p className="ga-ad-s"><b>Sponsorizat</b> · firma-ta.ro</p>
+                <p className="ga-ad-t">Instalator autorizat în Voluntari · Intervenție în 60 de minute</p>
+                <p className="ga-ad-d">Program non-stop, preț confirmat înainte de intervenție. Sună acum sau cere ofertă online.</p>
+                <div className="ga-ad-l"><span>Sună acum</span><span>Cere ofertă</span><span>Prețuri</span></div>
+              </div>
+            </div>
+            <div className="ga-dash">
+              <div className="ga-dash-h"><b>Cost pe cerere</b><span className="ga-down">−41% în 8 săptămâni</span></div>
+              <svg viewBox="0 0 300 90" className="ga-spark" aria-hidden="true">
+                <defs><linearGradient id="gaf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#FF5B1F" stopOpacity=".35" /><stop offset="1" stopColor="#FF5B1F" stopOpacity="0" /></linearGradient></defs>
+                <path className="ga-spark-a" d="M0 12 L43 22 L86 34 L129 44 L171 54 L214 60 L257 66 L300 70 L300 90 L0 90 Z" fill="url(#gaf)" />
+                <path className="ga-spark-l" d="M0 12 L43 22 L86 34 L129 44 L171 54 L214 60 L257 66 L300 70" fill="none" stroke="#FF5B1F" strokeWidth="3" strokeLinecap="round" />
+              </svg>
+              <div className="ga-dash-k"><div><span>Cereri</span><b>19</b></div><div><span>Apeluri</span><b>11</b></div><div><span>Căutări blocate</span><b>27</b></div></div>
+            </div>
+            <div className="ga-chip c1"><Icon name="mail" size={16} />Cerere nouă din formular</div>
+            <div className="ga-chip c2"><Icon name="phone" size={16} />Apel, 3 minute</div>
+            <p className="ga-vis-note">Exemplu ilustrativ</p>
+          </div>
+        </div>
         <div className="wrap">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">LUNAR</Link> <span aria-hidden="true">/</span> <span aria-current="page">Google Ads</span></nav>
-          <div className="eyebrow">Promovare website prin Google Ads</div>
-          <h1>Fiecare leu din Google Ads, urmărit până la client.</h1>
-          <p className="lede">Analizăm piața, lansăm campaniile în 5 zile lucrătoare și le ajustăm în fiecare săptămână după cererile și apelurile reale, nu după clicuri.</p>
-          <Cta ghost />
           <ol className="ga-flow" aria-label="Cum lucrăm">
-            {STEPS.map(([t, s]) => <li key={t}><b>{t}</b><span>{s}</span></li>)}
+            {STEPS.map(([t, s], i) => <li key={t} className="rv" style={{ transitionDelay: `${i * 90}ms` }}><span className="ga-ic"><Icon name={STEP_IC[i]} /></span><b>{t}</b><span>{s}</span></li>)}
           </ol>
         </div>
       </header>
 
       <main>
-        <section className="ga-sec wrap">
-          <div className="ga-h"><div className="eyebrow">Ce nu îți promitem</div><h2>Ce nu îți promitem și de ce. <span className="dim">Promisiunile mari din piață costă bani reali.</span></h2></div>
-          <div className="ga-np">
-            {NOPROMISE.map(([p, a]) => <article key={p}><q>{p.replace(/[„”]/g, "")}</q><p>{a}</p></article>)}
+        <section className="ga-sec ga-red">
+          <div className="wrap">
+            <div className="ga-h rv"><div className="eyebrow">Ce nu îți promitem</div><h2>Ce nu îți promitem și de ce. <span className="dim">Promisiunile mari din piață costă bani reali.</span></h2></div>
+            <div className="ga-np">
+              {NOPROMISE.map(([p, a], i) => <article key={p} className="rv" style={{ transitionDelay: `${i * 80}ms` }}><span className="ga-ic ban"><Icon name="ban" /></span><q>{p.replace(/[„”]/g, "")}</q><p><Icon name="check" size={16} />{a}</p></article>)}
+            </div>
           </div>
         </section>
 
-        <section className="ga-sec ga-band">
+        <section className="ga-terms" aria-label="Exemple de căutări">
+          <div className="wrap ga-terms-h rv"><h2>Asta face optimizarea săptămânală. <span className="dim">Banii pleacă de pe căutările care nu vând și ajung pe cele care vând.</span></h2><p className="ga-vis-note">Exemple de căutări pentru o firmă de instalații</p></div>
+          <div className="ga-mq"><div className="ga-mq-t">{[...BLOCKED, ...BLOCKED].map((t, i) => <span key={i} className="no"><Icon name="ban" size={15} />{t}</span>)}</div></div>
+          <div className="ga-mq rev"><div className="ga-mq-t">{[...WINNING, ...WINNING].map((t, i) => <span key={i} className="yes"><Icon name="check" size={15} />{t}</span>)}</div></div>
+        </section>
+
+        <section className="ga-sec ga-light">
           <div className="wrap">
-            <div className="ga-h"><div className="eyebrow">Metoda</div><h2>Analiză, implementare, campanii, analiză. <span className="dim">Și din nou, în fiecare săptămână.</span></h2></div>
+            <div className="ga-h rv"><div className="eyebrow">Metoda</div><h2>Analiză, implementare, campanii, analiză. <span className="dim">Și din nou, în fiecare săptămână.</span></h2></div>
             <div className="ga-steps">
               {STEPS.map(([t, s, items], i) => (
-                <article key={t}><span className="ga-n">{i + 1}</span><h3>{t}</h3><p className="ga-sub">{s}</p><ul>{items.map((x) => <li key={x}>{x}</li>)}</ul></article>
+                <article key={t} className="rv" style={{ transitionDelay: `${i * 90}ms` }}><div className="ga-st-h"><span className="ga-ic"><Icon name={STEP_IC[i]} /></span><span className="ga-n">0{i + 1}</span></div><h3>{t}</h3><p className="ga-sub">{s}</p><ul>{items.map((x) => <li key={x}>{x}</li>)}</ul></article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="ga-sec wrap">
-          <div className="ga-h"><div className="eyebrow">Primele 30 de zile</div><h2>Știi din prima zi ce urmează. <span className="dim">Și când.</span></h2></div>
-          <ol className="ga-tl">
-            {MONTH.map(([d, t, p], i) => <li key={d} className={i === MONTH.length - 1 ? "on" : undefined}><span>{d}</span><b>{t}</b><p>{p}</p></li>)}
-          </ol>
+        <section className="ga-sec ga-dots">
+          <div className="wrap">
+            <div className="ga-h rv"><div className="eyebrow">Primele 30 de zile</div><h2>Știi din prima zi ce urmează. <span className="dim">Și când.</span></h2></div>
+            <ol className="ga-tl">
+              {MONTH.map(([d, t, p], i) => <li key={d} className={`rv${i === MONTH.length - 1 ? " on" : ""}`} style={{ transitionDelay: `${i * 90}ms` }}><i aria-hidden="true" /><span>{d}</span><b>{t}</b><p>{p}</p></li>)}
+            </ol>
+          </div>
         </section>
 
         <section className="ga-sec ga-band">
           <div className="wrap">
-            <div className="ga-h"><div className="eyebrow">Campanii</div><h2>Tipul de campanie potrivit, la momentul potrivit. <span className="dim">Nu toate deodată.</span></h2></div>
+            <div className="ga-h rv"><div className="eyebrow">Campanii</div><h2>Tipul de campanie potrivit, la momentul potrivit. <span className="dim">Nu toate deodată.</span></h2></div>
             <div className="ga-types">
-              {TYPES.map(([t, w, p]) => <article key={t}><h3>{t}</h3><p className="ga-sub">{w}</p><p>{p}</p></article>)}
+              {TYPES.map(([t, w, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={TYPE_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><p>{p}</p></article>)}
             </div>
           </div>
         </section>
 
-        <section className="ga-sec wrap" id="preturi">
-          <div className="ga-h"><div className="eyebrow">Prețuri</div><h2>Preț fix pe lună. <span className="dim">Fără procent din bugetul de reclame.</span></h2></div>
-          <div className="ga-plans">
-            <article className="ga-plan">
-              <h3>Campanie</h3>
-              <p className="ga-sub">Pentru un singur obiectiv clar</p>
-              <div className="ga-price"><b>{lei(ADS.campaign)}</b><span>pe lună, pe campanie</span></div>
-              <ul>
-                <li>O campanie, de orice tip</li>
-                <li>Analiză, implementare și optimizare săptămânală</li>
-                <li>Raport săptămânal și lunar</li>
-                <li>Configurare analitică și setări tehnice: {lei(ADS.setup)}, o singură dată</li>
-              </ul>
-              <a href="#programare" className="btn btn-ghost"><span className="ic"><Arrow /></span>Discutăm campania</a>
-            </article>
-            <article className="ga-plan hot">
-              <span className="pill acc"><span className="d" />Recomandat</span>
-              <h3>Abonament Google Ads</h3>
-              <p className="ga-sub">Pentru un cont complet</p>
-              <div className="ga-price"><b>{lei(ADS.bundle)}</b><span>pe lună, până la {ADS.campaignsInBundle} campanii</span></div>
-              <ul>
-                <li>Până la {ADS.campaignsInBundle} campanii: Search, Performance Max, remarketing și altele</li>
-                <li><span><strong>Configurarea tehnică inclusă</strong> (economisești {lei(ADS.setup)})</span></li>
-                <li>Verificare zilnică în primele 14 zile, apoi optimizare săptămânală</li>
-                <li>Raport săptămânal, lunar, dashboard live și revizuire trimestrială</li>
-                <li>Cu {lei(save3)} pe lună mai puțin decât 3 campanii separate</li>
-              </ul>
-              <a href="#programare" className="btn btn-accent"><span className="ic"><Arrow /></span>Programează o discuție</a>
-            </article>
+        <section className="ga-sec ga-glowsec" id="preturi">
+          <div className="wrap">
+            <div className="ga-h rv"><div className="eyebrow">Prețuri</div><h2>Preț fix pe lună. <span className="dim">Fără procent din bugetul de reclame.</span></h2></div>
+            <div className="ga-plans">
+              <article className="ga-plan rv">
+                <span className="ga-ic"><Icon name="target" /></span>
+                <h3>Campanie</h3>
+                <p className="ga-sub">Pentru un singur obiectiv clar</p>
+                <div className="ga-price"><b>{lei(ADS.campaign)}</b><span>pe lună, pe campanie</span></div>
+                <ul>
+                  <li>O campanie, de orice tip</li>
+                  <li>Analiză, implementare și optimizare săptămânală</li>
+                  <li>Raport săptămânal și lunar</li>
+                  <li>Configurare analitică și setări tehnice: {lei(ADS.setup)}, o singură dată</li>
+                </ul>
+                <a href="#programare" className="btn btn-ghost"><span className="ic"><Arrow /></span>Discutăm campania</a>
+              </article>
+              <article className="ga-plan hot rv" style={{ transitionDelay: "100ms" }}>
+                <span className="pill acc"><span className="d" />Recomandat</span>
+                <h3>Abonament Google Ads</h3>
+                <p className="ga-sub">Pentru un cont complet</p>
+                <div className="ga-price"><b>{lei(ADS.bundle)}</b><span>pe lună, până la {ADS.campaignsInBundle} campanii</span></div>
+                <ul>
+                  <li>Până la {ADS.campaignsInBundle} campanii: Search, Performance Max, remarketing și altele</li>
+                  <li><span><strong>Configurarea tehnică inclusă</strong> (economisești {lei(ADS.setup)})</span></li>
+                  <li>Verificare zilnică în primele 14 zile, apoi optimizare săptămânală</li>
+                  <li>Raport săptămânal, lunar, dashboard live și revizuire trimestrială</li>
+                  <li>Cu {lei(save3)} pe lună mai puțin decât 3 campanii separate</li>
+                </ul>
+                <a href="#programare" className="btn btn-accent"><span className="ic"><Arrow /></span>Programează o discuție</a>
+              </article>
+            </div>
+            <ul className="ga-notes rv">
+              <li><Icon name="cal" size={16} />Perioadă minimă de {ADS.minMonths} luni, ca să avem date reale pentru optimizare. Apoi renunți lunar.</li>
+              <li><Icon name="coin" size={16} />Bugetul de reclame se plătește direct la Google, cu cardul firmei. Nu luăm procent din el.</li>
+              <li><Icon name="link" size={16} />Clienții cu website LUNAR au {Math.round(ADS.lunarOff * 100)}% reducere: {lei(ADS.bundle * (1 - ADS.lunarOff))} pe lună la abonament.</li>
+              <li><Icon name="file" size={16} />Prețuri finale, fără TVA adăugat. Factură pe firmă pentru fiecare plată.</li>
+            </ul>
           </div>
-          <ul className="ga-notes">
-            <li>Perioadă minimă de {ADS.minMonths} luni, ca să avem date reale pentru optimizare. Apoi renunți lunar.</li>
-            <li>Bugetul de reclame se plătește direct la Google, cu cardul firmei. Nu luăm procent din el.</li>
-            <li>Clienții cu website LUNAR au {Math.round(ADS.lunarOff * 100)}% reducere: {lei(ADS.bundle * (1 - ADS.lunarOff))} pe lună la abonament.</li>
-            <li>Prețuri finale, fără TVA adăugat. Factură pe firmă pentru fiecare plată.</li>
-          </ul>
         </section>
 
         <section className="ga-sec ga-band">
           <div className="wrap">
-            <div className="ga-h"><div className="eyebrow">Raportări</div><h2>Rapoarte care spun ce am făcut. <span className="dim">Nu doar cifre.</span></h2><p className="lede">Fiecare raport se încheie cu secțiunea „Ce am făcut și de ce”: modificările din cont, motivul lor și ce urmează.</p></div>
-            <div className="ga-rep">
-              {REPORTS.map(([t, w, items]) => <article key={t}><h3>{t}</h3><p className="ga-sub">{w}</p><ul>{items.map((x) => <li key={x}>{x}</li>)}</ul></article>)}
-            </div>
-            <figure className="ga-mock" aria-label="Exemplu de raport săptămânal">
-              <figcaption><b>Raport săptămânal</b><span>Exemplu cu cifre ilustrative</span></figcaption>
-              <div className="ga-kpis">
-                {[["Buget cheltuit", "742 lei"], ["Cereri și apeluri", "19"], ["Cost pe cerere", "39 lei"], ["Căutări blocate", "27"]].map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}
+            <div className="ga-h rv"><div className="eyebrow">Raportări</div><h2>Rapoarte care spun ce am făcut. <span className="dim">Nu doar cifre.</span></h2><p className="lede">Fiecare raport se încheie cu secțiunea „Ce am făcut și de ce”: modificările din cont, motivul lor și ce urmează.</p></div>
+            <div className="ga-rep-g">
+              <div className="ga-rep">
+                {REPORTS.map(([t, w, items], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={REP_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><ul>{items.map((x) => <li key={x}>{x}</li>)}</ul></article>)}
               </div>
-              <div className="ga-did"><b>Ce am făcut și de ce</b><ul><li>Am blocat 27 de căutări fără intenție de cumpărare („gratuit”, „cursuri”, „angajări”).</li><li>Am mutat 20% din buget pe grupul cu cel mai mic cost pe cerere.</li><li>Am pornit un test cu două titluri noi pentru anunțul principal.</li></ul></div>
-            </figure>
-          </div>
-        </section>
-
-        <section className="ga-sec wrap">
-          <div className="ga-h"><div className="eyebrow">Beneficii</div><h2>Ce primești, concret.</h2></div>
-          <div className="ga-ben">{BENEFITS.map(([t, p]) => <article key={t}><h3>{t}</h3><p>{p}</p></article>)}</div>
-        </section>
-
-        <section className="ga-sec ga-band">
-          <div className="wrap ga-fit">
-            <div><h2>Pentru cine e. <span className="dim">Și pentru cine nu.</span></h2><p className="lede">Îți spunem direct dacă Google Ads nu are sens pentru afacerea ta. E mai ieftin pentru amândoi.</p></div>
-            <div className="ga-yn">
-              <article className="y"><h3>Merge bine dacă</h3><ul>{FIT.map((x) => <li key={x}>{x}</li>)}</ul></article>
-              <article className="n"><h3>Nu e momentul dacă</h3><ul>{NOFIT.map((x) => <li key={x}>{x}</li>)}</ul></article>
+              <figure className="ga-mock rv" aria-label="Exemplu de raport săptămânal">
+                <figcaption><b>Raport săptămânal · săptămâna 8</b><span>Exemplu cu cifre ilustrative</span></figcaption>
+                <div className="ga-kpis">
+                  {[["Buget cheltuit", "742 lei"], ["Cereri și apeluri", "19"], ["Cost pe cerere", "39 lei"], ["Căutări blocate", "27"]].map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}
+                </div>
+                <div className="ga-bars" aria-label="Costul pe cerere pe săptămâni">
+                  {WEEKS.map((v, i) => <div key={i}><i style={{ height: `${v}%`, transitionDelay: `${i * 70}ms` }} /><span>S{i + 1}</span></div>)}
+                </div>
+                <div className="ga-did"><b>Ce am făcut și de ce</b><ul><li>Am blocat 27 de căutări fără intenție de cumpărare („gratuit”, „cursuri”, „angajări”).</li><li>Am mutat 20% din buget pe grupul cu cel mai mic cost pe cerere.</li><li>Am pornit un test cu două titluri noi pentru anunțul principal.</li></ul></div>
+              </figure>
             </div>
-          </div>
-        </section>
-
-        <section className="ga-sec wrap">
-          <div className="ga-h"><div className="eyebrow">Înainte de reclame</div><h2>Reclamele aduc oameni. <span className="dim">Site-ul îi transformă în clienți.</span></h2></div>
-          <div className="ga-ben ga-ben4">{BEFORE.map(([t, p]) => <article key={t}><h3>{t}</h3><p>{p}</p></article>)}</div>
-          <p className="ga-more">Nu știi cum stă site-ul tău? <Link className="inl" href="/audit">Fă auditul gratuit</Link> sau vezi cum arată un <Link className="inl" href="/">website LUNAR</Link>, construit pentru cereri.</p>
-        </section>
-
-        <section className="ga-sec ga-band">
-          <div className="wrap">
-            <div className="ga-h"><div className="eyebrow">Obiecții</div><h2>Ce ne întreabă firmele înainte să înceapă. <span className="dim">Răspunsuri directe.</span></h2></div>
-            <div className="ga-obj">{OBJ.map(([q, a]) => <article key={q}><q>{q}</q><p>{a}</p></article>)}</div>
           </div>
         </section>
 
         <section className="ga-sec">
+          <div className="wrap">
+            <div className="ga-h rv"><div className="eyebrow">Beneficii</div><h2>Ce primești, concret.</h2></div>
+            <div className="ga-ben">{BENEFITS.map(([t, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${(i % 3) * 80}ms` }}><span className="ga-ic"><Icon name={BEN_IC[i]} /></span><h3>{t}</h3><p>{p}</p></article>)}</div>
+          </div>
+        </section>
+
+        <section className="ga-sec ga-band">
+          <div className="wrap ga-fit">
+            <div className="rv"><h2>Pentru cine e. <span className="dim">Și pentru cine nu.</span></h2><p className="lede">Îți spunem direct dacă Google Ads nu are sens pentru afacerea ta. E mai ieftin pentru amândoi.</p></div>
+            <div className="ga-yn">
+              <article className="y rv"><h3><span className="ga-ic ok"><Icon name="check" /></span>Merge bine dacă</h3><ul>{FIT.map((x) => <li key={x}>{x}</li>)}</ul></article>
+              <article className="n rv" style={{ transitionDelay: "100ms" }}><h3><span className="ga-ic ban"><Icon name="x" /></span>Nu e momentul dacă</h3><ul>{NOFIT.map((x) => <li key={x}>{x}</li>)}</ul></article>
+            </div>
+          </div>
+        </section>
+
+        <section className="ga-sec">
+          <div className="wrap">
+            <div className="ga-h rv"><div className="eyebrow">Înainte de reclame</div><h2>Reclamele aduc oameni. <span className="dim">Site-ul îi transformă în clienți.</span></h2></div>
+            <div className="ga-before">
+              <div className="ga-phone rv" aria-hidden="true"><div className="ga-phone-s"><img src="/portfolio/as-dental-thumb.webp" alt="" width={800} height={500} loading="lazy" /><div className="ga-phone-cta"><span>Sună acum</span><span>WhatsApp</span></div></div></div>
+              <div className="ga-ben ga-ben2">{BEFORE.map(([t, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 80}ms` }}><span className="ga-ic"><Icon name={BEF_IC[i]} /></span><h3>{t}</h3><p>{p}</p></article>)}</div>
+            </div>
+            <p className="ga-more rv">Nu știi cum stă site-ul tău? <Link className="inl" href="/audit">Fă auditul gratuit</Link> sau vezi cum arată un <Link className="inl" href="/">website LUNAR</Link>, construit pentru cereri.</p>
+          </div>
+        </section>
+
+        <section className="ga-sec ga-band">
+          <div className="wrap">
+            <div className="ga-h rv"><div className="eyebrow">Obiecții</div><h2>Ce ne întreabă firmele înainte să înceapă. <span className="dim">Răspunsuri directe.</span></h2></div>
+            <div className="ga-obj">{OBJ.map(([q, a], i) => <article key={q} className="rv" style={{ transitionDelay: `${(i % 2) * 80}ms` }}><q>{q}</q><p>{a}</p></article>)}</div>
+          </div>
+        </section>
+
+        <section className="ga-sec ga-glowsec">
           <div className="wrap ga-combo">
-            <div><div className="eyebrow">Website + Google Ads</div><h2>Site și reclame, de la aceeași echipă. <span className="dim">Cu {Math.round(ADS.lunarOff * 100)}% reducere la Google Ads.</span></h2></div>
-            <div><p className="lede">Când site-ul și campaniile sunt făcute de aceeași echipă, nu mai există „problema e la ei”. Dacă pagina pierde cereri, o reparăm direct, din îmbunătățirile lunare incluse în abonamentul de website.</p><Link href="/" className="btn btn-ghost"><span className="ic"><Arrow /></span>Vezi abonamentele de website</Link></div>
+            <div className="rv"><div className="eyebrow">Website + Google Ads</div><h2>Site și reclame, de la aceeași echipă. <span className="dim">Cu {Math.round(ADS.lunarOff * 100)}% reducere la Google Ads.</span></h2><p className="lede">Când site-ul și campaniile sunt făcute de aceeași echipă, nu mai există „problema e la ei”. Dacă pagina pierde cereri, o reparăm direct, din îmbunătățirile lunare incluse în abonamentul de website.</p><Link href="/" className="btn btn-ghost"><span className="ic"><Arrow /></span>Vezi abonamentele de website</Link></div>
+            <div className="ga-stack rv" aria-label="Site-uri construite de LUNAR">
+              {[["jona-clinic", "Jona Clinic"], ["identical-lab", "iDentical Lab"], ["dinamo", "Dinamo București"]].map(([s, n]) => (
+                <figure key={s}><div className="ga-brw"><i /><i /><i /></div><img src={`/portfolio/${s}-thumb.webp`} alt={`Site-ul ${n}, realizat de LUNAR`} width={800} height={500} loading="lazy" /></figure>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="ga-sec ga-band">
           <div className="wrap ga-faq">
-            <div><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări despre Google Ads.</h2></div>
+            <div className="rv"><div className="eyebrow">Întrebări frecvente</div><h2>Întrebări despre Google Ads.</h2></div>
             <div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
           </div>
         </section>
 
         <section className="ga-cal" id="programare">
           <div className="wrap">
-            <div className="ga-cal-t">
+            <div className="ga-cal-t rv">
               <div className="eyebrow">Programare</div>
               <h2>Programează o discuție despre Google Ads.</h2>
               <p>Alegi ora care îți convine și primești invitația cu linkul de întâlnire pe email.</p>
