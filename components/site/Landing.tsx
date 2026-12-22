@@ -385,7 +385,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="sec faq-wrap" id="intrebari" style={{ paddingTop: 96 }}>
+      <section className="sec faq-wrap" id="intrebari" style={{ paddingTop: 100 }}>
         <div className="wrap">
           <div className="sec-head"><div><div className="eyebrow">Întrebări</div><h2 style={{ marginTop: 20 }}>Răspunsuri clare. <span className="dim">Înainte să semnezi.</span></h2></div></div>
           <div className="faq">

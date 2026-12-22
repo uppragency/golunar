@@ -2,7 +2,10 @@
 
 export const TZ = "Europe/Bucharest";
 export const DURATION_MIN = 20;
-export const STEP_MIN = 30;
+/** Pauză obligatorie după fiecare discuție. */
+export const BUFFER_MIN = 10;
+/** Sloturile pornesc la fiecare 30 de minute: 20 de minute discuție + 10 minute pauză. */
+export const STEP_MIN = DURATION_MIN + BUFFER_MIN;
 export const MIN_NOTICE_MIN = 180;
 export const MAX_DAYS = 14;
 
@@ -65,6 +68,13 @@ export function daySlots(day: string) {
   return out;
 }
 
+/** Un slot e ocupat dacă se suprapune cu o discuție existentă sau cu pauza de 10 minute de după ea (și invers). */
+const GAP_MS = (DURATION_MIN + BUFFER_MIN) * 60000;
+function clashes(t: number, busy: Set<number>) {
+  for (const b of busy) if (Math.abs(t - b) < GAP_MS) return true;
+  return false;
+}
+
 /** Sloturile libere în fereastra permisă, grupate pe zile. */
 export function availability(busy: Set<number>, now = new Date()) {
   const first = localDay(now);
@@ -72,7 +82,7 @@ export function availability(busy: Set<number>, now = new Date()) {
   const out: Record<string, string[]> = {};
   for (let i = 0; i <= MAX_DAYS; i++) {
     const day = addDays(first, i);
-    const free = daySlots(day).filter((s) => s.getTime() >= minStart && !busy.has(s.getTime())).map((s) => s.toISOString());
+    const free = daySlots(day).filter((s) => s.getTime() >= minStart && !clashes(s.getTime(), busy)).map((s) => s.toISOString());
     if (free.length) out[day] = free;
   }
   return out;
