@@ -91,7 +91,7 @@ const OBJ: [string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["Cât costă serviciile de email marketing?", `Avem 3 abonamente lunare: Start, ${lei(EM_PLANS[0].price)} pe lună, cu 3 campanii pe săptămână; Creștere, ${lei(EM_PLANS[1].price)} pe lună, cu 3 campanii pe săptămână și 3 automatizări; Complet, ${lei(EM_PLANS[2].price)} pe lună, cu până la 5 campanii pe săptămână, toate automatizările și segmentare avansată.`],
+  ["Cât costă serviciile de email marketing?", `Avem 3 abonamente lunare: Start, ${lei(EM_PLANS[0].price)} pe lună, cu 3 campanii pe săptămână; Creștere, ${lei(EM_PLANS[1].price)} pe lună, cu 3 campanii pe săptămână și 3 automatizări; Complet, ${lei(EM_PLANS[2].price)} pe lună, cu până la 5 campanii pe săptămână, toate automatizările și segmentare avansată. Clienții cu website LUNAR au ${Math.round(EM.lunarOff * 100)}% reducere.`],
   ["Ce platformă de email folosiți?", "Lucrăm cel mai des în theMarketer, care se leagă direct de magazinul online pentru comenzi, produse și coș abandonat. Dacă folosești deja altă platformă, discutăm în prima discuție dacă are sens să rămâi pe ea."],
   ["Cine plătește platforma de email?", "Tu, direct la platformă. Contul rămâne pe firma ta, cu toate contactele și istoricul, chiar dacă nu mai lucrăm împreună."],
   ["Ce rezultate pot aștepta?", "Depinde de mărimea listei, de produse și de cât de des cumpără clienții. Nu promitem cifre fixe. În conturile pe care le administrăm, emailul a adus în 2026 peste 80.000 de lei din comenzi atribuite, în 3 magazine."],
@@ -236,7 +236,7 @@ export default function EmailMarketingPage() {
                 <div className="ga-csc-k"><div><b><CountUp value="12.506 lei" /></b><span>din automatizări</span></div><div><b><CountUp value="14,04%" /></b><span>comenzi din clicuri</span></div><div><b><CountUp value="52" /></b><span>comenzi din email</span></div></div>
               </article>
             </div>
-            <div className="em-shots-h rv"><h3>Direct din raportarea theMarketer.</h3><p>Capturi nemodificate din conturile pe care le administrăm. Conversia e calculată din clicuri, ca în platformă.</p></div>
+            <div className="em-shots-h rv"><h3>Direct din raportarea theMarketer.</h3><p>Capturi nemodificate din conturile pe care le administrăm. Conversia e calculată din clicuri, ca în platformă.</p><span className="em-zero"><Icon name="check" size={15} />Toți clienții de mai jos au pornit de la 0 lei din email marketing</span></div>
             <div className="em-shots">
               {SHOTS.map((x, i) => (
                 <figure key={x.src} className="em-shot rv" style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
@@ -305,6 +305,7 @@ export default function EmailMarketingPage() {
             <ul className="ga-notes rv">
               <li><Icon name="cal" size={16} /><span>{hl(`Perioadă minimă de ${EM.minMonths} luni, ca automatizările și segmentele să strângă date. Apoi renunți lunar.`)}</span></li>
               <li><Icon name="key" size={16} /><span>Platforma de email o plătești direct. Contul, lista și istoricul rămân ale tale. Suntem <a className="inl" href={TM_INVITE} target="_blank" rel="sponsored noopener">partener certificat theMarketer</a>.</span></li>
+              <li><Icon name="link" size={16} />Clienții cu website LUNAR au {Math.round(EM.lunarOff * 100)}% reducere la orice abonament: Start ajunge la {lei(EM_PLANS[0].price * (1 - EM.lunarOff))} pe lună.</li>
               <li><Icon name="file" size={16} />Prețuri finale, fără TVA adăugat. Factură pe firmă pentru fiecare plată.</li>
             </ul>
           </div>

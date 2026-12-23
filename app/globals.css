@@ -2490,3 +2490,4 @@ b>.cu,strong>.cu{display:inline!important;font:inherit!important;color:inherit!i
 .ga article .em-flow li::before{content:none}
 .ga article .em-flow li+li::after{content:"→";position:absolute;left:-12px;top:13px;color:var(--mute2)}
 .em-does article h3+p{margin-top:8px}
+.em-zero{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 16px;border-radius:999px;background:rgba(61,214,140,.08);border:1px solid rgba(61,214,140,.3);color:var(--ok);font-size:13px;font-family:var(--mono,monospace)}

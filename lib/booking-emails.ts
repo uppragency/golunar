@@ -42,7 +42,7 @@ const lei = (n: number) => `${n.toLocaleString("ro-RO")} lei`;
 const emPriceTable = () =>
   `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border:1px solid #3A2418;border-radius:18px;background:#1A1310">${EM_PLANS.map((pl) =>
     `<tr><td style="padding:18px 20px;border-bottom:1px solid #2A1F19">${pl.hot ? `<p style="margin:0;font-size:13px;color:#FF7A45">Recomandat</p>` : ""}<p style="margin:4px 0 0;font-size:16px;color:#F5F5F6;font-weight:600">${pl.name} · ${lei(pl.price)} pe lună</p><p style="margin:4px 0 0;font-size:14px;color:#C4C4CA">${esc(pl.items.slice(0, 3).join(". "))}.</p></td></tr>`).join("")}
-<tr><td style="padding:14px 20px"><p style="margin:0;font-size:13px;color:#8C8C93">Perioadă minimă ${EM.minMonths} luni, apoi renunți lunar. Platforma de email o plătești direct, contul rămâne al tău. Prețuri finale, fără TVA adăugat.</p></td></tr></table>`;
+<tr><td style="padding:14px 20px"><p style="margin:0;font-size:13px;color:#8C8C93">Perioadă minimă ${EM.minMonths} luni, apoi renunți lunar. Platforma de email o plătești direct, contul rămâne al tău. Clienții cu website LUNAR au 10% reducere. Prețuri finale, fără TVA adăugat.</p></td></tr></table>`;
 
 const contactBlock = (campaign: string, page: "ads" | "em" = "ads") => {
   const items: [string, string][] = [];

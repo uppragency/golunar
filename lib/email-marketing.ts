@@ -1,5 +1,5 @@
 /** Prețurile serviciului de email marketing (pagina /servicii-email-marketing și emailurile după discuție). */
-export const EM = { minMonths: 3, from: 999 } as const;
+export const EM = { minMonths: 3, from: 999, lunarOff: 0.1 } as const;
 export const EM_PATH = "/servicii-email-marketing";
 
 export type EmPlan = { id: string; name: string; sub: string; price: number; per: string; hot?: boolean; items: string[] };
