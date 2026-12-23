@@ -305,7 +305,7 @@ export default function EmailMarketingPage() {
             <ul className="ga-notes rv">
               <li><Icon name="cal" size={16} /><span>{hl(`Perioadă minimă de ${EM.minMonths} luni, ca automatizările și segmentele să strângă date. Apoi renunți lunar.`)}</span></li>
               <li><Icon name="key" size={16} /><span>Platforma de email o plătești direct. Contul, lista și istoricul rămân ale tale. Suntem <a className="inl" href={TM_INVITE} target="_blank" rel="sponsored noopener">partener certificat theMarketer</a>.</span></li>
-              <li><Icon name="link" size={16} />Clienții cu website LUNAR au {Math.round(EM.lunarOff * 100)}% reducere la orice abonament: Start ajunge la {lei(EM_PLANS[0].price * (1 - EM.lunarOff))} pe lună.</li>
+              <li><Icon name="link" size={16} />Clienții cu website LUNAR au {Math.round(EM.lunarOff * 100)}% reducere la orice abonament: Start ajunge la {(EM_PLANS[0].price * (1 - EM.lunarOff)).toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei pe lună.</li>
               <li><Icon name="file" size={16} />Prețuri finale, fără TVA adăugat. Factură pe firmă pentru fiecare plată.</li>
             </ul>
           </div>
