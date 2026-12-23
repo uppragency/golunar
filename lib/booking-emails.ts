@@ -1,7 +1,7 @@
 import "server-only";
 import { SITE_URL } from "@/lib/env";
 import { layout, esc } from "@/lib/email";
-import { EM, EM_PATH } from "@/lib/email-marketing";
+import { EM, EM_PLANS, EM_PATH } from "@/lib/email-marketing";
 import { SERVICES, fmtDayYear, fmtTime, fmtWhen, googleCalUrl, type Service } from "@/lib/booking";
 
 export { MEET_URL, PHONE, WHATSAPP, telUrl, waUrl } from "@/lib/booking-contact";
@@ -40,10 +40,9 @@ const priceTable = () =>
 
 const lei = (n: number) => `${n.toLocaleString("ro-RO")} lei`;
 const emPriceTable = () =>
-  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border:1px solid #3A2418;border-radius:18px;background:#1A1310">
-<tr><td style="padding:18px 20px;border-bottom:1px solid #2A1F19"><p style="margin:0;font-size:13px;color:#FF7A45">Recomandat</p><p style="margin:4px 0 0;font-size:16px;color:#F5F5F6;font-weight:600">Abonament email marketing · ${lei(EM.bundle)} pe lună</p><p style="margin:4px 0 0;font-size:14px;color:#C4C4CA">${EM.campaignsInBundle} campanii pe lună, automatizările configurate și administrate (economisești ${lei(EM.setup)}), segmentare, raport lunar cu venitul din email.</p></td></tr>
-<tr><td style="padding:18px 20px;border-bottom:1px solid #2A1F19"><p style="margin:0;font-size:16px;color:#F5F5F6;font-weight:600">Campanie separată · ${lei(EM.campaign)} pe campanie</p><p style="margin:4px 0 0;font-size:14px;color:#C4C4CA">Text, design și trimitere pentru o campanie. Automatizările, la cerere: ${lei(EM.setup)} o singură dată.</p></td></tr>
-<tr><td style="padding:14px 20px"><p style="margin:0;font-size:13px;color:#8C8C93">Perioadă minimă ${EM.minMonths} luni la abonament, apoi renunți lunar. Platforma de email o plătești direct, contul rămâne al tău. Prețuri finale, fără TVA adăugat.</p></td></tr></table>`;
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border:1px solid #3A2418;border-radius:18px;background:#1A1310">${EM_PLANS.map((pl) =>
+    `<tr><td style="padding:18px 20px;border-bottom:1px solid #2A1F19">${pl.hot ? `<p style="margin:0;font-size:13px;color:#FF7A45">Recomandat</p>` : ""}<p style="margin:4px 0 0;font-size:16px;color:#F5F5F6;font-weight:600">${pl.name} · ${lei(pl.price)} pe lună</p><p style="margin:4px 0 0;font-size:14px;color:#C4C4CA">${esc(pl.items.slice(0, 3).join(". "))}.</p></td></tr>`).join("")}
+<tr><td style="padding:14px 20px"><p style="margin:0;font-size:13px;color:#8C8C93">Perioadă minimă ${EM.minMonths} luni, apoi renunți lunar. Platforma de email o plătești direct, contul rămâne al tău. Prețuri finale, fără TVA adăugat.</p></td></tr></table>`;
 
 const contactBlock = (campaign: string, page: "ads" | "em" = "ads") => {
   const items: [string, string][] = [];
@@ -208,6 +207,6 @@ function emFollow(kind: "post" | "n1" | "n2" | "n3" | "n4", hi: string, name: st
     case "n4":
       return { subject: "Ultimul nostru mesaj despre email marketing", html: layout({ preheader: "Nu mai insistăm, dar ușa rămâne deschisă.", eyebrow: "Ultimul mesaj", title: "Nu mai insistăm.", titleDim: "Dar ușa rămâne deschisă.",
         body: p(hi) + p("Acesta e ultimul email din partea noastră despre email marketing. Înțelegem dacă momentul nu e potrivit acum.") +
-          p(`Când vrei să pornim, ne scrii sau ne suni. Prețurile rămân aceleași: ${lei(EM.campaign)} pe campanie sau ${lei(EM.bundle)} pe lună pentru abonament.`) + contactBlock("em-n4", "em"), foot }) };
+          p(`Când vrei să pornim, ne scrii sau ne suni. Prețurile rămân aceleași: de la ${lei(EM_PLANS[0].price)} pe lună, cu 12 campanii.`) + contactBlock("em-n4", "em"), foot }) };
   }
 }

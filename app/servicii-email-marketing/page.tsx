@@ -19,10 +19,10 @@ import { hl, rich } from "@/components/site/ga/hl";
 import { JsonLd, ORG_ID } from "@/lib/seo";
 import { faqLd } from "@/lib/tool-page";
 import { SITE_URL } from "@/lib/env";
-import { EM, EM_PATH as PATH } from "@/lib/email-marketing";
+import { EM, EM_PLANS, EM_PATH as PATH } from "@/lib/email-marketing";
 
 const lei = (n: number) => `${n.toLocaleString("ro-RO", { maximumFractionDigits: 2 })} lei`;
-const DESC = `Email marketing administrat pentru magazine online: automatizări care vând singure, campanii lunare și raport cu venitul din email. De la ${EM.campaign} lei pe campanie.`;
+const DESC = `Email marketing administrat pentru magazine online: automatizări care vând singure, campanii lunare și raport cu venitul din email. De la ${EM.from} lei pe lună.`;
 
 export const metadata: Metadata = {
   title: { absolute: `Servicii email marketing pentru magazine online | LUNAR` },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const STEPS: [string, string, string[]][] = [
   ["Verificăm", "Înainte de primul email", ["Livrabilitatea: SPF, DKIM, DMARC și reputația domeniului", "Lista: contacte inactive, duplicate și adrese invalide", "Ce ai trimis până acum și ce a vândut", "Legătura cu magazinul: comenzi, produse, coș"]],
   ["Automatizăm", "Emailurile care vând singure", ["Bun venit pentru abonații noi", "Coș abandonat și produs vizualizat", "Cross-sell după comandă", "Reactivarea clienților inactivi"]],
-  ["Trimitem", "Calendar lunar de campanii", [`${EM.campaignsInBundle} campanii pe lună, pe sezon și ofertă`, "Segmente: clienți noi, fideli, inactivi", "Design responsive, pe brandul tău", "Teste A/B pe subiect și pe ora de trimitere"]],
+  ["Trimitem", "Calendar lunar de campanii", ["Între 3 și 5 campanii pe săptămână, pe sezon și ofertă", "Segmente: clienți noi, fideli, inactivi", "Design responsive, pe brandul tău", "Teste A/B pe subiect și pe ora de trimitere"]],
   ["Măsurăm", "Comenzi, nu doar deschideri", ["Venitul și comenzile din fiecare email", "Ce subiecte și oferte vând", "Dezabonări și reclamații sub control", "Raport lunar și planul pe luna următoare"]],
 ];
 const STEP_IC: IconName[] = ["shield", "repeat", "mail", "chart"];
@@ -50,19 +50,33 @@ const DOES: [string, string, string][] = [
 ];
 const DOES_IC: IconName[] = ["repeat", "mail", "layers", "grid", "target", "shield"];
 
-const PERIODS: [string, string, string, string, string, string][] = [
-  ["Mai – iulie 2025", "62.299", "730", "94", "18.992 lei", "12,88%"],
-  ["Ianuarie – martie 2026", "181.171", "1.135", "70", "17.489 lei", "6,17%"],
-  ["Aprilie – iunie 2026", "174.114", "1.121", "71", "18.369 lei", "6,33%"],
-  ["Mai 2026", "46.855", "205", "29", "7.173 lei", "14,15%"],
-  ["Campaniile unui magazin, toată perioada", "235.467", "4.852", "313", "61.132 lei", "6,45%"],
+const TM_INVITE = "https://api.themarketer.com/invite/upprmarketing";
+
+/** Capturi din raportarea theMarketer, nemodificate (furnizate de Andrei). */
+const SHOTS: { src: string; h: number; t: string; cvr: string; ord: string; rev: string }[] = [
+  { src: "tm-campanie-completa", h: 89, t: "Newsletter, toată perioada campaniilor", cvr: "6,45%", ord: "313", rev: "61.131,51 lei" },
+  { src: "tm-mai-iulie-2025", h: 132, t: "Newsletter, 1 mai – 18 iulie 2025", cvr: "12,88%", ord: "94", rev: "18.992,10 lei" },
+  { src: "tm-mai-2026", h: 128, t: "Newsletter, mai 2026", cvr: "14,15%", ord: "29", rev: "7.172,80 lei" },
+  { src: "tm-aprilie-2026", h: 130, t: "Newsletter, aprilie 2026", cvr: "4,42%", ord: "33", rev: "8.516,85 lei" },
+  { src: "tm-t1-2026", h: 127, t: "Newsletter, ianuarie – martie 2026", cvr: "6,17%", ord: "70", rev: "17.489,10 lei" },
+  { src: "tm-t2-2026", h: 133, t: "Newsletter, aprilie – iunie 2026", cvr: "6,33%", ord: "71", rev: "18.369,30 lei" },
+];
+
+const DOES_TAGS: string[][] = [["Bun venit", "Coș abandonat", "Reactivare", "Cross-sell"], ["Calendar lunar", "Teste A/B", "Oferte de sezon"], ["RFM", "Clienți fideli", "Inactivi"], ["Responsive", "Texte", "Verificare înainte de trimitere"], ["Popup", "La ieșire", "În pagină"], ["SPF", "DKIM", "DMARC", "Listă curată"]];
+
+const STACK: [string, string, IconName, string[]][] = [
+  ["Recomandări de produse", "Produse potrivite fiecărui client, în emailuri și pe site, după ce a văzut și a cumpărat, nu după lista de bestsellere.", "grid", ["Cross-sell", "Personalizare", "Coș mai mare"]],
+  ["Program de loialitate", "Puncte sau niveluri care transformă cumpărătorii de o dată în clienți care revin, configurat și administrat în theMarketer.", "key", ["Puncte", "Niveluri", "Comenzi repetate"]],
+  ["Program de recomandare", "Clienții tăi aduc clienți noi, cu reducere pentru amândoi. Cost aproape zero pe client nou.", "refresh", ["Recompensă dublă", "Fără buget de reclame", "Clienți noi"]],
+  ["Launcher", "Un singur widget pe site pentru abonare, puncte de loialitate, recomandări și recenzii, ca uneltele să nu se bată pe același colț de ecran.", "layers", ["Un widget", "Abonare pe site", "Recenzii"]],
+  ["Notificări push", "Al treilea canal, lângă email și SMS: mesaje scurte în browser, fără inbox și fără număr de telefon.", "bolt", ["Web push", "În timp real", "Reactivare"]],
 ];
 
 const MONTH: [string, string, string][] = [
-  ["Săptămâna 1", "Verificare", "Livrabilitate, curățarea listei, legătura cu magazinul și segmentele de bază."],
-  ["Săptămâna 2", "Automatizări", "Bun venit, coș abandonat și produs vizualizat pornesc primele."],
-  ["Săptămânile 3–4", "Primele campanii", "Primele emailuri din calendar, cu teste pe subiect."],
-  ["Ziua 30", "Raport", "Comenzi și venit din email, ce am învățat și planul pe luna următoare."],
+  ["01 · Săptămâna 0", "Discuție gratuită", "Ne uităm la ce trimiți acum, găsim unde pierzi cele mai multe vânzări și îți spunem ce reparăm primul."],
+  ["02 · Săptămânile 1–2", "Configurare și integrare", "Legăm magazinul, curățăm lista, setăm SPF, DKIM, DMARC și aducem istoricul în theMarketer."],
+  ["03 · Săptămânile 2–3", "Automatizările pornesc", "Bun venit, coș abandonat și reactivare. Fiecare e testată înainte să ajungă la un client real."],
+  ["04 · Apoi, lunar", "Optimizare continuă", "Campanii, teste A/B și ajustarea automatizărilor, cu raport lunar al comenzilor din email."],
 ];
 
 const FIT = ["Ai un magazin online sau vinzi des aceluiași client", "Ai cel puțin câteva sute de abonați sau clienți cu email", "Vrei venit din oamenii care te cunosc deja, nu doar trafic nou", "Poți oferi ceva constant: produse noi, oferte, sezon"];
@@ -77,14 +91,14 @@ const OBJ: [string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["Cât costă serviciile de email marketing?", `O campanie separată costă ${lei(EM.campaign)}. Abonamentul costă ${lei(EM.bundle)} pe lună și include ${EM.campaignsInBundle} campanii, automatizările configurate și administrate și raportul lunar. Configurarea automatizărilor costă separat ${lei(EM.setup)}, o singură dată, și e inclusă în abonament.`],
+  ["Cât costă serviciile de email marketing?", `Avem 3 abonamente lunare: Start, ${lei(EM_PLANS[0].price)} pe lună, cu 3 campanii pe săptămână; Creștere, ${lei(EM_PLANS[1].price)} pe lună, cu 3 campanii pe săptămână și 3 automatizări; Complet, ${lei(EM_PLANS[2].price)} pe lună, cu până la 5 campanii pe săptămână, toate automatizările și segmentare avansată.`],
   ["Ce platformă de email folosiți?", "Lucrăm cel mai des în theMarketer, care se leagă direct de magazinul online pentru comenzi, produse și coș abandonat. Dacă folosești deja altă platformă, discutăm în prima discuție dacă are sens să rămâi pe ea."],
   ["Cine plătește platforma de email?", "Tu, direct la platformă. Contul rămâne pe firma ta, cu toate contactele și istoricul, chiar dacă nu mai lucrăm împreună."],
   ["Ce rezultate pot aștepta?", "Depinde de mărimea listei, de produse și de cât de des cumpără clienții. Nu promitem cifre fixe. În conturile pe care le administrăm, emailul a adus în 2026 peste 80.000 de lei din comenzi atribuite, în 3 magazine."],
-  ["Cât de des trimiteți emailuri?", `În abonament, ${EM.campaignsInBundle} campanii pe lună, plus automatizările, care pleacă doar când cineva face o acțiune: se abonează, lasă coșul, cumpără. Ritmul se ajustează după dezabonări și comenzi.`],
+  ["Cât de des trimiteți emailuri?", `Între 3 și 5 campanii pe săptămână, după abonament, plus automatizările, care pleacă doar când cineva face o acțiune: se abonează, lasă coșul, cumpără. Ritmul se ajustează după dezabonări și comenzi.`],
   ["Scrieți voi textele și faceți designul?", "Da. Textul, designul, segmentul, ora de trimitere și testele pe subiect sunt incluse. Tu aprobi calendarul și ofertele."],
   ["Respectă emailurile GDPR?", "Trimitem doar către contacte care au acceptat emailuri de marketing, cu link de dezabonare în fiecare email. Nu folosim liste cumpărate."],
-  ["Care e perioada minimă?", `${EM.minMonths} luni la abonament, ca automatizările să strângă date. Apoi renunți lunar. Campaniile separate nu au perioadă minimă.`],
+  ["Care e perioada minimă?", `${EM.minMonths} luni, ca automatizările și segmentele să strângă date. Apoi renunți lunar.`],
   ["Cum măsurați rezultatele?", "Prin venitul și comenzile atribuite fiecărui email și fiecărei automatizări, plus clicuri și dezabonări. Primești un raport lunar cu ce a vândut și ce schimbăm."],
 ];
 
@@ -93,10 +107,7 @@ const service = {
   "@context": "https://schema.org", "@type": "Service", "@id": `${SITE_URL}${PATH}#service`,
   name: "Servicii email marketing pentru magazine online", serviceType: "Email marketing", areaServed: { "@type": "Country", name: "România" },
   provider: { "@id": ORG_ID }, url: `${SITE_URL}${PATH}`, description: DESC,
-  offers: [
-    { "@type": "Offer", name: "Campanie de email separată", price: EM.campaign, priceCurrency: "RON", url: `${SITE_URL}${PATH}#preturi` },
-    { "@type": "Offer", name: "Abonament email marketing", price: EM.bundle, priceCurrency: "RON", url: `${SITE_URL}${PATH}#preturi`, priceSpecification: { "@type": "UnitPriceSpecification", price: EM.bundle, priceCurrency: "RON", unitText: "lună" } },
-  ],
+  offers: EM_PLANS.map((p) => ({ "@type": "Offer", name: `Email marketing ${p.name}`, price: p.price, priceCurrency: "RON", url: `${SITE_URL}${PATH}#preturi`, priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "RON", unitText: "lună" } })),
 };
 
 const Book = ({ ghost, children = "Programează discuția gratuită" }: { ghost?: boolean; children?: string }) => (
@@ -107,7 +118,6 @@ const Next = ({ text }: { text: string }) => (
 );
 
 export default function EmailMarketingPage() {
-  const perCamp = Math.round(EM.bundle / EM.campaignsInBundle);
   return (
     <div id="top" className="ga">
       <JsonLd data={[crumbs, service, faqLd(FAQ)]} />
@@ -124,6 +134,7 @@ export default function EmailMarketingPage() {
             <h1><span className="eyebrow">Servicii email marketing</span>Emailuri care aduc comenzi, nu doar deschideri.</h1>
             <p className="lede">Pornim automatizările care vând singure, trimitem campanii lunare pe segmente și îți arătăm în fiecare lună câte comenzi și cât venit a adus emailul.</p>
             <div className="ga-ctas"><Book /><a href="#preturi" className="btn btn-ghost"><span className="ic"><Arrow /></span>Vezi prețurile</a></div>
+            <a className="em-partner" href={TM_INVITE} target="_blank" rel="sponsored noopener"><img src="/partners/themarketer-certified-partner.webp" alt="theMarketer Certified Partner" width={160} height={39} /></a>
             <div className="ga-trust"><span><Icon name="key" size={16} />Lista rămâne a ta</span><span><Icon name="repeat" size={16} />Automatizări incluse</span><span><Icon name="file" size={16} />Raport cu venitul din email</span></div>
           </div>
           <div className="ga-vis em-vis" aria-label="Rezultate reale din email, 2026">
@@ -151,6 +162,61 @@ export default function EmailMarketingPage() {
       </header>
 
       <main>
+        <section className="ga-sec">
+          <div className="wrap">
+            <div className="ga-h em-hc rv"><div className="eyebrow">Socoteala s-a schimbat</div><h2>Închiriezi trafic. <span className="em-acc">Relația cu clientul</span> ar trebui să fie a ta.</h2><p className="lede">Fiecare client nou din reclame costă tot mai mult. Între timp, oamenii care ți-au cumpărat deja sunt cel mai ieftin venit pe care îl poți face, dacă vorbești cu ei.</p></div>
+            <div className="em-two">
+              <article className="em-card leak rv">
+                <span className="em-tag bad">Scurgerea</span>
+                <h3>Clientul nou costă tot mai mult</h3>
+                <p>Platformele de reclame iau mai mult în fiecare an, pe măsură ce intră concurenți noi în licitație. Doar ca să rămâi pe loc, plătești mai mult pe click.</p>
+                <div className="em-bars" aria-hidden="true">{[38, 52, 70, 92].map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
+                <small>Ilustrativ: costul unui client nou din reclame, an după an</small>
+              </article>
+              <article className="em-card eng rv" style={{ transitionDelay: "100ms" }}>
+                <span className="em-tag">Motorul</span>
+                <h3>Automatizările lucrează în fiecare zi</h3>
+                <p>O automatizare bine făcută vinde mult după ce a pornit. Aceeași listă, mai mult venit, aproape fără cost în plus pe email.</p>
+                <div className="em-cmp">
+                  <div><span>Emailuri trimise</span><div className="em-cmp-b"><i style={{ width: "16%" }} /></div><b>16%</b></div>
+                  <div><span>Venit din email</span><div className="em-cmp-b hi"><i style={{ width: "63%" }} /></div><b>63%</b></div>
+                </div>
+                <small>Cifre reale: partea automatizărilor la OK Lux, în 2026</small>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="ga-sec ga-band">
+          <div className="wrap">
+            <div className="ga-h em-hc rv"><div className="eyebrow">Unde se duce traficul</div><h2>Vizitatorul care pleacă fără să lase emailul e <span className="em-acc">trafic plătit și pierdut</span>.</h2><p className="lede">Plătești deja ca oamenii să ajungă pe site: reclame, SEO, recomandări. Fără o cale de a-i păstra, aproape toți se uită o dată și dispar. Fără email, fără telefon, fără a doua șansă.</p></div>
+            <div className="em-two">
+              <article className="em-card em-flow-c bad rv">
+                <span className="em-tag bad">Fără formular de abonare</span>
+                <h3>Trafic care intră și pleacă</h3>
+                <ol className="em-flow">
+                  <li><i><Icon name="eye" size={18} /></i>Vizitatorul ajunge</li>
+                  <li><i><Icon name="grid" size={18} /></i>Se uită prin site</li>
+                  <li className="lost"><i><Icon name="x" size={18} /></i>Închide pagina</li>
+                </ol>
+                <p className="em-res bad"><Icon name="x" size={15} />Pierdut. Nu mai ai cum să-l contactezi.</p>
+              </article>
+              <article className="em-card em-flow-c good rv" style={{ transitionDelay: "100ms" }}>
+                <span className="em-tag">Cu formular și automatizări</span>
+                <h3>Trafic care intră, comenzi care ies</h3>
+                <ol className="em-flow">
+                  <li><i><Icon name="eye" size={18} /></i>Vizitatorul ajunge</li>
+                  <li className="on"><i><Icon name="target" size={18} /></i>Vede formularul de abonare</li>
+                  <li className="on"><i><Icon name="mail" size={18} /></i>Intră în listă</li>
+                  <li className="on"><i><Icon name="repeat" size={18} /></i>Primește automatizările</li>
+                </ol>
+                <p className="em-res good"><Icon name="check" size={15} />Devine client care cumpără.</p>
+              </article>
+            </div>
+            <p className="em-foot rv">Exact asta rezolvă configurarea și automatizările: un formular are sens doar dacă ce urmează după abonare chiar vinde.</p>
+          </div>
+        </section>
+
         <section className="ga-sec ga-cases" id="rezultate">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Rezultate</div><h2>Rezultate email marketing. <span className="dim">Cifre din conturile pe care le administrăm.</span></h2></div>
@@ -170,14 +236,15 @@ export default function EmailMarketingPage() {
                 <div className="ga-csc-k"><div><b><CountUp value="12.506 lei" /></b><span>din automatizări</span></div><div><b><CountUp value="14,04%" /></b><span>comenzi din clicuri</span></div><div><b><CountUp value="52" /></b><span>comenzi din email</span></div></div>
               </article>
             </div>
-            <div className="em-tbl rv">
-              <div className="em-tbl-h"><h3>Cifre pe perioade, direct din theMarketer</h3><p>Newsletter, conturi administrate de LUNAR. Conversia e calculată din clicuri, ca în platformă.</p></div>
-              <div className="em-tbl-s">
-                <table>
-                  <thead><tr><th>Perioadă</th><th>Emailuri trimise</th><th>Clicuri</th><th>Comenzi</th><th>Venit</th><th><span className="gl" tabIndex={0} data-gl="Din 100 de oameni care au dat click în email, câți au plasat o comandă.">Conversie</span></th></tr></thead>
-                  <tbody>{PERIODS.map((r) => <tr key={r[0]}>{r.map((c, i) => i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i} className={i === 4 ? "hi" : ""}>{c}</td>)}</tr>)}</tbody>
-                </table>
-              </div>
+            <div className="em-shots-h rv"><h3>Direct din raportarea theMarketer.</h3><p>Capturi nemodificate din conturile pe care le administrăm. Conversia e calculată din clicuri, ca în platformă.</p></div>
+            <div className="em-shots">
+              {SHOTS.map((x, i) => (
+                <figure key={x.src} className="em-shot rv" style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
+                  <div className="em-shot-i"><img src={`/email/${x.src}.webp`} alt={`Captură theMarketer: ${x.t}, ${x.ord} comenzi, ${x.rev}`} width={828} height={x.h} loading="lazy" decoding="async" /></div>
+                  <figcaption>{x.t}</figcaption>
+                  <div className="em-shot-k"><div><b className="g">{x.cvr}</b><span>conversie</span></div><div><b className="v">{x.ord}</b><span>comenzi</span></div><div><b className="o">{x.rev}</b><span>venit</span></div></div>
+                </figure>
+              ))}
             </div>
             <Next text="Vrei să știi cât poate aduce emailul în magazinul tău? Îți spunem în 20 de minute." />
           </div>
@@ -195,7 +262,17 @@ export default function EmailMarketingPage() {
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Ce facem</div><h2>Ce include email marketingul. <span className="dim">Tot ce ține de email, de la o echipă.</span></h2></div>
             <div className="ga-types em-does">
-              {DOES.map(([t, w, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={DOES_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><p>{rich(p)}</p></article>)}
+              {DOES.map(([t, w, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={DOES_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><p>{rich(p)}</p><div className="em-chips">{DOES_TAGS[i].map((c) => <span key={c}>{c}</span>)}</div></article>)}
+            </div>
+            <p className="ga-swipe" aria-hidden="true">Glisează pentru mai multe →</p>
+          </div>
+        </section>
+
+        <section className="ga-sec bulb bulb-bl">
+          <div className="wrap">
+            <div className="ga-h rv"><div className="eyebrow">Dincolo de email</div><h2>Unelte de creștere, în planul Complet. <span className="dim">Tot din theMarketer, administrate de noi.</span></h2></div>
+            <div className="ga-types em-does">
+              {STACK.map(([t, p, ic, tags], i) => <article key={t} className="rv" style={{ transitionDelay: `${(i % 3) * 70}ms` }}><span className="ga-ic"><Icon name={ic} /></span><h3>{t}</h3><p>{rich(p)}</p><div className="em-chips">{tags.map((c) => <span key={c}>{c}</span>)}</div></article>)}
             </div>
             <p className="ga-swipe" aria-hidden="true">Glisează pentru mai multe →</p>
           </div>
@@ -203,8 +280,8 @@ export default function EmailMarketingPage() {
 
         <section className="ga-sec ga-dots">
           <div className="wrap">
-            <div className="ga-h rv"><div className="eyebrow">Prima lună</div><h2>Știi din prima zi ce urmează. <span className="dim">Săptămână cu săptămână.</span></h2></div>
-            <ol className="ga-tl">
+            <div className="ga-h rv"><div className="eyebrow">Cum începem</div><h2>De la discuția gratuită la automatizări live. <span className="dim">În câteva săptămâni, nu în câteva luni.</span></h2></div>
+            <ol className="ga-tl em-tl">
               {MONTH.map(([d, t, p], i) => <li key={d} className={`rv${i === MONTH.length - 1 ? " on" : ""}`} style={{ transitionDelay: `${i * 90}ms` }}><i aria-hidden="true" /><span>{d}</span><b>{t}</b><p>{rich(p)}</p></li>)}
             </ol>
           </div>
@@ -212,42 +289,22 @@ export default function EmailMarketingPage() {
 
         <section className="ga-sec ga-light ga-prices" id="preturi">
           <div className="wrap">
-            <div className="ga-h rv"><div className="eyebrow">Prețuri</div><h2>Prețuri email marketing. <span className="dim">Fix, fără procent din vânzări.</span></h2></div>
-            <div className="ga-plans">
-              <article className="ga-plan rv">
-                <span className="ga-ic"><Icon name="mail" /></span>
-                <h3>Campanie</h3>
-                <p className="ga-sub">Pentru un email bine făcut, când ai nevoie</p>
-                <div className="ga-price"><b>{lei(EM.campaign)}</b><span>pe campanie</span></div>
-                <ul>
-                  <li>Text, design și segment</li>
-                  <li>Test pe subiect și trimitere la ora potrivită</li>
-                  <li>Raport cu comenzile și venitul din campanie</li>
-                  <li>Configurarea automatizărilor: {lei(EM.setup)}, o singură dată</li>
-                </ul>
-                <Book ghost>Discutăm campania</Book>
-              </article>
-              <article className="ga-plan hot rv" style={{ transitionDelay: "100ms" }}>
-                <span className="pill acc"><span className="d" />Recomandat</span>
-                <h3>Abonament email marketing</h3>
-                <p className="ga-sub">Pentru un canal de vânzare care merge lunar</p>
-                <div className="ga-price"><b>{lei(EM.bundle)}</b><span>pe lună, {EM.campaignsInBundle} campanii incluse</span></div>
-                <div className="ga-per rv" aria-label={`${lei(perCamp)} pe campanie, față de ${lei(EM.campaign)} separat`}>
-                  <p><b>{lei(perCamp)}</b> pe campanie, față de <s>{lei(EM.campaign)}</s> separat</p>
-                  <div className="ga-per-bar" aria-hidden="true"><i style={{ width: `${(perCamp / EM.campaign) * 100}%` }} /><em>−{lei(EM.campaign - perCamp)}</em></div>
-                </div>
-                <ul>
-                  <li>{EM.campaignsInBundle} campanii pe lună, pe calendar și segmente</li>
-                  <li><span><strong>Automatizările incluse</strong>, configurate și administrate (economisești {lei(EM.setup)})</span></li>
-                  <li>Formulare de abonare și verificarea livrabilității</li>
-                  <li>Raport lunar cu comenzile și venitul din email</li>
-                </ul>
-                <Book />
-              </article>
+            <div className="ga-h rv"><div className="eyebrow">Prețuri</div><h2>Prețuri email marketing. <span className="dim">Abonament lunar, fără procent din vânzări.</span></h2></div>
+            <div className="ga-plans em-plans">
+              {EM_PLANS.map((p, i) => (
+                <article key={p.id} className={`ga-plan${p.hot ? " hot" : ""} rv`} style={{ transitionDelay: `${i * 90}ms` }}>
+                  {p.hot ? <span className="pill acc"><span className="d" />Recomandat</span> : <span className="ga-ic"><Icon name={i === 0 ? "mail" : "layers"} /></span>}
+                  <h3>{p.name}</h3>
+                  <p className="ga-sub">{p.sub}</p>
+                  <div className="ga-price"><b>{lei(p.price)}</b><span>{p.per}</span></div>
+                  <ul>{p.items.map((x) => <li key={x}><span>{x === "Tot ce include Start" ? <strong>{x}</strong> : rich(x)}</span></li>)}</ul>
+                  <Book ghost={!p.hot}>{p.hot ? "Programează discuția gratuită" : `Discutăm planul ${p.name}`}</Book>
+                </article>
+              ))}
             </div>
             <ul className="ga-notes rv">
-              <li><Icon name="cal" size={16} /><span>{hl(`Perioadă minimă de ${EM.minMonths} luni la abonament, ca automatizările să strângă date. Apoi renunți lunar.`)}</span></li>
-              <li><Icon name="key" size={16} />Platforma de email o plătești direct. Contul, lista și istoricul rămân ale tale.</li>
+              <li><Icon name="cal" size={16} /><span>{hl(`Perioadă minimă de ${EM.minMonths} luni, ca automatizările și segmentele să strângă date. Apoi renunți lunar.`)}</span></li>
+              <li><Icon name="key" size={16} /><span>Platforma de email o plătești direct. Contul, lista și istoricul rămân ale tale. Suntem <a className="inl" href={TM_INVITE} target="_blank" rel="sponsored noopener">partener certificat theMarketer</a>.</span></li>
               <li><Icon name="file" size={16} />Prețuri finale, fără TVA adăugat. Factură pe firmă pentru fiecare plată.</li>
             </ul>
           </div>
@@ -295,7 +352,7 @@ export default function EmailMarketingPage() {
             <div className="ga-h rv"><div className="eyebrow">Pe scurt</div><h2 id="em-seo-h">Servicii email marketing pentru magazine online din România.</h2></div>
             <div className="ga-seo-g">
               <article className="rv"><h3>Ce înseamnă email marketing administrat</h3><p>Email marketingul administrat înseamnă că o echipă se ocupă de tot canalul: automatizările care pleacă singure, campaniile lunare, segmentele, designul și raportul cu comenzile din email. Tu aprobi calendarul și ofertele.</p></article>
-              <article className="rv"><h3>Cât costă email marketingul</h3><p>Costul are două părți: platforma de email, plătită direct de tine, și administrarea. La LUNAR o campanie costă {lei(EM.campaign)}, iar abonamentul {lei(EM.bundle)} pe lună, cu {EM.campaignsInBundle} campanii și automatizările incluse.</p></article>
+              <article className="rv"><h3>Cât costă email marketingul</h3><p>Costul are două părți: platforma de email, plătită direct de tine, și administrarea. La LUNAR administrarea costă între {lei(EM_PLANS[0].price)} și {lei(EM_PLANS[2].price)} pe lună, după numărul de campanii și de automatizări.</p></article>
               <article className="rv"><h3>Automatizări sau newsletter</h3><p>Newsletterul aduce vânzări în ziua trimiterii. Automatizările aduc vânzări în fiecare zi, pentru că pleacă exact când clientul face ceva: se abonează, lasă coșul sau cumpără. La un magazin de bijuterii, automatizările au adus 63% din venitul din email.</p></article>
               <article className="rv"><h3>Email și reclame, împreună</h3><p>Reclamele aduc vizitatori noi, emailul îi aduce înapoi. Dacă rulezi și campanii plătite, vezi și <Link href="/promovare-google-ads">administrarea Google Ads</Link>, cu preț fix pe lună.</p></article>
             </div>
