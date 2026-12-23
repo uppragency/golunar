@@ -194,7 +194,7 @@ export default function EmailMarketingPage() {
         <section className="ga-sec ga-band">
           <div className="wrap">
             <div className="ga-h rv"><div className="eyebrow">Ce facem</div><h2>Ce include email marketingul. <span className="dim">Tot ce ține de email, de la o echipă.</span></h2></div>
-            <div className="ga-types">
+            <div className="ga-types em-does">
               {DOES.map(([t, w, p], i) => <article key={t} className="rv" style={{ transitionDelay: `${i * 70}ms` }}><span className="ga-ic"><Icon name={DOES_IC[i]} /></span><h3>{t}</h3><p className="ga-sub">{w}</p><p>{rich(p)}</p></article>)}
             </div>
             <p className="ga-swipe" aria-hidden="true">Glisează pentru mai multe →</p>
