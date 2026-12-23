@@ -21,6 +21,12 @@ export const GLOSSARY: Record<string, string> = {
   "afișări": "De câte ori a apărut anunțul pe ecranul cuiva.",
   "google tag manager": "Instrumentul prin care instalăm pe site codurile de măsurare, fără să modificăm site-ul de fiecare dată.",
   "google analytics 4": "Statistica Google pentru site: de unde vin vizitatorii și ce fac pe pagină.",
+  "livrabilitatea": "Cât de des ajung emailurile în inbox, nu în spam sau la Promoții.",
+  "livrabilitate": "Cât de des ajung emailurile în inbox, nu în spam sau la Promoții.",
+  "spf, dkim, dmarc": "Setări tehnice ale domeniului care dovedesc că emailurile sunt trimise chiar de tine. Fără ele, ajung des în spam.",
+  "segmente": "Grupuri de abonați după comportament: clienți noi, fideli, inactivi, cei care au cumpărat o anumită categorie.",
+  "teste a/b": "Trimitem două variante (de exemplu, două subiecte) unei părți din listă, iar restul primește varianta câștigătoare.",
+  "cross-sell": "Recomandarea unui produs complementar după o comandă, de exemplu un lanț după un pandantiv.",
   "extensii": "Informații în plus sub anunț: telefon, linkuri către pagini, adresă, prețuri.",
 };
 

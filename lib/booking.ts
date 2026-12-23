@@ -18,8 +18,8 @@ export const HOURS: Record<number, [number, number] | null> = {
 /** Zile fără programări (YYYY-MM-DD). */
 export const CLOSED: string[] = ["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"];
 
-export type Service = "google-ads" | "website";
-export const SERVICES: Record<Service, { title: string; short: string; goals: string[]; ask: "budget" | "website" }> = {
+export type Service = "google-ads" | "website" | "email-marketing";
+export const SERVICES: Record<Service, { title: string; short: string; goals: string[]; ask: "budget" | "website" | "list" }> = {
   "google-ads": {
     title: "Discuție gratuită despre promovare Google Ads",
     short: "Google Ads",
@@ -32,7 +32,15 @@ export const SERVICES: Record<Service, { title: string; short: string; goals: st
     goals: ["Website nou", "Refacere site existent", "Magazin online", "Mai multe cereri din site", "Încă nu știu, vreau o părere"],
     ask: "website",
   },
+  "email-marketing": {
+    title: "Discuție gratuită despre email marketing",
+    short: "Email marketing",
+    goals: ["Mai multe comenzi din lista de abonați", "Automatizări: bun venit, coș abandonat", "Am o listă, dar nu trimit nimic", "Vreau să încep de la zero", "Încă nu știu, vreau o părere"],
+    ask: "list",
+  },
 };
+/** Mărimea listei de abonați (pentru email marketing; se salvează în câmpul „budget”). */
+export const LISTS = ["Nu am încă listă", "Sub 1.000 de contacte", "1.000 – 5.000", "5.000 – 20.000", "Peste 20.000"];
 export const BUDGETS = ["Sub 1.500 lei pe lună", "1.500 – 3.000 lei", "3.000 – 7.500 lei", "Peste 7.500 lei", "Nu știu încă"];
 
 /** Offsetul (minute) al fusului orar față de UTC la un moment dat. */

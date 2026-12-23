@@ -37,12 +37,14 @@ function stage(r: Row) {
   return "După discuție, urmează emailul cu prețuri";
 }
 
-export default async function GoogleAdsLeads({ searchParams }: { searchParams: Promise<{ s?: string }> }) {
+export default async function GoogleAdsLeads({ searchParams }: { searchParams: Promise<{ s?: string; v?: string }> }) {
   const db = (await getAdminData()).s.supabase;
-  const { s = "all" } = await searchParams;
+  const { s = "all", v } = await searchParams;
+  const svc = v === "email-marketing" ? "email-marketing" : "google-ads";
+  const label = svc === "email-marketing" ? "Email marketing" : "Google Ads";
   const { data } = await db.from("bookings")
     .select("id, starts_at, ends_at, name, email, phone, company, goal, budget, notes, marketing, status, followup_stopped_at, created_at, lead_id, leads(status, note), booking_emails(kind, send_at, status)")
-    .eq("service", "google-ads").order("starts_at", { ascending: false }).limit(300);
+    .eq("service", svc).order("starts_at", { ascending: false }).limit(300);
   const rows = ((data ?? []) as unknown as Row[]);
   const now = Date.now();
   const filt = rows.filter((r) => s === "all" ? true : s === "upcoming" ? r.status === "booked" && new Date(r.starts_at).getTime() > now : s === "won" ? r.leads?.status === "won" : s === "followup" ? r.status !== "cancelled" && !r.followup_stopped_at && r.leads?.status !== "won" && new Date(r.ends_at).getTime() < now : r.status === s);
@@ -51,7 +53,7 @@ export default async function GoogleAdsLeads({ searchParams }: { searchParams: P
 
   return (
     <div>
-      <div className="topbar"><div><h1>Lead-uri Google Ads</h1><p>Programările din pagina Google Ads și din studiile de caz, cu statusul discuției și pragul din fluxul de emailuri.</p></div></div>
+      <div className="topbar"><div><h1>Lead-uri {label}</h1><p>Programările din pagina {label}, cu statusul discuției și pragul din fluxul de emailuri.</p></div><div className="filters"><a className={svc === "google-ads" ? "on" : ""} href="/admin/lead-uri/google-ads">Google Ads</a><a className={svc === "email-marketing" ? "on" : ""} href="/admin/lead-uri/google-ads?v=email-marketing">Email marketing</a></div></div>
       <div className="kpis" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 12, marginBottom: 16 }}>
         {[["Programări", rows.length], ["Urmează", cnt("upcoming")], ["Discuții ținute", cnt("done")], ["Clienți", cnt("won")], ["Email prețuri trimis", sentTotal("post")], ["Follow-up 4 trimis", sentTotal("n4")]].map(([l, v]) => (
           <div className="panel" key={String(l)} style={{ padding: 16 }}><small className="muted">{l}</small><div style={{ fontSize: 26, fontWeight: 600 }}>{v}</div></div>
@@ -59,7 +61,7 @@ export default async function GoogleAdsLeads({ searchParams }: { searchParams: P
       </div>
       <div className="filters" style={{ marginBottom: 12 }}>
         {[["all", "Toate"], ["upcoming", "Urmează"], ["done", "Ținute"], ["no_show", "Nu au venit"], ["followup", "În follow-up"], ["won", "Clienți"], ["cancelled", "Anulate"]].map(([k, l]) => (
-          <a key={k} href={`?s=${k}`} className={s === k ? "on" : ""}>{l} · {cnt(k)}</a>
+          <a key={k} href={`?s=${k}${svc === "email-marketing" ? "&v=email-marketing" : ""}`} className={s === k ? "on" : ""}>{l} · {cnt(k)}</a>
         ))}
       </div>
       <div className="panel">

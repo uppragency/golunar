@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { BUDGETS, DURATION_MIN, SERVICES, TZ, addDays, localDay, type Service } from "@/lib/booking";
+import { BUDGETS, LISTS, DURATION_MIN, SERVICES, TZ, addDays, localDay, type Service } from "@/lib/booking";
 import { checks, type Check } from "@/lib/validate";
 
 type FKey = "name" | "email" | "phone" | "company" | "website";
@@ -135,7 +135,7 @@ export default function BookingWidget({ service = "google-ads", compact = false 
         <li>{I.globe}Ora României</li>
         {slot && <li className="bk-picked">{I.cal}<span><b>{dayLong(localDay(new Date(slot)))}</b>ora {time(slot)}–{time(new Date(new Date(slot).getTime() + DURATION_MIN * 60000).toISOString())}</span></li>}
       </ul>
-      {!compact && step === 1 && <p className="bk-note">Gratuit și fără obligații. Îți spunem ce campanii au sens și cât costă o cerere în domeniul tău.</p>}
+      {!compact && step === 1 && <p className="bk-note">Gratuit și fără obligații. {service === "email-marketing" ? "Îți spunem ce automatizări pornim primele și ce venit din email e realist." : service === "website" ? "Îți spunem ce tip de site ți se potrivește și cât costă." : "Îți spunem ce campanii au sens și cât costă o cerere în domeniul tău."}</p>}
     </aside>
   );
 
@@ -149,14 +149,16 @@ export default function BookingWidget({ service = "google-ads", compact = false 
             {field("name", "Nume și prenume *", { required: true, maxLength: 120, autoComplete: "name", placeholder: "Nume Prenume" })}
             {field("email", "Email *", { type: "email", required: true, maxLength: 200, autoComplete: "email", placeholder: "nume@firma.ro" })}
           </div>
-          {svc.ask === "budget" ? field("phone", "Telefon (WhatsApp) *", { type: "tel", required: true, maxLength: 40, autoComplete: "tel", placeholder: "07xx xxx xxx" }) : (
+          {svc.ask !== "website" ? field("phone", "Telefon (WhatsApp) *", { type: "tel", required: true, maxLength: 40, autoComplete: "tel", placeholder: "07xx xxx xxx" }) : (
             <div className="bk-row2">
               {field("phone", "Telefon (WhatsApp) *", { type: "tel", required: true, maxLength: 40, autoComplete: "tel", placeholder: "07xx xxx xxx" })}
               {field("company", "Firma", { maxLength: 160, autoComplete: "organization", placeholder: "Denumirea firmei" })}
             </div>
           )}
           {svc.ask === "website" && field("website", "Site-ul actual", { maxLength: 300, placeholder: "exemplu.ro" })}
+          {svc.ask === "list" && field("website", "Site-ul sau magazinul online", { maxLength: 300, placeholder: "magazin.ro" })}
           <fieldset><legend>Ce vrei să obții?</legend><div className="bk-chips">{svc.goals.map((g) => <button type="button" key={g} className={goal === g ? "on" : ""} aria-pressed={goal === g} onClick={() => setGoal(goal === g ? "" : g)}>{g}</button>)}</div></fieldset>
+          {svc.ask === "list" && <fieldset><legend>Câți abonați ai în listă, aproximativ</legend><div className="bk-chips">{LISTS.map((b) => <button type="button" key={b} className={budget === b ? "on" : ""} aria-pressed={budget === b} onClick={() => setBudget(budget === b ? "" : b)}>{b}</button>)}</div></fieldset>}
           {svc.ask === "budget" && <fieldset><legend>Buget lunar de reclame, aproximativ</legend><div className="bk-chips">{BUDGETS.map((b) => <button type="button" key={b} className={budget === b ? "on" : ""} aria-pressed={budget === b} onClick={() => setBudget(budget === b ? "" : b)}>{b}</button>)}</div></fieldset>}
           <input name="hp" tabIndex={-1} autoComplete="off" className="bk-hp" aria-hidden="true" />
           {err && <p className="bk-err" role="alert">{err}</p>}
