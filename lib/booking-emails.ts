@@ -2,6 +2,7 @@ import "server-only";
 import { SITE_URL } from "@/lib/env";
 import { layout, esc } from "@/lib/email";
 import { EM, EM_PLANS, EM_PATH } from "@/lib/email-marketing";
+import { MT, MT_ITEMS, MT_PATH } from "@/lib/mentenanta";
 import { SERVICES, fmtDayYear, fmtTime, fmtWhen, googleCalUrl, type Service } from "@/lib/booking";
 
 export { MEET_URL, PHONE, WHATSAPP, telUrl, waUrl } from "@/lib/booking-contact";
@@ -44,10 +45,11 @@ const emPriceTable = () =>
     `<tr><td style="padding:18px 20px;border-bottom:1px solid #2A1F19">${pl.hot ? `<p style="margin:0;font-size:13px;color:#FF7A45">Recomandat</p>` : ""}<p style="margin:4px 0 0;font-size:16px;color:#F5F5F6;font-weight:600">${pl.name} · ${lei(pl.price)} pe lună</p><p style="margin:4px 0 0;font-size:14px;color:#C4C4CA">${esc(pl.items.slice(0, 3).join(". "))}.</p></td></tr>`).join("")}
 <tr><td style="padding:14px 20px"><p style="margin:0;font-size:13px;color:#8C8C93">Perioadă minimă ${EM.minMonths} luni, apoi renunți lunar. Platforma de email o plătești direct, contul rămâne al tău. Clienții cu website LUNAR au 10% reducere. Prețuri finale, fără TVA adăugat.</p></td></tr></table>`;
 
-const contactBlock = (campaign: string, page: "ads" | "em" = "ads") => {
+const MT_URL = (c: string) => `${SITE_URL}${MT_PATH}?${utm(c)}`;
+const contactBlock = (campaign: string, page: "ads" | "em" | "mt" = "ads") => {
   const items: [string, string][] = [];
   if (PHONE) items.push([`Sună-ne: ${esc(PHONE)}`, telUrl()], ["Scrie-ne pe WhatsApp", waUrl()]);
-  items.push(page === "em" ? ["Vezi pagina Email marketing", EM_URL(campaign)] : ["Vezi pagina Google Ads", ADS_URL(campaign)]);
+  items.push(page === "em" ? ["Vezi pagina Email marketing", EM_URL(campaign)] : page === "mt" ? ["Vezi pagina Mentenanță website", MT_URL(campaign)] : ["Vezi pagina Google Ads", ADS_URL(campaign)]);
   return links(items) + p(`Sau răspunde direct la acest email cu <b style="color:#F5F5F6">„Da, începem”</b> și te sunăm noi.`);
 };
 
@@ -72,6 +74,9 @@ export function renderBooking(j: BookingJob, unsubPage?: string): { subject: str
   const followFoot = `Primești acest email pentru că ai programat o discuție cu LUNAR. Nu mai vrei emailuri despre Google Ads? <a href="${unsubPage ?? `${SITE_URL}/dezabonare`}" style="color:#8C8C93">Dezabonează-te</a>.`;
   const serviceFoot = "Primești acest email pentru că ai programat o discuție cu LUNAR. Vrei altă oră? Răspunde la acest email sau scrie-ne pe WhatsApp.";
 
+  if (j.service === "mentenanta" && ["post", "n1", "n2", "n3", "n4"].includes(j.kind)) {
+    return mtFollow(j.kind as "post" | "n1" | "n2" | "n3" | "n4", hi, name, followFoot.replace("despre Google Ads", "despre mentenanța site-ului"));
+  }
   if (j.service === "email-marketing" && ["post", "n1", "n2", "n3", "n4"].includes(j.kind)) {
     const emFoot = followFoot.replace("despre Google Ads", "despre email marketing");
     return emFollow(j.kind as "post" | "n1" | "n2" | "n3" | "n4", hi, name, emFoot);
@@ -82,9 +87,9 @@ export function renderBooking(j: BookingJob, unsubPage?: string): { subject: str
         subject: `Confirmat: discuția LUNAR, ${fmtDayYear(s)}, ora ${hour}`,
         html: layout({
           preheader: `Ne vedem pe Google Meet, ${when}.`, eyebrow: "Programare confirmată", title: "Ne vedem pe Google Meet.", titleDim: when,
-          body: p(hi) + p(`Mulțumim! Discuția de 20 de minute despre ${svc.short === "Google Ads" ? "promovarea prin Google Ads" : svc.short === "Email marketing" ? "email marketing" : "website-ul tău"} este confirmată.`) +
+          body: p(hi) + p(`Mulțumim! Discuția de 20 de minute despre ${svc.short === "Google Ads" ? "promovarea prin Google Ads" : svc.short === "Email marketing" ? "email marketing" : svc.short === "Mentenanță website" ? "mentenanța și securitatea site-ului" : "website-ul tău"} este confirmată.`) +
             box([["Când", esc(when)], meetRow, ["Durata", "20 de minute"]]) + calLinks(j) +
-            p(j.service === "email-marketing" ? "Ca să profităm la maximum de cele 20 de minute, pregătește dacă poți: platforma de email pe care o folosești, mărimea listei și câteva emailuri trimise recent." : j.service === "website" ? "Ca să profităm la maximum de cele 20 de minute, pregătește dacă poți: site-ul actual, câteva site-uri care îți plac și ce vrei să vândă site-ul." : "Ca să profităm la maximum de cele 20 de minute, pregătește dacă poți: site-ul, ce servicii vrei să promovezi, zona în care lucrezi și bugetul aproximativ.") +
+            p(j.service === "mentenanta" ? "Ca să profităm la maximum de cele 20 de minute, pregătește dacă poți: adresa site-ului și cine l-a făcut. Nu ne trimite parole pe email; accesul îl cerem în siguranță după discuție." : j.service === "email-marketing" ? "Ca să profităm la maximum de cele 20 de minute, pregătește dacă poți: platforma de email pe care o folosești, mărimea listei și câteva emailuri trimise recent." : j.service === "website" ? "Ca să profităm la maximum de cele 20 de minute, pregătește dacă poți: site-ul actual, câteva site-uri care îți plac și ce vrei să vândă site-ul." : "Ca să profităm la maximum de cele 20 de minute, pregătește dacă poți: site-ul, ce servicii vrei să promovezi, zona în care lucrezi și bugetul aproximativ.") +
             p("Îți trimitem un memento cu o zi, cu 2 ore și cu 10 minute înainte."),
           ...meetBtn(), foot: serviceFoot,
         }),
@@ -162,7 +167,7 @@ export function adminBooking(j: Omit<BookingJob, "id" | "kind" | "send_at">) {
   return layout({
     preheader: `${j.company || j.name} · ${fmtWhen(s, e)}`, eyebrow: "Programare nouă", title: j.company || j.name, titleDim: fmtWhen(s, e),
     body: `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;font-size:14px">${rows.filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:8px 0;border-top:1px solid #232327;color:#8C8C93;width:110px">${k}</td><td style="padding:8px 0;border-top:1px solid #232327;color:#F5F5F6">${esc(String(v))}</td></tr>`).join("")}</table>`,
-    cta: "Deschide în admin", ctaUrl: `${SITE_URL}/admin/lead-uri/google-ads${j.service === "email-marketing" ? "?v=email-marketing" : ""}`, foot: "Notificare internă LUNAR.",
+    cta: "Deschide în admin", ctaUrl: `${SITE_URL}/admin/lead-uri/google-ads${j.service === "google-ads" ? "" : `?v=${j.service}`}`, foot: "Notificare internă LUNAR.",
   });
 }
 
@@ -208,5 +213,34 @@ function emFollow(kind: "post" | "n1" | "n2" | "n3" | "n4", hi: string, name: st
       return { subject: "Ultimul nostru mesaj despre email marketing", html: layout({ preheader: "Nu mai insistăm, dar ușa rămâne deschisă.", eyebrow: "Ultimul mesaj", title: "Nu mai insistăm.", titleDim: "Dar ușa rămâne deschisă.",
         body: p(hi) + p("Acesta e ultimul email din partea noastră despre email marketing. Înțelegem dacă momentul nu e potrivit acum.") +
           p(`Când vrei să pornim, ne scrii sau ne suni. Prețurile rămân aceleași: de la ${lei(EM_PLANS[0].price)} pe lună, cu 12 campanii.`) + contactBlock("em-n4", "em"), foot }) };
+  }
+}
+
+/** Emailurile de după discuție pentru mentenanță website: prețul la 30 de minute, apoi 4 follow-up-uri săptămânale. */
+function mtFollow(kind: "post" | "n1" | "n2" | "n3" | "n4", hi: string, name: string, foot: string) {
+  const box = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border:1px solid #3A2418;border-radius:18px;background:#1A1310"><tr><td style="padding:18px 20px"><p style="margin:0;font-size:16px;color:#F5F5F6;font-weight:600">Mentenanță și securitate website · ${lei(MT.price)} pe lună</p><ul style="margin:10px 0 0;padding-left:18px;color:#C4C4CA;font-size:14px;line-height:1.6">${MT_ITEMS.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p style="margin:12px 0 0;font-size:13px;color:#8C8C93">Fără perioadă minimă, renunți lunar. Prețuri finale, fără TVA adăugat.</p></td></tr></table>`;
+  switch (kind) {
+    case "post":
+      return { subject: "Mulțumim pentru discuție. Prețul pentru mentenanța site-ului", html: layout({ preheader: `Mentenanță și securitate website, ${lei(MT.price)} pe lună.`, eyebrow: "După discuție", title: "Mulțumim pentru discuție.", titleDim: "Iată ce include mentenanța.",
+        body: p(hi) + p("Îți mulțumim pentru timpul acordat. Cum am promis, îți trimitem ce include mentenanța și cât costă.") + box +
+          p("Dacă vrei să pornim, prima săptămână e un audit complet: facem un backup, verificăm versiunile, pluginurile și securitatea și îți spunem ce am găsit.") + contactBlock("mt-post", "mt"), foot }) };
+    case "n1":
+      return { subject: `${name ? `${name}, ` : ""}când a fost actualizat ultima dată site-ul?`, html: layout({ preheader: "O săptămână de la discuția noastră.", eyebrow: "Revenim", title: "Te-ai mai gândit?", titleDim: "A trecut o săptămână de la discuție.",
+        body: p(hi) + p("Revenim scurt după discuția de săptămâna trecută. Cele mai multe site-uri sparte pe care le vedem nu au fost atacate țintit: aveau un plugin vechi, cu o breșă cunoscută, pe care un robot a găsit-o automat.") + contactBlock("mt-n1", "mt"), foot }) };
+    case "n2":
+      return { subject: "Ai un backup al site-ului care nu e pe același server?", html: layout({ preheader: "Backup-ul de pe același server dispare odată cu site-ul.", eyebrow: "Revenim", title: "Backup-ul contează", titleDim: "doar dacă îl poți folosi.",
+        body: p(hi) + p("Multe găzduiri fac backup pe același server cu site-ul. Dacă serverul are o problemă sau site-ul e spart, dispare și backup-ul. În mentenanță păstrăm copiile separat și verificăm că pot fi restaurate.") + contactBlock("mt-n2", "mt"), foot }) };
+    case "n3":
+      return { subject: "Cum arată prima lună de mentenanță cu noi", html: layout({ preheader: "Audit, securizare, monitorizare, raport.", eyebrow: "Revenim", title: "Prima lună, concret.", titleDim: "Ce facem săptămână de săptămână.",
+        body: p(hi) + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 16px">${[
+          ["Săptămâna 1", "Backup complet și audit: versiuni, pluginuri, securitate, viteză."],
+          ["Săptămâna 2", "Actualizările întârziate, aplicate în siguranță, și securizarea site-ului."],
+          ["Săptămânile 3–4", "Monitorizarea pornește, verificăm formularele și viteza."],
+          ["Ziua 30", "Primul raport: ce am actualizat, ce am verificat, ce recomandăm."],
+        ].map(([d, t]) => `<tr><td valign="top" style="padding:8px 12px 8px 0;width:110px;color:#FF7A45;font-size:13px">${d}</td><td style="padding:8px 0;color:#C4C4CA;font-size:14px">${t}</td></tr>`).join("")}</table>` + contactBlock("mt-n3", "mt"), foot }) };
+    case "n4":
+      return { subject: "Ultimul nostru mesaj despre mentenanța site-ului", html: layout({ preheader: "Nu mai insistăm, dar ușa rămâne deschisă.", eyebrow: "Ultimul mesaj", title: "Nu mai insistăm.", titleDim: "Dar ușa rămâne deschisă.",
+        body: p(hi) + p("Acesta e ultimul email din partea noastră despre mentenanță. Înțelegem dacă momentul nu e potrivit acum.") +
+          p(`Dacă site-ul are o problemă sau vrei să pornim, ne scrii sau ne suni. Prețul rămâne ${lei(MT.price)} pe lună, fără perioadă minimă.`) + contactBlock("mt-n4", "mt"), foot }) };
   }
 }

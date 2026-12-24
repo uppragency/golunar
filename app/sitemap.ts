@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TOOLS.filter((t) => t.href !== "/audit").map((t) => u(t.href, "2026-12-13", "monthly", 0.7)),
     u("/promovare-google-ads", "2026-12-22", "monthly", 0.9),
     u("/servicii-email-marketing", "2026-12-23", "monthly", 0.8),
+    u("/mentenanta-website", "2026-12-24", "monthly", 0.8),
     u("/promovare-google-ads/studii-de-caz/as-dental-implanturi", "2026-12-22", "monthly", 0.7),
     u("/promovare-google-ads/studii-de-caz/congres-longevitate", "2026-12-22", "monthly", 0.7),
     u("/promovare-google-ads/studii-de-caz/documentar-stiri-juridice", "2026-12-22", "monthly", 0.7),

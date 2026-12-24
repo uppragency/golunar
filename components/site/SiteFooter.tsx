@@ -11,6 +11,7 @@ const RES_LINKS: [href: string, label: string][] = [
   ["/audit", "Audit site gratuit"],
   ["/unelte", "Unelte gratuite"],
   ["/garantii", "Garanții"],
+  ["/migrare-website", "Migrare gratuită"],
   ["/resurse/cat-costa-un-site-de-prezentare", "Cât costă un site"],
   ["/resurse/studiu-site-uri-firme-mici-romania-2026", "Studiu site-uri firme mici 2026"],
   ["/resurse/cum-apari-in-chatgpt", "Cum apari în ChatGPT"],
@@ -92,8 +93,8 @@ export default function SiteFooter({ onLead }: { onLead?: () => void }) {
             </div>
             <div>
               <h6>Explorează</h6>
-              <Link href="/#proces">Proces</Link><Link href="/portofoliu">Portofoliu</Link><Link href="/promovare-google-ads">Promovare Google Ads</Link><Link href="/servicii-email-marketing">Email marketing</Link><Link href="/intrebari-frecvente">Întrebări frecvente</Link>
-              <Link href="/cum-lucram">Cum lucrăm</Link><Link href="/migrare-website">Migrare gratuită</Link><Link href="/contact">Contact</Link>
+              <Link href="/#proces">Proces</Link><Link href="/portofoliu">Portofoliu</Link><Link href="/promovare-google-ads">Promovare Google Ads</Link><Link href="/servicii-email-marketing">Email marketing</Link><Link href="/mentenanta-website">Mentenanță website</Link><Link href="/intrebari-frecvente">Întrebări frecvente</Link>
+              <Link href="/cum-lucram">Cum lucrăm</Link><Link href="/contact">Contact</Link>
             </div>
             <div>
               <h6>Resurse</h6>

@@ -10,7 +10,7 @@ import { reportError } from "@/lib/report";
 import { fmtWhen } from "@/lib/booking";
 
 const Body = z.object({
-  service: z.enum(["google-ads", "website", "email-marketing"]).default("google-ads"),
+  service: z.enum(["google-ads", "website", "email-marketing", "mentenanta"]).default("google-ads"),
   start: z.string().max(40),
   name: z.string().trim().min(2).max(120),
   email: z.email().max(200),

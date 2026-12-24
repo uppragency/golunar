@@ -272,18 +272,19 @@ export const SERVICE_PAGES: RatePage[] = [
         "Raport lunar pe email și răspuns în cel mult 48 de ore lucrătoare.",
       ] },
       { h: "Mentenanță pentru un site existent", p: [
-        "Facem mentenanță pentru site-urile pe care le administrăm. Dacă site-ul tău a fost făcut de altcineva, îl migrăm gratuit sau îl refacem, iar de atunci intră în mentenanța lunară.",
-        "Așa știm exact ce rulează pe site și putem garanta viteza și siguranța, în loc să reparăm un sistem necunoscut.",
+        "Ai un site WordPress sau pe alt CMS, făcut de altcineva? Îl putem prelua în mentenanță: actualizări sigure, backup în afara serverului, monitorizare și raport lunar, separat de abonamentul LUNAR.",
+        "Dacă site-ul e vechi sau greu de întreținut, îl putem și migra gratuit pe LUNAR, unde mentenanța intră în abonament.",
       ] },
       { h: "Cât costă mentenanța", p: [OFFER, "Mentenanța nu se plătește separat: e inclusă, împreună cu site-ul, găzduirea și îmbunătățirile."], ul: PLANS_UL },
     ],
     faq: [
       ["Ce înseamnă o îmbunătățire lunară?", "O modificare sau o funcție nouă pe site: o pagină, o secțiune, un formular, o integrare. Modificările mici de conținut, cum ar fi prețurile sau programul, nu consumă din îmbunătățiri."],
       ["În cât timp rezolvați o cerere?", "Răspundem în cel mult 48 de ore lucrătoare. Problemele care opresc site-ul au prioritate."],
-      ["Faceți mentenanță la site-uri WordPress?", "Facem mentenanță pentru site-urile pe care le administrăm. Un site WordPress existent îl migrăm gratuit sau îl refacem, apoi intră în mentenanță."],
+      ["Faceți mentenanță la site-uri WordPress?", "Da. Pentru site-uri WordPress sau pe alt CMS făcute de altcineva avem serviciul separat de mentenanță și securitate website: actualizări, backup, monitorizare și raport lunar, cu preț fix pe lună și fără perioadă minimă."],
       FAQ_PRICE,
       FAQ_STOP,
     ],
+    cta: { b: "Ai un site WordPress făcut de altcineva?", p: "Îl preluăm în mentenanță: actualizări sigure, backup, monitorizare și raport lunar, cu preț fix pe lună.", href: "/mentenanta-website", label: "Vezi mentenanța website" },
     updated: UPDATED,
   },
   {

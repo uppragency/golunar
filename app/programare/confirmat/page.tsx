@@ -19,6 +19,12 @@ const AGENDA: Record<Service, [string, string, string][]> = {
     ["Minutele 12–17", "Planul", "Ce campanii au sens, bugetul recomandat și costul estimat pe cerere."],
     ["Minutele 17–20", "Pașii următori", "Prețul, ce se întâmplă în primele 30 de zile și răspunsurile la întrebările tale."],
   ],
+  mentenanta: [
+    ["Minutele 1–5", "Site-ul tău", "Pe ce platformă e, cine l-a făcut și ce rol are în afacere."],
+    ["Minutele 5–12", "Verificarea", "Ne uităm împreună la versiuni, pluginuri, certificat, viteză și formulare."],
+    ["Minutele 12–17", "Riscurile", "Ce e urgent, ce poate aștepta și cum arată primul audit."],
+    ["Minutele 17–20", "Pașii următori", "Prețul, ce se întâmplă în prima lună și răspunsurile la întrebările tale."],
+  ],
   "email-marketing": [
     ["Minutele 1–5", "Magazinul tău", "Ce vinzi, cât de des cumpără clienții și de unde vin abonații."],
     ["Minutele 5–12", "Lista și emailurile", "Ce trimiți acum, ce automatizări rulează și ce lipsește."],
@@ -41,7 +47,7 @@ export default async function Confirmed({ searchParams }: { searchParams: Promis
   const q = await searchParams;
   const start = new Date(q.s ?? "");
   const ok = !isNaN(start.getTime());
-  const service: Service = q.v === "website" || q.v === "email-marketing" ? q.v : "google-ads";
+  const service: Service = q.v === "website" || q.v === "email-marketing" || q.v === "mentenanta" ? q.v : "google-ads";
   const svc = SERVICES[service];
   const end = new Date(start.getTime() + DURATION_MIN * 60000);
   const name = (q.n ?? "").replace(/[^\p{L}\s-]/gu, "").slice(0, 40);
@@ -93,7 +99,7 @@ export default async function Confirmed({ searchParams }: { searchParams: Promis
             <div className="ty-next">
               <article><b>1</b><h3>Confirmarea pe email</h3><p>Ți-am trimis ora, linkul de Meet și invitația de calendar. Verifică și folderul Promoții sau Spam.</p></article>
               <article><b>2</b><h3>Memento-uri</h3><p>Primești un email cu o zi, cu 2 ore și cu 10 minute înainte de discuție.</p></article>
-              <article><b>3</b><h3>Ce să pregătești</h3><p>{service === "website" ? "Site-ul actual, dacă ai, câteva site-uri care îți plac și ce vrei să vândă site-ul." : service === "email-marketing" ? "Platforma de email pe care o folosești, mărimea listei și câteva emailuri trimise recent, dacă ai." : "Site-ul, serviciile pe care vrei să le promovezi, zona în care lucrezi și bugetul aproximativ."}</p></article>
+              <article><b>3</b><h3>Ce să pregătești</h3><p>{service === "website" ? "Site-ul actual, dacă ai, câteva site-uri care îți plac și ce vrei să vândă site-ul." : service === "email-marketing" ? "Platforma de email pe care o folosești, mărimea listei și câteva emailuri trimise recent, dacă ai." : service === "mentenanta" ? "Adresa site-ului, cine l-a făcut și, dacă ai, accesul de administrator. Nu ni-l trimite pe email: îl cerem în siguranță după discuție." : "Site-ul, serviciile pe care vrei să le promovezi, zona în care lucrezi și bugetul aproximativ."}</p></article>
             </div>
             <p className="ty-help">Vrei altă oră sau ai o întrebare? Scrie-ne la <a href="mailto:hello@golunar.ro">hello@golunar.ro</a> sau pe <a href={waUrl("Bună! Am programat o discuție și vreau să schimb ora.")} target="_blank" rel="noopener">WhatsApp, {WHATSAPP}</a>.</p>
             {service === "google-ads" && (

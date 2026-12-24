@@ -18,8 +18,8 @@ export const HOURS: Record<number, [number, number] | null> = {
 /** Zile fără programări (YYYY-MM-DD). */
 export const CLOSED: string[] = ["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"];
 
-export type Service = "google-ads" | "website" | "email-marketing";
-export const SERVICES: Record<Service, { title: string; short: string; goals: string[]; ask: "budget" | "website" | "list" }> = {
+export type Service = "google-ads" | "website" | "email-marketing" | "mentenanta";
+export const SERVICES: Record<Service, { title: string; short: string; goals: string[]; ask: "budget" | "website" | "list" | "cms" }> = {
   "google-ads": {
     title: "Discuție gratuită despre promovare Google Ads",
     short: "Google Ads",
@@ -38,7 +38,15 @@ export const SERVICES: Record<Service, { title: string; short: string; goals: st
     goals: ["Mai multe comenzi din lista de abonați", "Automatizări: bun venit, coș abandonat", "Am o listă, dar nu trimit nimic", "Vreau să încep de la zero", "Încă nu știu, vreau o părere"],
     ask: "list",
   },
+  mentenanta: {
+    title: "Discuție gratuită despre mentenanța site-ului",
+    short: "Mentenanță website",
+    goals: ["Site-ul nu mai e actualizat de mult", "Vreau backup și monitorizare", "Site-ul a fost spart sau are probleme", "Site-ul e lent", "Încă nu știu, vreau o verificare"],
+    ask: "cms",
+  },
 };
+/** Platforma site-ului (pentru mentenanță; se salvează în câmpul „budget”). */
+export const CMS = ["WordPress", "WooCommerce", "Joomla", "Alt CMS", "Nu știu"];
 /** Mărimea listei de abonați (pentru email marketing; se salvează în câmpul „budget”). */
 export const LISTS = ["Nu am încă listă", "Sub 1.000 de contacte", "1.000 – 5.000", "5.000 – 20.000", "Peste 20.000"];
 export const BUDGETS = ["Sub 1.500 lei pe lună", "1.500 – 3.000 lei", "3.000 – 7.500 lei", "Peste 7.500 lei", "Nu știu încă"];
