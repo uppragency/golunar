@@ -2530,3 +2530,9 @@ b>.cu,strong>.cu{display:inline!important;font:inherit!important;color:inherit!i
 .rk-res .btn{align-self:flex-start;margin-top:6px}
 .rk-reset{all:unset;cursor:pointer;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:900px){.rk{grid-template-columns:1fr}.rk-res{position:static}.rk-b{padding-left:0}.rk-why{margin-left:0}.mt-dash{margin:0 auto}}
+/* Carusele pe mobil: doar pe orizontală. Animația .rv (translateY) crea derulare verticală în interior. */
+.ga .ga-car-t{overflow-y:hidden;overscroll-behavior-x:contain}
+@media (max-width:640px){
+  .ga .ga-types,.ga .ga-ben:not(.ga-ben2){overflow-y:hidden;overscroll-behavior-x:contain}
+  .rv-on .ga .ga-types>.rv,.rv-on .ga .ga-ben:not(.ga-ben2)>.rv{opacity:1;transform:none;transition:border-color .3s}
+}
