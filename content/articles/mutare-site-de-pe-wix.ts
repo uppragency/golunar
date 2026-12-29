@@ -52,6 +52,8 @@ Un site de prezentare se mută de obicei în una sau două săptămâni. La LUNA
 > **Pe scurt** Fă inventarul adreselor, preia conținutul, construiește site-ul nou, configurează redirecționările 301, mută domeniul fără să pierzi emailul și oprește Wix doar după ce totul e verificat.
 
 Dacă vrei și un design nou odată cu mutarea, vezi [redesign site](/redesign-site).
+
+Mutarea este inclusă la un [website pe abonament](/website-pe-abonament). Dacă muți un magazin, vezi [magazin online pe abonament](/magazin-online-pe-abonament).
 `,
   faq: [
     ["Pot muta site-ul de pe Wix pe altă platformă?", "Da, dar nu ca fișiere: conținutul (texte, poze, produse, articole) se preia, iar designul se refac pe noua platformă."],

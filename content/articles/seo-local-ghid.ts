@@ -65,6 +65,8 @@ Datele structurate (schema.org) îi spun explicit lui Google tipul afacerii, adr
 
 Majoritatea căutărilor locale se fac de pe telefon, adesea din mers. Un site care se încarcă greu pe mobil pierde clientul în favoarea următorului rezultat. Vezi [de ce se încarcă greu site-ul tău](/resurse/de-ce-se-incarca-greu-site-ul).
 
+Exemple de pagini locale: [creare site București](/creare-site-bucuresti), [Cluj](/creare-site-cluj), [Timișoara](/creare-site-timisoara) și [Constanța](/creare-site-constanta).
+
 ## Pasul 4: directoarele și mențiunile locale
 
 Listările în directoare (numite și citări) confirmă pentru Google că firma există la adresa declarată. În România, cele mai folosite sunt:
@@ -192,6 +194,8 @@ Pentru firmele cu mai multe sedii:
 | SEO local complet la agenție | De la câteva sute până la câteva mii de lei pe lună | Profil, site, conținut, directoare, linkuri, raportare |
 
 La LUNAR, opțiunea Vizibilitate locală Google costă 99 de lei pe lună, iar planul Creștere include SEO pentru site.
+
+Dacă nu ai încă site, vezi [prețurile complete](/preturi), cu SEO de bază inclus.
 
 ## SEO local și asistenții AI
 

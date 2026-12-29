@@ -175,6 +175,8 @@ La recepție, pe bon sau pe factură, un cod QR spre linkul de recenzie crește 
 | Construcții | Zona deservită, fotografii înainte și după, recenzii cu tipul lucrării |
 | Hoteluri și pensiuni | Facilități, fotografii ale camerelor, legături cu platformele de rezervare |
 
+Pentru site, vezi paginile dedicate: [restaurant](/site-restaurant), [salon](/site-salon-infrumusetare), [cabinet medical](/site-cabinet-medical), [instalator sau electrician](/site-instalator-electrician).
+
 ## Cât timp îți ia lunar
 
 | Activitate | Frecvență | Timp |

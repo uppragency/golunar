@@ -14,6 +14,8 @@ const a: Article = {
 
 La LUNAR, site-ul de prezentare se lansează în **10 zile lucrătoare de la brief**, cu garanție: dacă întârziem din vina noastră, luna următoare e gratuită.
 
+Dacă termenul te presează, vezi cum decurge un [site cu plată lunară](/site-cu-plata-lunara), lansat în 10 zile lucrătoare de la conținutul complet.
+
 ## Etapele și cât durează fiecare
 
 1. **Discuția și brief-ul**: o zi, dacă știi ce vrei. Vezi [cum pregătești brief-ul](/resurse/cum-pregatesti-brief-ul-unui-website).
@@ -30,6 +32,8 @@ La LUNAR, site-ul de prezentare se lansează în **10 zile lucrătoare de la bri
 - **Aprobările durează.** Un singur om decide, cu termen clar pentru fiecare rundă.
 - **Accesul la domeniu.** Datele contului de domeniu se caută de multe ori săptămâni. Găsește-le de la început.
 - **Cerințe noi pe parcurs.** Notează ideile noi pentru după lansare.
+
+Termenul se stabilește înainte de semnare. Vezi [ce întrebi o firmă de web design](/resurse/intrebari-firma-web-design) despre livrare și întârzieri.
 
 ## Cum scurtezi timpul
 

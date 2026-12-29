@@ -57,6 +57,8 @@ Costul mentenanței depinde mult de tehnologia pe care e construit site-ul.
 
 Nu înseamnă că WordPress e o alegere greșită. E flexibil și are un ecosistem uriaș. Înseamnă că, dacă alegi WordPress, mentenanța nu e opțională. Am comparat cele două variante în detaliu în [LUNAR vs WordPress](/resurse/lunar-vs-wordpress).
 
+Dacă vrei să păstrezi site-ul WordPress actual, vezi ce include serviciul nostru de [mentenanță și securitate pentru WordPress](/mentenanta-website).
+
 ## Ce să ceri într-un contract de mentenanță
 
 Un contract bun spune clar ce se face, cât de des și în cât timp. Verifică aceste puncte:
@@ -81,6 +83,8 @@ Modelul pe abonament rezolvă problema costurilor ascunse: crearea, găzduirea, 
 - răspuns în 48 de ore lucrătoare.
 
 Planul Esențial costă 269 de lei pe lună, cu preț final, iar după 12 plăți site-ul devine al tău. Compară costul pe trei ani cu varianta clasică în [calculatorul nostru](/resurse/abonament-vs-plata-unica).
+
+La un [site pe abonament](/site-pe-abonament), mentenanța nu se plătește separat.
 
 ## Cât timp îți ia dacă faci singur mentenanța
 

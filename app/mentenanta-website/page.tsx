@@ -21,7 +21,7 @@ import { SITE_URL } from "@/lib/env";
 import { MT, MT_ITEMS, MT_PATH as PATH } from "@/lib/mentenanta";
 
 const lei = (n: number) => `${n.toLocaleString("ro-RO")} lei`;
-const DESC = `Mentenanță și securitate pentru site-uri WordPress și alte CMS-uri: actualizări sigure, backup, monitorizare non-stop și raport lunar. ${lei(MT.price)} pe lună, fără perioadă minimă.`;
+const DESC = `Mentenanță website WordPress: actualizări sigure, backup, monitorizare și raport lunar. ${lei(MT.price)} pe lună, fără perioadă minimă.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Mentenanță website WordPress și securitate | LUNAR" },

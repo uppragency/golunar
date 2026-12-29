@@ -81,6 +81,8 @@ Practic:
 
 Vezi comparația completă a costurilor pentru site în [cât costă un site de prezentare](/resurse/cat-costa-un-site-de-prezentare).
 
+Pentru site, compară [prețurile pe planuri](/preturi) cu bugetul pe care îl pui lunar în promovarea postărilor.
+
 ## Drumul unui client, pas cu pas
 
 Ca să vezi cum lucrează canalele împreună, iată un exemplu tipic pentru un salon:
@@ -111,6 +113,8 @@ Pașii minimi ca să-ți protejezi afacerea:
 3. Creează și completează Google Business Profile.
 4. Pune linkul site-ului pe toate rețelele sociale.
 5. Începe să ceri recenzii pe Google, nu doar pe Facebook.
+
+Poți începe cu un [website pe abonament](/website-pe-abonament) și legi pagina de Facebook de el.
 
 ## Concluzie
 

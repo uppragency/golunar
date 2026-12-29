@@ -19,6 +19,8 @@ Cere recenzia când clientul e cel mai mulțumit:
 
 Nu cere recenzia înainte să fie gata lucrarea și nu o cere de la clienții cu o problemă nerezolvată.
 
+Momentul diferă pe domenii. Vezi exemplele pentru [restaurante](/site-restaurant) și [service auto](/site-service-auto).
+
 ## Pasul 3: mesaje de copiat
 
 **WhatsApp sau SMS, după serviciu:**

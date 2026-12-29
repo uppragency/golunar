@@ -83,6 +83,8 @@ Un site de prezentare pentru o clinică stomatologică nu are aceeași complexit
 
 Dacă activezi într-unul dintre aceste domenii, vezi exemplele concrete din paginile noastre dedicate, de exemplu [site pentru clinică stomatologică](/site-clinica-stomatologica), și din [portofoliu](/portofoliu).
 
+Pentru costuri pe domenii, cu exemple, vezi paginile pentru [avocați](/site-avocat), [firme de contabilitate](/site-firma-contabilitate), [restaurante](/site-restaurant), [firme de construcții](/site-firma-constructii) și [saloane](/site-salon-infrumusetare).
+
 ## Plată unică sau abonament: ce iese mai ieftin
 
 Modelul clasic e plata unică: plătești crearea, apoi plătești separat tot ce urmează. Modelul pe abonament include crearea, găzduirea, mentenanța și un număr de modificări într-un preț lunar fix.
@@ -90,6 +92,8 @@ Modelul clasic e plata unică: plătești crearea, apoi plătești separat tot c
 Plata unică e potrivită dacă ai buget de investiție, ai pe cineva în firmă care se ocupă de site și nu plănuiești schimbări dese. Abonamentul e potrivit dacă vrei un cost previzibil, fără investiție inițială, și vrei ca site-ul să fie îmbunătățit constant, nu refăcut o dată la cinci ani.
 
 Am făcut calculul complet, cu un instrument în care îți pui propriile cifre, în [Abonament sau plată unică: costul real pe 3 ani](/resurse/abonament-vs-plata-unica).
+
+Varianta fără avans, explicată cu cifre: [site de prezentare în rate](/site-de-prezentare-in-rate) și [cât costă un site în rate](/cat-costa-un-site-in-rate).
 
 ## Cât costă un site de prezentare la LUNAR
 

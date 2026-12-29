@@ -51,7 +51,10 @@ Lista completă de întrebări e în [ce întrebi o firmă de web design înaint
 
 Dacă alegi un prieten pentru că nu ai buget acum, există varianta abonamentului lunar: la LUNAR, prima lună costă 4,99 lei, apoi 269 lei pe lună, cu design, domeniu, hosting, mentenanță, actualizări și răspuns în 48 de ore incluse. Domeniul e al tău din prima zi, iar site-ul e al tău după 12 plăți. Costul total pe 3 ani e comparat în [abonament sau plată unică](/resurse/abonament-vs-plata-unica).
 
-> **Pe scurt** Un site făcut de un prieten e ieftin la început și scump în timp: modificări care întârzie, actualizări uitate, acces pe numele altcuiva și clienți pierduți. Dacă alegi totuși varianta asta, pune domeniul pe firmă și stabiliți în scris cine se ocupă de site.`,
+> **Pe scurt** Un site făcut de un prieten e ieftin la început și scump în timp: modificări care întârzie, actualizări uitate, acces pe numele altcuiva și clienți pierduți. Dacă alegi totuși varianta asta, pune domeniul pe firmă și stabiliți în scris cine se ocupă de site.
+
+Condițiile complete sunt pe pagina [website în rate](/website-in-rate).
+`,
   faq: [
     ["E o idee bună să-mi facă un prieten site-ul firmei?", "Poate fi, dacă îl face profesionist, cu contract, iar domeniul și hostingul sunt pe numele firmei tale. Altfel, costurile apar în timp: modificări întârziate, actualizări uitate și acces pe numele altcuiva."],
     ["Ce risc dacă domeniul e pe numele altcuiva?", "Dacă relația se strică sau persoana nu mai e de găsit, poți pierde controlul asupra site-ului și a emailului de pe domeniu. Domeniul trebuie să fie pe numele firmei de la început."],

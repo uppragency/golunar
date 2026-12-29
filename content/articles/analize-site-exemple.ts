@@ -15,6 +15,8 @@ const a: Article = {
 
 **Ce am recomandat.** Decorurile mutate în afara zonelor de conținut, primele produse cu preț mai sus, informații de livrare unificate și diacritice în meniu și în denumiri.
 
+Pentru magazine, vezi ce include un [magazin online la cheie](/magazin-online-la-cheie) sau varianta de [magazin online în rate](/magazin-online-in-rate).
+
 ## 3. Firmă B2B de echipamente tehnice
 
 **Ce am găsit.** Un site curat și rapid, cu mesaj clar. Problema principală nu era de design: formularul de cerere de ofertă afișa o eroare tehnică și nu trimitea nimic. Lipseau datele firmei, clienții, proiectele și orice formă de măsurare a vizitelor.
@@ -59,6 +61,8 @@ const a: Article = {
 - **Lucruri bune ascunse**: oferte, acreditări sau condiții excelente, puse prea jos.
 
 Datele măsurate pe un eșantion mai mare sunt în [studiul despre site-urile firmelor mici din România](/resurse/studiu-site-uri-firme-mici-romania-2026).
+
+Cauzele sunt explicate pe larg în [de ce site-ul nu aduce clienți](/resurse/de-ce-site-ul-nu-aduce-clienti).
 
 ## Primește o analiză pentru site-ul tău
 

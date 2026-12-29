@@ -91,12 +91,16 @@ Actul european privind accesibilitatea, aplicabil din iunie 2025, cere ca anumit
 
 Chiar dacă nu ești obligat, un site accesibil (contrast bun, text alternativ la imagini, navigare cu tastatura, formulare etichetate) e mai ușor de folosit pentru toată lumea și e mai bine înțeles de Google și de asistenții AI.
 
+Detalii despre scutiri în ghidul despre [Legea 232/2022](/resurse/accesibilitate-site-legea-232-2022).
+
 ## 7. Alte obligații, în funcție de domeniu
 
 - **Domeniul medical:** reguli privind publicitatea serviciilor medicale și datele de sănătate, care sunt categorii speciale în GDPR.
 - **Alimentație:** informații despre alergeni pentru restaurantele care afișează meniuri online.
 - **Servicii financiare:** obligații specifice de informare, inclusiv pictograme dedicate pentru unele categorii.
 - **Profesii liberale:** regulile de publicitate ale corpului profesional.
+
+Exemple pe domenii: regulile UNBR pentru un [site de avocat](/site-avocat) și cerințele ANPC pentru meniul online al unui [restaurant](/site-restaurant).
 
 ## Lista de verificare
 
@@ -181,6 +185,8 @@ Cea mai bună protecție e documentarea: păstrează dovezile consimțămintelor
 | Dreptul de retragere în 14 zile | Nu se aplică de obicei | Da, pentru consumatori |
 | Informare SAL (ANPC) | Dacă vinzi servicii către consumatori | Da |
 | Accesibilitate | De regulă nu, cu excepții | Da, cu excepția microîntreprinderilor |
+
+Pentru magazine, vezi [cât costă un magazin online](/cat-costa-un-magazin-online), cu tot cu paginile obligatorii.
 
 ## Concluzie
 

@@ -23,6 +23,8 @@ Un buton „Contact” în meniu nu e suficient. Fiecare pagină trebuie să se 
 
 Clienții care nu găsesc niciun preț orientativ sună la firma care îl afișează. Nu trebuie lista completă: prețuri de pornire și factorii care schimbă prețul sunt suficiente.
 
+Ca exemplu, vezi cum sunt prezentate [prețurile noastre](/preturi).
+
 ## 6. Lipsesc dovezile
 
 Recenzii, lucrări cu poze reale, certificări, ani de activitate, datele firmei. Fără ele, un site nou arată ca orice alt site. Strânge recenzii cu mesajele din [cum ceri recenzii Google](/resurse/cum-ceri-recenzii-google).
@@ -38,6 +40,8 @@ Lipsa HTTPS, design de acum zece ani, informații expirate (oferte vechi, an tre
 ## 9. Nu măsori nimic
 
 Dacă nu știi câte cereri vin din site și de pe ce pagini, nu știi ce să repari. Urmărește formularele, apelurile și click-urile pe WhatsApp în Google Analytics.
+
+Două exemple de campanii măsurate până la programare: [implanturi dentare](/promovare-google-ads/studii-de-caz/as-dental-implanturi) și [servicii juridice](/promovare-google-ads/studii-de-caz/documentar-stiri-juridice).
 
 ## Ce repari întâi
 

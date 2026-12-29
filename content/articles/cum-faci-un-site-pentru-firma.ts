@@ -35,6 +35,8 @@ Pașii compleți sunt în [cum înregistrezi un domeniu .ro](/resurse/cum-inregi
 
 Comparația detaliată e în [abonament sau plată unică](/resurse/abonament-vs-plata-unica) și în [DIY, AI builder sau agenție](/resurse/diy-ai-builder-sau-agentie).
 
+Dacă nu vrei să plătești totul la început, citește cum funcționează un [site în rate](/site-in-rate).
+
 ## Pasul 4: structura paginilor
 
 Un site de prezentare are de obicei între 5 și 8 pagini: Acasă, Servicii (sau o pagină pentru fiecare serviciu important), Despre noi, Prețuri, Portofoliu sau Lucrări, Întrebări frecvente, Contact. Lista completă, cu ce pui pe fiecare, e în [ce pagini trebuie să aibă un site de prezentare](/resurse/site-de-prezentare-ce-pagini-trebuie-sa-aiba). Structuri recomandate pe domenii găsești, de exemplu, pentru [cabinete medicale](/site-cabinet-medical), [service-uri auto](/site-service-auto) sau [instalatori și electricieni](/site-instalator-electrician).
@@ -73,6 +75,8 @@ Orice site de firmă din România trebuie să afișeze datele firmei, să aibă 
 - Verifică formularele: trimite câte un test din fiecare.
 - Măsoară cererile, nu doar vizitele.
 - Cere primele recenzii Google de la clienții mulțumiți.
+
+După lansare, compară-te cu firmele din primele rezultate: [analiza site-ului concurenței](/resurse/analiza-site-concurenta) durează 30 de minute.
 
 ## Cât durează tot procesul
 

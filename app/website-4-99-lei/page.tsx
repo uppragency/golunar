@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/env";
 import { ORG_ID } from "@/lib/seo";
 
 const E = PLANS.essential;
-const DESC = `Website-ul tău la 4,99 lei în prima lună: design personalizat, domeniu, hosting și lansare în 10 zile. Apoi ${E.ron} lei pe lună, preț final. Ofertă pentru clienți noi.`;
+const DESC = `Website la 4,99 lei în prima lună: design personalizat, domeniu, hosting și lansare în 10 zile. Apoi ${E.ron} lei pe lună, preț final. Pentru clienți noi.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Website la 4,99 lei în prima lună · LUNAR" },

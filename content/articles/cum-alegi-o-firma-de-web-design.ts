@@ -113,6 +113,8 @@ Avem un model complet, gata de completat, în [Cum pregătești brief-ul unui we
 
 **Semnal de alarmă:** „ne sunați când e ceva”, fără niciun angajament.
 
+Compară și modelul de plată: [prețurile LUNAR](/preturi) sunt publice, iar un [site fără avans](/site-fara-avans) reduce riscul dacă nu cunoști furnizorul.
+
 ## Tabel de comparație pentru oferte
 
 Copiază tabelul și completează-l pentru fiecare firmă:

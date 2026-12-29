@@ -10,7 +10,10 @@ import { Arrow } from "./visuals";
 const fmtDate = (d: string) => new Date(d).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" });
 
 export default function ResourceShell({ r, children, faq }: { r: Resource; children: React.ReactNode; faq?: [string, string][] }) {
-  const related = RESOURCES.filter((x) => x.slug !== r.slug && x.cluster === r.cluster).slice(0, 3);
+  // Următoarele trei din același grup, circular: fiecare articol primește același număr de linkuri.
+  const group = RESOURCES.filter((x) => x.cluster === r.cluster);
+  const at = group.findIndex((x) => x.slug === r.slug);
+  const related = [1, 2, 3].filter((n) => n < group.length).map((n) => group[(at + n) % group.length]);
   const jsonLd = [
     {
       "@context": "https://schema.org",

@@ -38,6 +38,8 @@ Clientul compară două sau trei firme înainte să sune. Site-ul tău trebuie s
 
 Dacă ai clienți și din Roșu, Dudu sau Sectorul 6, fă câte o secțiune sau o pagină pentru fiecare, cu informații reale. Cum le scrii fără să fie considerate spam afli din ghidul despre [pagini pentru zone deservite](/resurse/pagini-zone-deservite-bucuresti-ilfov).
 
+Costul pe lună, fără avans, este explicat la [site în rate București](/site-in-rate-bucuresti), valabil și în Ilfov.
+
 ## 3. Recenziile de la vecini
 
 În comunitățile noi, recomandarea vecinului contează enorm. Cere recenzia imediat după serviciu, cu un link direct trimis pe WhatsApp. Răspunde la fiecare recenzie, mai ales la cele negative, calm și concret. Clienții citesc răspunsurile tale la fel de atent ca recenziile.

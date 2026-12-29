@@ -118,6 +118,8 @@ Orice site al unei firme din România are nevoie de termeni și condiții (dacă
 | Avocați, contabili, consultanți | Arii de practică, echipă cu experiență, articole, programare consultație |
 | Service auto | Servicii, prețuri orientative, mărci deservite, programare |
 
+Structuri complete, cu exemple de pagini: [site pentru avocat](/site-avocat), [site pentru restaurant](/site-restaurant), [site pentru firmă de construcții](/site-firma-constructii), [site pentru firmă de contabilitate](/site-firma-contabilitate) și [site pentru salon](/site-salon-infrumusetare).
+
 ## Greșeli frecvente de structură
 
 - **O singură pagină de servicii pentru tot.** Pierzi căutările specifice din Google.
@@ -195,6 +197,8 @@ Fă acest exercițiu în 15 minute:
 3. Pentru fiecare serviciu principal, verifică dacă are pagina lui.
 4. De pe fiecare pagină, verifică dacă ajungi la contact dintr-un singur click.
 5. Testează totul pe telefon.
+
+Pentru comparație, vezi și [cum analizezi site-ul concurenței](/resurse/analiza-site-concurenta).
 
 ## Ordinea în care construiești paginile
 

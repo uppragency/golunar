@@ -83,7 +83,10 @@ Uneltele automate raportează uneori lucruri care nu te afectează:
 
 Dacă lista conține probleme care țin de platformă (o temă grea care nu se poate optimiza, lipsa variantei de mobil, o structură de adrese greșită), reparațiile pot costa mai mult decât un site nou. Ghidul [cât costă un audit SEO](/resurse/cat-costa-un-audit-seo) explică și când merită să refaci decât să repari.
 
-> **Pe scurt** Citești scorurile pe zone (bun, de îmbunătățit, slab), nu la punct. Împarți problemele în urgent, important și de îmbunătățit, începi cu paginile care aduc trafic și refaci testul după fiecare rundă. Un [audit site gratuit](/audit) îți dă deja problemele ordonate după importanță.`,
+> **Pe scurt** Citești scorurile pe zone (bun, de îmbunătățit, slab), nu la punct. Împarți problemele în urgent, important și de îmbunătățit, începi cu paginile care aduc trafic și refaci testul după fiecare rundă. Un [audit site gratuit](/audit) îți dă deja problemele ordonate după importanță.
+
+Pentru un site WordPress, o parte din listă intră la [mentenanță lunară](/mentenanta-website).
+`,
   faq: [
     ["Ce scor SEO e bun într-un audit?", "Pe scara Google Lighthouse, 90 până la 100 e bun, 50 până la 89 e de îmbunătățit, sub 50 e slab. Un scor SEO de 100 arată doar că elementele tehnice de bază sunt corecte, nu că site-ul e pe prima pagină."],
     ["De ce diferă scorul de viteză de la un test la altul?", "Testul de laborator rulează pe un server, cu o rețea simulată, iar rezultatul variază cu câteva puncte. Contează zona în care te afli și problemele listate, nu un punct în plus sau în minus."],

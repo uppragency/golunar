@@ -43,6 +43,8 @@ Profilul Google aduce apeluri din hartă. Site-ul convinge clientul care compar�
 
 Paginile copiate cu numele localității schimbat nu ajută și pot fi tratate de Google ca spam. Cum faci paginile corect afli din ghidul despre [pagini pentru zone deservite](/resurse/pagini-zone-deservite-bucuresti-ilfov).
 
+Dacă site-ul lipsește cu totul, vezi [site pentru firmă nouă](/site-firma-noua).
+
 ## Pasul 4: recenziile, cel mai puternic semnal local
 
 În Ilfov, multe firme mici au 5 sau 10 recenzii. Cu 30 de recenzii recente, cu text, ești deja peste majoritatea concurenților din localitatea ta. Cere recenzia imediat după serviciu, printr-un link direct trimis pe WhatsApp, și răspunde la fiecare, inclusiv la cele negative.

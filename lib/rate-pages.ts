@@ -4,7 +4,7 @@ import { SERVICE_PAGES } from "@/lib/service-pages";
 /**
  * Pagini SEO pentru căutările „site în rate”, „website pe abonament” și înrudite.
  * Intenționat fără linkuri din header, footer sau homepage: sunt găsite prin Google, sitemap și llms.txt,
- * și se leagă doar între ele.
+ * și primesc linkuri contextuale din articole, paginile de orașe și paginile pe industrii.
  */
 export type RatePage = {
   slug: string;
@@ -24,6 +24,8 @@ export type RatePage = {
   related?: string;
   /** Grupul pentru „Citește și” (paginile de servicii se leagă între ele). */
   group?: "service";
+  /** Ghiduri din Resurse legate de temă. */
+  guides?: [href: string, label: string][];
   /** Chenarul de acțiune, dacă diferă de oferta standard. */
   cta?: { b: string; p: string; href: string; label: string };
 };

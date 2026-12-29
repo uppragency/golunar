@@ -112,6 +112,8 @@ Repararea are sens când problemele sunt punctuale: imagini, câteva pluginuri, 
 
 Dacă refaci site-ul, mută-l corect, ca să nu pierzi pozițiile din Google: vezi [checklistul de migrare](/resurse/schimbi-furnizorul-web-fara-sa-pierzi-trafic) și oferta noastră de [migrare gratuită](/migrare-website).
 
+Dacă alegi reparația și întreținerea, vezi [mentenanța pentru WordPress](/mentenanta-website). Dacă îl refaci, compară cu un [site pe abonament](/site-pe-abonament).
+
 ## Cum construim site-uri rapide la LUNAR
 
 Site-urile LUNAR sunt generate dinainte pe server, servite printr-o rețea globală, cu imagini optimizate automat și fără pluginuri. Ținta noastră e un scor PageSpeed peste 90 pe mobil la lansare. Vezi tehnologiile pe care le folosim în pagina [Tehnologii](/tehnologii).

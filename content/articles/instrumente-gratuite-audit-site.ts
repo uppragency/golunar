@@ -18,6 +18,8 @@ Mai jos ai fiecare unealtă, la ce e bună și unde se oprește versiunea gratui
 | Bing Webmaster Tools | Indexare în Bing, scanare de site, cuvinte cheie | Doar site-urile tale |
 | Ahrefs Webmaster Tools | Audit tehnic și linkuri externe către site | Doar site-urile tale, verificate |
 
+Pe lângă acestea, vezi și [uneltele gratuite LUNAR](/unelte) pentru indexare, accesibilitate și email.
+
 ## 1. Auditul de site gratuit LUNAR
 
 [Auditul de site gratuit](/audit) e cel mai rapid punct de pornire: introduci adresa și primești pe loc scorurile Google Lighthouse pe mobil, verificarea SEO tehnică (titlu, descriere, H1, canonical, indexare, date structurate, HTTPS) și lista cu ce merită reparat întâi. În 24 de ore primești pe email și analiza completă: capturi adnotate de pe site-ul tău, primul ecran, drumul până la comandă și un PDF cu planul de acțiune.

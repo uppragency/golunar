@@ -14,6 +14,8 @@ const a: Article = {
 5. Plătești și confirmi.
 6. Setezi DNS-ul către găzduirea site-ului și a emailului.
 
+Dacă ai nevoie de domeniu pentru că abia deschizi firma, nu trebuie să le faci separat: pachetul [site pentru firmă nouă](/site-firma-noua) include domeniul .ro, site-ul, emailul pe domeniu și profilul Google.
+
 ## Pasul 1: alegi numele
 
 Un nume bun de domeniu este:
@@ -84,6 +86,8 @@ Dacă site-ul și emailul sunt la furnizori diferiți, setează fiecare înregis
 
 Domeniul nu include găzduirea site-ului și nici emailul. Acestea sunt servicii separate.
 
+Dacă îți faci și site, compară costul total, nu doar domeniul. La LUNAR, domeniul .ro intră în abonament la un [site pentru firmă nouă](/site-firma-noua), fără factură separată.
+
 ## .ro sau .com?
 
 Pentru o firmă care lucrează cu clienți din România, **.ro** e alegerea naturală: e recunoscut, inspiră încredere locală și semnalează publicul țintă. Un .com are sens dacă vinzi internațional. Dacă bugetul permite, înregistrează ambele și redirecționează-l pe unul spre celălalt, ca să protejezi numele.
@@ -100,7 +104,7 @@ Dacă titularul nu ești tu, ai nevoie mai întâi de schimbarea titularului, cu
 
 ## Domeniul la LUNAR
 
-La LUNAR, domeniul este inclus în abonament și e înregistrat **pe numele firmei tale din prima zi**. Dacă ai deja un domeniu, îl folosim pe acela și te ajutăm cu setările DNS, fără să atingem emailurile existente. Dacă vii de la alt furnizor, vezi și oferta de [migrare gratuită](/migrare-website).
+La un [site pentru firmă nouă](/site-firma-noua) făcut de LUNAR, domeniul este inclus în abonament și e înregistrat **pe numele firmei tale din prima zi**. Dacă ai deja un domeniu, îl folosim pe acela și te ajutăm cu setările DNS, fără să atingem emailurile existente. Dacă vii de la alt furnizor, vezi și oferta de [migrare gratuită](/migrare-website).
 
 ## Exemple de nume bune și mai puțin bune
 
@@ -134,6 +138,8 @@ Domeniul e o țintă pentru fraude: emailuri false care anunță că „domeniul
 
 Înregistrarea unui domeniu .ro durează câteva minute și costă în jur de 12 euro plus TVA pe an la registru. Esențial e să-l înregistrezi pe firma ta, cu un email pe care îl controlezi, și să nu ratezi reînnoirea. Restul (DNS, găzduire, email) se poate schimba oricând, dar titularul greșit poate costa luni de bătăi de cap.
 
+Abia deschizi firma? Vezi [ce include pachetul pentru o firmă nouă](/site-firma-noua): site, domeniu .ro, email și profil Google.
+
 Ai domeniul și vrei să vezi cum stă site-ul? Rulează [auditul gratuit](/audit). Vrei să afli cât costă și site-ul în sine? Citește [cât costă un site de prezentare](/resurse/cat-costa-un-site-de-prezentare).
 
 După domeniu, configurează și [emailul pe domeniu](/email-pe-domeniu), apoi verifică setările cu unealta [De ce ajung emailurile în spam?](/unelte/verificare-email-spam).
@@ -142,6 +148,7 @@ După domeniu, configurează și [emailul pe domeniu](/email-pe-domeniu), apoi v
     ["Cât costă un domeniu .ro pe an?", "Tariful ROTLD pentru vânzarea directă este de 12 euro plus TVA pe an. Registrarii parteneri au prețuri proprii, uneori cu promoții în primul an, așa că verifică și prețul de reînnoire."],
     ["Pentru câți ani pot înregistra un domeniu .ro?", "Pentru o perioadă între 1 și 10 ani. După expirare ai 90 de zile să-l reînnoiești înainte să fie șters, dar site-ul și emailul pot înceta să funcționeze imediat."],
     ["Pe numele cui trebuie înregistrat domeniul firmei?", "Pe firmă, cu CUI-ul ei, și cu o adresă de email controlată de firmă. Evită înregistrarea pe numele agenției sau al unui angajat."],
+    ["Pot primi domeniul .ro inclus la site?", "Da, la LUNAR. Abonamentul include domeniul .ro, înregistrat pe firma ta, plus găzduirea, certificatul SSL și site-ul. Dacă ai deja domeniul, îl folosim pe acela."],
     ["Domeniul include și găzduirea site-ului?", "Nu. Domeniul e doar adresa. Găzduirea site-ului și emailul sunt servicii separate, care se leagă de domeniu prin setările DNS."],
     ["Pot cumpăra un domeniu .ro care e deja ocupat?", "Poți negocia direct cu titularul sau aștepta ca domeniul să expire și să fie șters, dacă titularul nu îl reînnoiește. Data de expirare se vede în WHOIS."],
   ],

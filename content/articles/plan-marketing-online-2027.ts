@@ -28,6 +28,8 @@ Fără aceste trei cifre, nu știi ce canal merită păstrat.
 | T3 (iul.–sep.) | Reclame plătite, testate mic | Google Ads restrâns pe zona ta și pe serviciile cu marjă bună, buget de test lunar |
 | T4 (oct.–dec.) | Clienții existenți | Email către clienți vechi, oferte de sezon, recomandări |
 
+Pentru magazine online, emailul automat merită pornit devreme: [servicii de email marketing](/servicii-email-marketing).
+
 ## Pasul 4: bugetul
 
 Pentru o firmă mică, un buget lunar realist acoperă trei lucruri:
@@ -35,6 +37,8 @@ Pentru o firmă mică, un buget lunar realist acoperă trei lucruri:
 - **Site și mentenanță**: costul fix al prezenței online.
 - **Reclame**: pornește mic, crește doar ce aduce cereri la un cost acceptabil. Detalii în [Google Ads pentru firme mici](/resurse/google-ads-pentru-firme-mici).
 - **Timp**: o oră pe săptămână pentru recenzii, profil Google și răspunsuri.
+
+Dacă site-ul intră în bugetul din ianuarie, o [plată lunară fără avans](/site-fara-avans) lasă bani pentru reclame. Toate uneltele gratuite sunt [aici](/unelte).
 
 ## Pasul 5: vizibilitatea în AI
 

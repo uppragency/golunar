@@ -47,6 +47,8 @@ După curățare, în Search Console, la Probleme de securitate, ceri o revizuir
 - **Copii de siguranță zilnice**, păstrate în afara serverului.
 - **Monitorizare**: să afli de problemă înaintea clienților.
 
+Dacă nu ai cine să facă actualizările, serviciul de [mentenanță și securitate WordPress](/mentenanta-website) le preia, cu backup și monitorizare. Costurile din piață sunt în ghidul [cât costă mentenanța unui site](/resurse/cat-costa-mentenanta-unui-site).
+
 ## Când merită să schimbi platforma
 
 Dacă site-ul a fost spart de mai multe ori, dacă nimeni nu se ocupă de actualizări sau dacă reparația costă aproape cât un site nou, e momentul să te gândești la mutare. Un site fără plugin-uri de întreținut, cu actualizări și backup incluse, elimină cea mai mare parte din risc.

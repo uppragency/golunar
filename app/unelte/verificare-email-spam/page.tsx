@@ -9,7 +9,7 @@ const TITLE = "De ce ajung emailurile mele în spam? Verificare SPF, DKIM, DMARC
 const DESC = "Verifică gratuit setările de email ale domeniului firmei: SPF, DKIM, DMARC și MX. Afli de ce emailurile ajung în spam și ce trebuie reparat.";
 
 export const metadata: Metadata = {
-  title: { absolute: "De ce ajung emailurile în spam? Verificare SPF, DKIM, DMARC · LUNAR" },
+  title: { absolute: "Emailuri în spam? Verificare SPF, DKIM, DMARC · LUNAR" },
   description: DESC,
   alternates: { canonical: PATH },
   openGraph: { title: TITLE, description: DESC, url: PATH, type: "website" },

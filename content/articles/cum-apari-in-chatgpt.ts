@@ -128,6 +128,8 @@ Asistenții răspund la întrebări. Cele mai valoroase pagini sunt cele care r�
 
 Fiecare pagină: răspunsul în prima frază, apoi detaliile, cifre concrete, experiența ta și un pas următor.
 
+Exemple de întrebări reale pe domenii: [contabilitate](/site-firma-contabilitate), [construcții](/site-firma-constructii), [avocatură](/site-avocat).
+
 ## Exemplu de date structurate, explicat
 
 Datele structurate sunt un bloc de cod invizibil pentru vizitatori, dar citit de motoarele de căutare și de asistenți. Pentru o clinică, ar spune, în esență:

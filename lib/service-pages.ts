@@ -21,9 +21,10 @@ const FAQ_STOP: [string, string] = ["Ce se întâmplă dacă vreau să renunț?"
 export const SERVICE_PAGES: RatePage[] = [
   {
     slug: "site-firma-noua",
+    guides: [["/resurse/cum-inregistrezi-un-domeniu-ro", "cum înregistrezi un domeniu .ro"], ["/resurse/site-pentru-pfa", "site pentru PFA"], ["/resurse/google-business-profile-ghid", "profilul Google Business"]],
     group: "service",
     keyword: "site firmă nouă",
-    metaTitle: "Site pentru firmă nouă: site, domeniu, email și Google · LUNAR",
+    metaTitle: "Site firmă nouă, cu domeniu și email incluse · LUNAR",
     desc: `Ai înființat firma? Primești site, domeniu .ro, email pe domeniu și profil Google configurate dintr-odată. Prima lună 4,99 lei, apoi ${E} lei pe lună.`,
     eyebrow: "Site pentru firmă nouă",
     h1: "Firmă nouă? Pornești online dintr-odată.",
@@ -62,9 +63,10 @@ export const SERVICE_PAGES: RatePage[] = [
   },
   {
     slug: "refacere-site",
+    guides: [["/resurse/de-ce-site-ul-nu-aduce-clienti", "de ce site-ul nu aduce clienți"], ["/resurse/schimbi-furnizorul-web-fara-sa-pierzi-trafic", "mutarea site-ului fără pierderi de trafic"]],
     group: "service",
     keyword: "refacere site",
-    metaTitle: "Refacere site: site vechi refăcut, fără pierderi în Google · LUNAR",
+    metaTitle: "Refacere site vechi, fără pierderi în Google · LUNAR",
     desc: `Refacere site pentru firme: site vechi, lent sau spart, refăcut de la zero, cu pozițiile din Google păstrate. Fără avans, de la ${E} lei pe lună.`,
     eyebrow: "Refacere site",
     h1: "Refacere site.",
@@ -103,6 +105,7 @@ export const SERVICE_PAGES: RatePage[] = [
   },
   {
     slug: "redesign-site",
+    guides: [["/resurse/mutare-site-de-pe-wix", "cum muți site-ul de pe Wix"], ["/resurse/analiza-site-concurenta", "analiza site-ului concurenței"]],
     group: "service",
     keyword: "redesign site",
     metaTitle: `Redesign site pentru firme, de la ${E} lei pe lună · LUNAR`,
@@ -144,9 +147,10 @@ export const SERVICE_PAGES: RatePage[] = [
   },
   {
     slug: "magazin-online-la-cheie",
+    guides: [["/cat-costa-un-magazin-online", "cât costă un magazin online"], ["/servicii-email-marketing", "email marketing pentru magazine online"], ["/resurse/obligatii-legale-site-firma", "obligațiile legale"]],
     group: "service",
     keyword: "magazin online la cheie",
-    metaTitle: "Magazin online la cheie: plăți, curieri, facturare, ANPC · LUNAR",
+    metaTitle: "Magazin online la cheie: plăți, curieri, facturi · LUNAR",
     desc: `Magazin online la cheie pentru România: plăți cu cardul, curieri, facturare automată și pagini ANPC, conectate de la început. De la ${E} lei pe lună.`,
     eyebrow: "Magazin online la cheie",
     h1: "Magazin online la cheie.",
@@ -188,6 +192,7 @@ export const SERVICE_PAGES: RatePage[] = [
   },
   {
     slug: "email-pe-domeniu",
+    guides: [["/resurse/cum-inregistrezi-un-domeniu-ro", "cum înregistrezi un domeniu .ro"], ["/unelte/verificare-email-spam", "verificare SPF, DKIM și DMARC"]],
     group: "service",
     keyword: "email pe domeniu",
     metaTitle: "Email pe domeniu pentru firme, configurat corect · LUNAR",
@@ -221,6 +226,7 @@ export const SERVICE_PAGES: RatePage[] = [
   },
   {
     slug: "gazduire-site",
+    guides: [["/resurse/cat-costa-mentenanta-unui-site", "cât costă mentenanța unui site"], ["/resurse/de-ce-se-incarca-greu-site-ul", "de ce se încarcă greu un site"]],
     group: "service",
     keyword: "găzduire site",
     metaTitle: "Găzduire site în UE, inclusă în abonament · LUNAR",
@@ -254,6 +260,7 @@ export const SERVICE_PAGES: RatePage[] = [
   },
   {
     slug: "mentenanta-site",
+    guides: [["/resurse/cat-costa-mentenanta-unui-site", "cât costă mentenanța unui site"], ["/resurse/site-wordpress-spart", "ce faci dacă site-ul WordPress e spart"]],
     group: "service",
     keyword: "mentenanță site",
     metaTitle: "Mentenanță site lunară, cu îmbunătățiri incluse · LUNAR",
@@ -289,6 +296,7 @@ export const SERVICE_PAGES: RatePage[] = [
   },
   {
     slug: "creare-logo",
+    guides: [["/resurse/cum-pregatesti-brief-ul-unui-website", "cum pregătești brief-ul"]],
     group: "service",
     keyword: "creare logo",
     metaTitle: "Creare logo și identitate vizuală pentru firme · LUNAR",
@@ -328,6 +336,7 @@ export const SERVICE_PAGES: RatePage[] = [
   },
   {
     slug: "site-ong",
+    guides: [["/resurse/site-gratuit-pentru-firma", "ce primești cu un site gratuit"], ["/resurse/accesibilitate-site-legea-232-2022", "accesibilitatea site-ului"]],
     group: "service",
     keyword: "site ONG",
     metaTitle: "Site pentru ONG cu 20% reducere la abonament · LUNAR",

@@ -24,6 +24,8 @@ const a: Article = {
 
 Pentru o firmă care vrea domeniu propriu, fără reclame și cu formular de contact, varianta gratuită devine aproape mereu un plan plătit al platformei. Adaugă orele tale lunare pentru actualizări și costul cererilor pierdute de la clienții care nu au avut încredere.
 
+Altă variantă ieftină la început este [site-ul făcut de un prieten](/resurse/site-facut-de-un-prieten), cu propriile costuri ascunse.
+
 ## Când are sens un site gratuit
 
 - **Testezi o idee** înainte să înființezi firma.
@@ -35,6 +37,8 @@ Pentru o firmă care vrea domeniu propriu, fără reclame și cu formular de con
 ## Alternativa la gratuit: plata lunară mică
 
 Dacă motivul pentru care te gândești la un site gratuit e că nu ai buget acum, există varianta abonamentului: plătești lunar, fără investiție mare la început. La LUNAR, prima lună costă 4,99 lei, apoi 269 lei pe lună, cu design personalizat, domeniu, hosting, mentenanță și îmbunătățiri lunare incluse. După 12 plăți, site-ul e al tău. Comparația cu un builder e în [LUNAR vs Wix](/resurse/lunar-vs-wix).
+
+Vezi ce include un [site fără avans](/site-fara-avans) și ce se întâmplă după 12 plăți.
 
 ## Ce faci oricum, gratuit
 

@@ -60,6 +60,8 @@ Din cele 30 de minute ar trebui să ai trei liste scurte:
 
 > **Atenție la scoruri** Un concurent cu scor SEO de 100 poate fi pe locul cinci, iar unul cu 70 pe primul loc. Scorurile tehnice sunt condiția de bază. Diferența o fac conținutul, recenziile și autoritatea. Ghidul [cum faci un audit SEO](/resurse/cum-faci-un-audit-seo) le ia pe toate pe rând.
 
+Dacă toți concurenții au site mai bun, compară opțiunile: [redesign](/redesign-site) sau [refacere completă](/refacere-site).
+
 ## Analiză de concurență gratuită sau plătită
 
 Uneltele plătite (Semrush, Ahrefs, Similarweb) estimează traficul concurenților, cuvintele cheie pentru care apar și linkurile lor. Sunt utile pentru magazine online și piețe foarte competitive. Pentru o firmă locală sau un site de prezentare, analiza manuală de mai sus îți dă 80% din informații, fără cost. Când merită să plătești, afli din ghidul [cât costă un audit SEO](/resurse/cat-costa-un-audit-seo).

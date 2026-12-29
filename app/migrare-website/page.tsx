@@ -7,7 +7,7 @@ import { ORG_ID, faqLd } from "@/lib/seo";
 import { Arrow } from "@/components/site/visuals";
 
 const TITLE = "Migrare website gratuită: mutăm site-ul tău fără să pierzi traficul din Google";
-const DESC = "Ai un site vechi pe WordPress, Wix sau făcut de un freelancer? LUNAR îl mută gratuit: preluăm conținutul, facem redirecturi 301 și lansăm site-ul nou în 10 zile lucrătoare.";
+const DESC = "Migrare website gratuită de pe WordPress, Wix sau alt furnizor: preluăm conținutul, facem redirecturi 301 și lansăm site-ul nou în 10 zile lucrătoare.";
 const FAQ = FAQ_EXTRA["Migrare și site existent"];
 
 export const metadata: Metadata = {

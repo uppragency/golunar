@@ -30,6 +30,8 @@ Exemple:
 6. **Întrebări frecvente** despre serviciu.
 7. **Butonul** de acțiune.
 
+Structuri gata adaptate găsești pe paginile pentru [avocați](/site-avocat), [contabili](/site-firma-contabilitate) și [saloane](/site-salon-infrumusetare).
+
 ## Modelul pentru pagina Despre noi
 
 Clientul citește această pagină ca să afle dacă are încredere în tine. Pune:

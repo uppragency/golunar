@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     u("/", SITE_UPDATED, "weekly", 1),
     u("/website-4-99-lei", SITE_UPDATED, "weekly", 0.9),
-    u("/audit", "2026-11-30", "weekly", 0.9),
+    u("/audit", "2026-12-29", "weekly", 0.9),
     u("/unelte", "2026-12-11", "monthly", 0.6),
     ...TOOLS.filter((t) => t.href !== "/audit").map((t) => u(t.href, "2026-12-13", "monthly", 0.7)),
     u("/promovare-google-ads", "2026-12-22", "monthly", 0.9),
@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u("/tehnologii", SITE_UPDATED, "monthly", 0.6),
     u("/intrebari-frecvente", SITE_UPDATED, "monthly", 0.7),
     u("/migrare-website", SITE_UPDATED, "monthly", 0.7),
-    u("/contact", SITE_UPDATED, "yearly", 0.5),
+    u("/contact", "2026-12-29", "yearly", 0.5),
     u("/lunar-vs-agentie-vs-ai", SITE_UPDATED, "monthly", 0.7),
     ...INDUSTRIES.map((l) => u(`/${l.slug}`, l.updated, "monthly", 0.8)),
     ...CITIES.map((l) => u(`/${l.slug}`, l.updated, "monthly", 0.8)),

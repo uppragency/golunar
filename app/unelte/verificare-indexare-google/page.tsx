@@ -9,7 +9,7 @@ const TITLE = "De ce nu apare site-ul meu în Google? Verificare indexare";
 const DESC = "Verifică gratuit ce împiedică site-ul să apară în Google: noindex, robots.txt, sitemap, adresa canonică, redirecționări, HTTPS și codul paginii.";
 
 export const metadata: Metadata = {
-  title: { absolute: "De ce nu apare site-ul meu în Google? Verificare gratuită · LUNAR" },
+  title: { absolute: "De ce nu apare site-ul în Google? Verificare · LUNAR" },
   description: DESC,
   alternates: { canonical: PATH },
   openGraph: { title: TITLE, description: DESC, url: PATH, type: "website" },

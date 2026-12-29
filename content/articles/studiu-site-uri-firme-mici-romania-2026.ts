@@ -78,6 +78,8 @@ Exemple anonimizate, cu ce am găsit și ce am recomandat, sunt în [analize de 
 
 Problemele de viteză au apărut pe toate platformele. Diferența o face felul în care e construit și întreținut site-ul, nu platforma în sine.
 
+Comparații utile: [LUNAR vs WordPress](/resurse/lunar-vs-wordpress) și [LUNAR vs Wix](/resurse/lunar-vs-wix).
+
 ## Metodologie
 
 - **Eșantion:** prima pagină a 20 de site-uri de firme mici din România, pentru care s-a cerut o analiză prin auditul gratuit LUNAR între 27 noiembrie și 11 decembrie 2026. Am exclus site-ul propriu.

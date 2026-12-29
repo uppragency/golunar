@@ -61,7 +61,10 @@ Auditul complet al site-ului, cu viteză și SEO, îl găsești la [audit site g
 3. Publică o declarație de accesibilitate pe site, cu modul în care clienții pot raporta probleme.
 4. Verifică din nou după fiecare schimbare importantă de design.
 
-> **Pe scurt** Legea 232/2022 se aplică din 28 iunie 2025 serviciilor enumerate, inclusiv comerțului electronic către consumatori, iar microîntreprinderile care furnizează servicii sunt scutite. Indiferent de obligație, un site accesibil vinde mai bine și e mai bine înțeles de Google.`,
+> **Pe scurt** Legea 232/2022 se aplică din 28 iunie 2025 serviciilor enumerate, inclusiv comerțului electronic către consumatori, iar microîntreprinderile care furnizează servicii sunt scutite. Indiferent de obligație, un site accesibil vinde mai bine și e mai bine înțeles de Google.
+
+Vezi și restul cerințelor în [obligațiile legale ale site-ului firmei](/resurse/obligatii-legale-site-firma). Dacă site-ul nu mai poate fi corectat, compară cu un [redesign](/redesign-site).
+`,
   faq: [
     ["Ce este Legea 232/2022?", "Este legea care transpune în România Directiva (UE) 2019/882 privind cerințele de accesibilitate pentru produse și servicii (European Accessibility Act). Se aplică produselor și serviciilor vizate, furnizate după 28 iunie 2025."],
     ["Se aplică legea accesibilității magazinelor online?", "Da, serviciile de comerț electronic către consumatori sunt incluse, cu excepția microîntreprinderilor care furnizează servicii."],

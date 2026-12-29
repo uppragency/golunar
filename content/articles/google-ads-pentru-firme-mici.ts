@@ -105,9 +105,13 @@ Reclamele aduc vizitatori; site-ul decide dacă devin clienți. O dublare a rate
 
 Dacă după două sau trei luni costul pe client e mai mare decât valoarea unui client, problema e de obicei pagina de destinație, oferta sau cuvintele-cheie, nu bugetul.
 
+Cifre din conturi reale: studiul de caz [Google Ads pentru o clinică dentară](/promovare-google-ads/studii-de-caz/as-dental-implanturi) și [campania pentru servicii juridice](/promovare-google-ads/studii-de-caz/documentar-stiri-juridice).
+
 ## Google Ads și SEO: amândouă sau unul?
 
 Google Ads aduce clienți din prima zi, dar doar cât timp plătești. SEO-ul și [SEO-ul local](/resurse/seo-local-ghid) durează luni, dar rezultatele rămân. Strategia sănătoasă pentru o firmă mică: Google Ads pentru serviciile cele mai profitabile, la început, în paralel cu construirea pozițiilor organice. Pe măsură ce SEO-ul aduce rezultate, poți reduce dependența de reclame.
+
+Pentru clienții care au cumpărat deja, canalul mai ieftin este emailul: vezi [email marketing pentru magazine online](/servicii-email-marketing).
 
 ## Google Ads la LUNAR
 

@@ -73,6 +73,8 @@ Aici auditul devine mai puțin tehnic și mai mult despre clienți. Pentru fieca
 
 Search Console, la Performanță, îți arată căutările pentru care apari deja. Pagini cu multe afișări și puține click-uri au de obicei nevoie de un titlu și o descriere mai bune.
 
+Compară paginile tale cu primele rezultate, după metoda din [analiza site-ului concurenței](/resurse/analiza-site-concurenta).
+
 ## Pasul 5: autoritatea și prezența locală
 
 Pentru o firmă locală, două lucruri contează mult:

@@ -9,7 +9,7 @@ const TITLE = "Calculator Google Ads: clicuri, clienți și cost pe client";
 const DESC = "Calculează gratuit ce aduce bugetul tău de Google Ads: clicuri, cereri de ofertă, clienți noi, cost pe client și venit estimat, în lei.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Calculator Google Ads: clicuri, clienți, cost pe client · LUNAR" },
+  title: { absolute: "Calculator Google Ads: buget și cost pe client · LUNAR" },
   description: DESC,
   alternates: { canonical: PATH },
   openGraph: { title: TITLE, description: DESC, url: PATH, type: "website" },

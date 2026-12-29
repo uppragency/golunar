@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageShell from "@/components/site/PageShell";
 import { PORTFOLIO, PORTFOLIO_NOTE } from "@/lib/portfolio";
 
-const DESC = "Portofoliu de website-uri realizate de echipa LUNAR: clinici stomatologice, academii, evenimente, magazine online și servicii profesionale. Vezi paginile complete.";
+const DESC = "Portofoliu de website-uri realizate de echipa LUNAR: clinici stomatologice, academii, evenimente, magazine online și servicii. Vezi paginile complete.";
 
 export const metadata: Metadata = {
   title: { absolute: "Portofoliu website-uri de prezentare și magazine · LUNAR" },

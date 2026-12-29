@@ -32,6 +32,8 @@ Ce nu primești, de regulă: analiza cuvintelor cheie, comparația cu concurenț
 
 [Auditul de site gratuit LUNAR](/audit) merge un pas mai departe față de un raport automat: primești scorurile și analiza tehnică pe email imediat, iar în 24 de ore o analiză completă a site-ului, cu capturi adnotate, design, conversie și un PDF cu planul de acțiune.
 
+Verificări separate, tot gratuite, găsești la [unelte](/unelte).
+
 ## Ce justifică un audit SEO plătit
 
 Un audit plătit merită când miza e mare sau situația e complicată:

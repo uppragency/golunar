@@ -59,7 +59,10 @@ Profilul Google Business te aduce în hartă, pe baza distanței și a relevanț
 
 Gruparea pe direcții e utilă pentru firmele care merg la client: o pagină pe direcție, cu localitățile acoperite, e mai ușor de întreținut decât o pagină pe fiecare localitate. Mai multe despre piața din județ găsești în ghidul despre [promovarea online a unei firme din Ilfov](/resurse/promovare-online-firma-ilfov).
 
-> **Pe scurt** O pagină de zonă bună are informații pe care doar cineva care lucrează acolo le poate scrie: zone concrete, timpi, lucrări, prețuri și recenzii din zonă. Fă puține și bune, leagă-le de pagina serviciului și de profilul Google. Paginile copiate cu numele schimbat fac mai mult rău decât bine.`,
+> **Pe scurt** O pagină de zonă bună are informații pe care doar cineva care lucrează acolo le poate scrie: zone concrete, timpi, lucrări, prețuri și recenzii din zonă. Fă puține și bune, leagă-le de pagina serviciului și de profilul Google. Paginile copiate cu numele schimbat fac mai mult rău decât bine.
+
+Pentru firmele din București care vor plată lunară: [site în rate București](/site-in-rate-bucuresti).
+`,
   faq: [
     ["Ce sunt paginile pentru zone deservite?", "Pagini de pe site care prezintă serviciul tău pentru o anumită localitate sau un anumit cartier, cu informații specifice zonei: ce acoperi, timpi de deplasare, lucrări făcute acolo, prețuri și recenzii de la clienți din zonă."],
     ["Pot face câte o pagină pentru fiecare localitate din Ilfov?", "Doar dacă fiecare are conținut real despre zona respectivă. Paginile identice cu numele localității schimbat sunt considerate de Google pagini de tip doorway și pot afecta tot site-ul."],

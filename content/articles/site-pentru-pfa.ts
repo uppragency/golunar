@@ -34,6 +34,8 @@ La început, banii sunt puțini și fiecare cheltuială contează. Variantele re
 
 La LUNAR, prima lună costă **4,99 lei**, apoi 269 lei pe lună, cu domeniu, hosting, mentenanță și îmbunătățiri incluse. După 12 plăți site-ul e al tău. Detalii în [website de la 4,99 lei](/website-4-99-lei).
 
+Dacă vrei o sumă fixă pe lună, vezi [site cu plată lunară](/site-cu-plata-lunara).
+
 ## Ce poate aștepta
 
 - Blogul: începe după ce ai primii clienți și știi ce întrebări primești.
@@ -50,6 +52,8 @@ La LUNAR, prima lună costă **4,99 lei**, apoi 269 lei pe lună, cu domeniu, ho
 > **Pe scurt** Un PFA are nevoie de un site mic, clar și legal: patru pagini, datele de identificare și politicile obligatorii. Nu investi mult la început; un abonament lunar sau un site simplu, legat de profilul Google, e suficient ca să începi să primești clienți.
 
 Ai înființat de curând firma? Vezi ce include [site-ul pentru firmă nouă](/site-firma-noua): site, domeniu, email pe domeniu și profil Google, configurate dintr-odată.
+
+Pentru numele site-ului, vezi [cum înregistrezi un domeniu .ro](/resurse/cum-inregistrezi-un-domeniu-ro) pe PFA, nu pe numele altcuiva.
 `,
   faq: [
     ["Un PFA are nevoie de site?", "Nu e obligatoriu, dar ajută mult. Clienții noi verifică pe Google înainte să sune, iar un site serios compensează lipsa istoricului unui PFA la început."],

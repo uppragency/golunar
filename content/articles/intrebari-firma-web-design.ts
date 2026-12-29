@@ -25,6 +25,8 @@ Hostingul, actualizările și modificările sunt deseori taxate separat. Află c
 **6. Ce înseamnă „modificare inclusă”?**
 Cere exemple concrete: schimbarea unui preț, o pagină nouă, o secțiune nouă.
 
+La orice ofertă cere totalul pe 12 luni. Exemplu de calcul: [cât costă un site în rate](/cat-costa-un-site-in-rate).
+
 ## Termene
 
 **7. Când se lansează site-ul și ce se întâmplă dacă întârzie?**
