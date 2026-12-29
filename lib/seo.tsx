@@ -1,6 +1,5 @@
 import { SITE_URL } from "@/lib/env";
 import { PLANS } from "@/lib/plans";
-import { REVIEWS, ratingSummary } from "@/lib/reviews";
 
 export const ORG_ID = `${SITE_URL}/#org`;
 export const SITE_ID = `${SITE_URL}/#website`;
@@ -29,16 +28,6 @@ export const organizationLd = {
   contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: "hello@golunar.ro", availableLanguage: ["Romanian", "English"], areaServed: "RO" },
 };
 
-/** Rating agregat + recenzii, doar când există recenzii reale afișate pe pagină (lib/reviews.ts). */
-export const reviewsLd = () => {
-  const r = ratingSummary();
-  if (!r) return {};
-  return {
-    aggregateRating: { "@type": "AggregateRating", ratingValue: r.value, reviewCount: r.count, bestRating: 5, worstRating: 1 },
-    review: REVIEWS.map((x) => ({ "@type": "Review", author: { "@type": "Person", name: x.author }, datePublished: x.date, reviewBody: x.text, reviewRating: { "@type": "Rating", ratingValue: x.rating, bestRating: 5 } })),
-  };
-};
-
 export const websiteLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -49,6 +38,7 @@ export const websiteLd = {
   publisher: { "@id": ORG_ID },
 };
 
+/** Fără Review/AggregateRating: Google nu le acceptă pe Service (erori în Search Console) și nici pe propria firmă. Recenziile rămân vizibile în pagină. */
 export const offerCatalogLd = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -59,7 +49,6 @@ export const offerCatalogLd = {
   provider: { "@id": ORG_ID },
   areaServed: { "@type": "Country", name: "România" },
   url: SITE_URL,
-  ...reviewsLd(),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Abonamente LUNAR",
